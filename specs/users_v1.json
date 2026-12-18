@@ -1,0 +1,1413 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Users",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/users/v1/": {
+      "post": {
+        "summary": "Create user",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successfull",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "06bb437d-0ef6-424e-b0bf-6da0498074ec",
+                    "type": "user",
+                    "attributes": {
+                      "first_name": null,
+                      "last_name": null,
+                      "phone": null,
+                      "email": "test-user@mail.com",
+                      "created_at": "2026-10-09 19:58",
+                      "accounts": []
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/user"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Record already exists",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "409",
+                      "code": "USER_1003",
+                      "title": "Conflict",
+                      "detail": "Record already exists."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Record was removed",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "410",
+                      "code": "USER_1002",
+                      "title": "Gone",
+                      "detail": "Record was removed. Please contact our support team."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Payload invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "USER_1005",
+                      "title": "Unprocessable Entity",
+                      "detail": "Email must be present."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "type": "string"
+                          },
+                          "first_name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "last_name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "phone": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Create user",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "email": "test-user@mail.com"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/users/v1/search": {
+      "get": {
+        "summary": "Search for a user",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "If no query, returns all users. Query examples: ?query=email@mail.com; ?query=ol+man; ?query=piter;"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfull",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "50429905-f873-44f0-9f3f-51ee0fa3ae31",
+                      "type": "user",
+                      "attributes": {
+                        "first_name": "John",
+                        "last_name": "Doe",
+                        "phone": "1234567890",
+                        "email": "meggi.simpson@mail.com",
+                        "created_at": "2026-10-09 19:58",
+                        "accounts": []
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 1
+                  },
+                  "links": {
+                    "self": "/users/v1/search?query=meggi",
+                    "next": "/users/v1/search?page=2&per_page=20&query=meggi"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/users"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/v1/{user_id}": {
+      "put": {
+        "summary": "Update user data",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "User Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfull",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "678fa412-f2f9-41bc-87d8-1ae014659621",
+                    "type": "user",
+                    "attributes": {
+                      "first_name": "Bree",
+                      "last_name": "Nan De Kamp",
+                      "phone": "+380634302178",
+                      "email": "pearlene_blick@kshlerin-wisozk.test",
+                      "created_at": "2026-10-09 19:58",
+                      "accounts": []
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/user"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "USER_1004",
+                      "title": "Not Found",
+                      "detail": "Couldn't find Core::User with [WHERE \"core_users\".\"type\" = $1 AND \"core_users\".\"deleted_at\" IS NULL AND \"core_users\".\"uuid\" = $2]"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Payload Invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "USER_1006",
+                      "title": "Unprocessable Entity",
+                      "detail": "Validation failed: Last name @ and _ are not allowed"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "first_name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "last_name": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "phone": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update user data",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "first_name": "Bree",
+                        "last_name": "Nan De Kamp",
+                        "phone": "+380634302178"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "delete": {
+        "summary": "Delete user",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "User Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successfull"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/v1/{user_id}/update-accounts": {
+      "put": {
+        "summary": "Migrate legacy manager accounts",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "User Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfull",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "835b0b09-4464-4fbf-9029-8adb362f7a97",
+                    "type": "user",
+                    "attributes": {
+                      "first_name": "John",
+                      "last_name": "Doe",
+                      "phone": "1234567890",
+                      "email": "genny@boyle.example",
+                      "created_at": "2026-10-09 19:58",
+                      "accounts": [
+                        {
+                          "id": "d2930bf0-a56e-4f71-80ac-987163325110",
+                          "name": "Legacy"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/user"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "USER_1004",
+                      "title": "Not Found",
+                      "detail": "ActiveRecord::RecordNotFound"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/v1/password/{user_id}": {
+      "put": {
+        "summary": "Update password",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "User Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfull",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Password has been successfully updated."
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "USER_1004",
+                      "title": "Not Found",
+                      "detail": "Couldn't find Core::Authentications::CredentialsAuthentication with [WHERE \"core_authentications\".\"type\" = $1 AND \"core_authentications\".\"user_uuid\" = $2]"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "password": {
+                            "type": "string",
+                            "description": "Password must be base64 encoded",
+                            "example": "cGFzc3dvcmQ="
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update password",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "password": "***"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/users/v1/request-reset-password-token": {
+      "put": {
+        "summary": "Request reset password OTP via email",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successfull",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "If your email or phone exists in our system, a reset link has been sent."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Payload invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "USER_1005",
+                      "title": "Unprocessable Entity",
+                      "detail": "Email or phone must be present."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "type": "string"
+                          },
+                          "phone": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Request reset password OTP via email",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "email": "charis_marquardt@bayer.test"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/users/v1/reset-password": {
+      "put": {
+        "summary": "Reset password",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successfull",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Password has been successfully reset."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "OTP has expired or is invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "USER_1008",
+                      "title": "Unprocessable Entity",
+                      "detail": "OTP has expired or is invalid."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "description": "OTP"
+                          },
+                          "password": {
+                            "type": "string",
+                            "description": "Password must be base64 encoded",
+                            "example": "cGFzc3dvcmQ="
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Reset password",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "code": "123456",
+                        "password": "***"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/users/v1/{user_id}/authenctation_code/send": {
+      "put": {
+        "summary": "Request OTP code via email for user verification",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "User Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfull",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "If your email or phone exists in our system, an OTP has been sent."
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "User has been blocked",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "USER_1007",
+                      "title": "Unprocessable Entity",
+                      "detail": "User has been blocked due to too many unsuccessful request attempts. Contact our support team."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/v1/{user_id}/authenctation_code/verify": {
+      "put": {
+        "summary": "Verify OTP code from email",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "description": "User Id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successfull",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "type": "users",
+                    "attributes": {
+                      "access_token": "737e6585-0d25-4033-a2fe-bacaeaba7b75"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "User has been blocked",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "USER_1009",
+                      "title": "Unprocessable Entity",
+                      "detail": "User has been deactivated due to too many unsuccessful verification attempts. Contact our support team."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Verify OTP code from email",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "code": "123456"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/users/v1/me": {
+      "get": {
+        "summary": "Authenticated User details",
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "78694480-eb47-4a89-ba21-aa67e5981a6d",
+                    "type": "profile",
+                    "attributes": {
+                      "username": "myusername",
+                      "first_name": "John",
+                      "last_name": "Doe",
+                      "email": "luigi.wuckert@daugherty-reinger.example",
+                      "phone": "1234567890"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/profile"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [],
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "profile": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "first_name": {
+                    "type": "string"
+                  },
+                  "last_name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "username",
+                  "first_name",
+                  "last_name",
+                  "email"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        }
+      },
+      "user": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "created_at": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "first_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "last_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "phone": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "accounts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        }
+      },
+      "users": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "created_at": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "first_name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "last_name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "phone": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "accounts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          }
+        }
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "pointer": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "code",
+                "title",
+                "detail"
+              ]
+            }
+          }
+        }
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

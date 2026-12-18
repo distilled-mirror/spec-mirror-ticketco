@@ -1,0 +1,527 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Distributions API V1",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/distributions/v1/{account_uuid}/methods": {
+      "parameters": [
+        {
+          "name": "account_uuid",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Distributions",
+        "tags": [
+          "Distributions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Per page amount",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Add variants to the response",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful with variants included",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "281d9a27-f78d-4a21-a114-7c9be2d20dbd",
+                      "type": "distribution_method",
+                      "attributes": {
+                        "code": "sms",
+                        "currency": "NOK"
+                      },
+                      "relationships": {
+                        "variants": {
+                          "data": [
+                            {
+                              "id": "191915e9-7d65-42a3-84cc-46e468e59a64",
+                              "type": "distribution_variant"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "included": [
+                    {
+                      "id": "191915e9-7d65-42a3-84cc-46e468e59a64",
+                      "type": "distribution_variant",
+                      "attributes": {
+                        "vat_rate": 25,
+                        "retail_price": 10,
+                        "booking_fee": 0
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/distributions_methods"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "DISTRIBUTION_1001",
+                      "title": "Distribution not found",
+                      "detail": "Distribution is not activated."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/distributions/v1/{account_uuid}/methods/resolve": {
+      "parameters": [
+        {
+          "name": "account_uuid",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "order_uuid",
+          "in": "query",
+          "required": true,
+          "description": "Order UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Distributions resolve",
+        "tags": [
+          "Distributions resolve"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Per page amount",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Add variants to the response",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful with variants included",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "281d9a27-f78d-4a21-a114-7c9be2d20dbd",
+                      "type": "distribution_method",
+                      "attributes": {
+                        "code": "sms",
+                        "currency": "NOK"
+                      },
+                      "relationships": {
+                        "variants": {
+                          "data": [
+                            {
+                              "id": "191915e9-7d65-42a3-84cc-46e468e59a64",
+                              "type": "distribution_variant"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "vat_mode": "dominant"
+                  },
+                  "included": [
+                    {
+                      "id": "191915e9-7d65-42a3-84cc-46e468e59a64",
+                      "type": "distribution_variant",
+                      "attributes": {
+                        "vat_rate": 25,
+                        "retail_price": 10,
+                        "booking_fee": 0
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/distributions_methods_resolve"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "DISTRIBUTION_1001",
+                      "title": "Distribution not found",
+                      "detail": "Distribution is not activated."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "distributions_methods": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/distribution_method_item"
+            }
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/distribution_variant_item"
+            }
+          }
+        }
+      },
+      "distributions_methods_resolve": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/distribution_method_item"
+            }
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/distribution_variant_item"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "required": [
+              "vat_mode"
+            ],
+            "properties": {
+              "vat_mode": {
+                "type": "string",
+                "example": "dominant"
+              }
+            }
+          }
+        }
+      },
+      "distribution_method_item": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "attributes",
+          "relationships"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "example": "distribution_method"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "example": "sms"
+              },
+              "currency": {
+                "type": "string",
+                "example": "NOK"
+              }
+            }
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "variants": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "type": {
+                          "type": "string",
+                          "example": "distribution_variant"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "distribution_variant_item": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "example": "distribution_variant"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "vat_rate": {
+                "type": "number",
+                "example": 25
+              },
+              "retail_price": {
+                "type": "number",
+                "example": 10
+              },
+              "booking_fee": {
+                "type": "number",
+                "nullable": true,
+                "example": 0
+              }
+            }
+          }
+        }
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "status",
+                "code",
+                "title",
+                "detail"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "example": "401"
+                },
+                "code": {
+                  "type": "string",
+                  "example": "AUTHENTICATION_1001"
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Unauthorized"
+                },
+                "detail": {
+                  "type": "string",
+                  "example": "Valid authentication credentials are required..."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

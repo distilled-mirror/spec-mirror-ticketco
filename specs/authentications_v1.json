@@ -1,0 +1,461 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Authentications",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/authentications/v1/credentials": {
+      "post": {
+        "summary": "Authenticate user",
+        "description": "Authenticates a user with credentials and returns an access token.\n\n**Important Notes:**\n- Password must be base64 encoded\n- Supports both username and email authentication\n- Token never expires\n",
+        "tags": [
+          "Authentications"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "b8206b10-499c-402c-bc44-f1c8e597ab79",
+                    "type": "authentication",
+                    "attributes": {
+                      "access_token": "izqSfhwPocUdCXypj8aVvzC8vJyAumAztjYJ"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/authentication"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "username": {
+                            "type": "string",
+                            "description": "Allow username or email"
+                          },
+                          "password": {
+                            "type": "string",
+                            "description": "Password must be base64 encoded",
+                            "example": "cGFzc3dvcmQ="
+                          }
+                        },
+                        "required": [
+                          "username",
+                          "password"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Authenticate user",
+                  "value": {
+                    "data": {
+                      "type": "authentication",
+                      "attributes": {
+                        "username": "username",
+                        "password": "***"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/authentications/v1/code": {
+      "post": {
+        "summary": "Using an OTP code",
+        "tags": [
+          "Authentications"
+        ],
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Device is register",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "b3dc4881-b39b-462f-90cb-4bc09f962402",
+                    "type": "device",
+                    "attributes": {
+                      "account_id": "b0e643bd-1a0f-4fcf-8655-67bc59ec555a",
+                      "token": "Hs8mZiTj9Dn25ucUeAWcLwsf9GTNzg8o7pog",
+                      "expires_at": "2026-10-11T14:02:57"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/device_auth"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "AUTH_CODE_1001",
+                      "title": "Not Fount.",
+                      "detail": "Authentication code does not exist or invalid."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The specified device is already assigned and cannot be used again",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "DEVICE_1001",
+                      "title": "Device already in use",
+                      "detail": "The specified device is already assigned and cannot be used again."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "auth"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "example": "393977"
+                          },
+                          "device_uid": {
+                            "type": "string",
+                            "example": "tech-1"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "device_uid"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "Using an OTP code",
+                  "value": {
+                    "data": {
+                      "type": "auth",
+                      "attributes": {
+                        "code": 831749,
+                        "device_uid": "tech-1"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "authentication": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "access_token": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        }
+      },
+      "device_auth": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "d65990d3-a76f-4cbf-9e41-2304e13dbf38"
+              },
+              "type": {
+                "type": "string",
+                "example": "validator"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "account_id": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "d65990d3-a74545f-4cbf-9e41-2304e13dbf38"
+                  },
+                  "token": {
+                    "type": "string",
+                    "example": "HfbRoX3NLjD7NFirdhhSRQ5RoKdjj4syXg6z"
+                  },
+                  "expires_at": {
+                    "type": "string",
+                    "example": "2026-07-29T12:24:52"
+                  }
+                },
+                "required": [
+                  "token",
+                  "expires_at"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

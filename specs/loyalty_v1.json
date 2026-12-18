@@ -1,0 +1,1369 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Loyalty",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/loyalty/v1/{account_id}/configurations": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "List configurations",
+        "tags": [
+          "Configurations"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Per page amount",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "expiration_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "period",
+                "duration"
+              ]
+            },
+            "description": "Only configurations with this expiration type. A top-level parameter, not filter[expiration_type]."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "52703435-6aaf-4568-a57b-a706ea2f0284",
+                      "type": "loyalty_configurations",
+                      "attributes": {
+                        "name": "Rolling Rewards",
+                        "account_id": "ce508571-a39c-465d-9bf2-729520a0a08f",
+                        "expiration_type": "duration",
+                        "period_from": null,
+                        "period_till": null,
+                        "duration_months": 12,
+                        "active": true,
+                        "created_at": "2026-09-25T16:22:54.358Z",
+                        "updated_at": "2026-09-25T16:22:54.358Z"
+                      },
+                      "links": {
+                        "self": "/loyalty/v1/ce508571-a39c-465d-9bf2-729520a0a08f/configurations?configuration_id=52703435-6aaf-4568-a57b-a706ea2f0284"
+                      }
+                    },
+                    {
+                      "id": "5360292a-172a-4672-b9cb-176a7c04e682",
+                      "type": "loyalty_configurations",
+                      "attributes": {
+                        "name": "Season 2026/2027",
+                        "account_id": "ce508571-a39c-465d-9bf2-729520a0a08f",
+                        "expiration_type": "period",
+                        "period_from": "2026-09-25T16:22:54.355Z",
+                        "period_till": "2027-09-25T16:22:54.355Z",
+                        "duration_months": null,
+                        "active": true,
+                        "created_at": "2026-09-25T16:22:54.356Z",
+                        "updated_at": "2026-09-25T16:22:54.356Z"
+                      },
+                      "links": {
+                        "self": "/loyalty/v1/ce508571-a39c-465d-9bf2-729520a0a08f/configurations?configuration_id=5360292a-172a-4672-b9cb-176a7c04e682"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/loyalty/v1/ce508571-a39c-465d-9bf2-729520a0a08f/configurations",
+                    "next": "/loyalty/v1/ce508571-a39c-465d-9bf2-729520a0a08f/configurations?page=2&per_page=10"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/loyalty_configurations"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a configuration",
+        "tags": [
+          "Configurations"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "915459ee-9155-41a5-b2a0-2f55d4c58f33",
+                    "type": "loyalty_configurations",
+                    "attributes": {
+                      "name": "Season 2026/2027",
+                      "account_id": "30324fe2-4895-45df-9898-491a4a1fd1af",
+                      "expiration_type": "period",
+                      "period_from": "2026-09-25T16:22:54.532Z",
+                      "period_till": "2027-09-25T16:22:54.532Z",
+                      "duration_months": null,
+                      "active": true,
+                      "rules": [
+                        {
+                          "activity_type": "ticket_purchase",
+                          "points": 10,
+                          "active": true
+                        }
+                      ],
+                      "created_at": "2026-09-25T16:22:54.578Z",
+                      "updated_at": "2026-09-25T16:22:54.578Z"
+                    },
+                    "links": {
+                      "self": "/loyalty/v1/30324fe2-4895-45df-9898-491a4a1fd1af/configurations?configuration_id=915459ee-9155-41a5-b2a0-2f55d4c58f33"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/loyalty_configuration"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity - duplicate activity_type",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "LOYALTY_1011",
+                      "title": "Duplicate Activity Type",
+                      "detail": "Rules must not repeat the same activity_type within a configuration."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error - unexpected exception",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "500",
+                      "code": "SERVER_ERROR_500",
+                      "title": "Internal Server Error",
+                      "detail": "An unexpected error occurred on the server. Please try again later."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "expiration_type": {
+                            "type": "string",
+                            "enum": [
+                              "period",
+                              "duration"
+                            ]
+                          },
+                          "period_from": {
+                            "type": "string",
+                            "format": "date-time",
+                            "nullable": true
+                          },
+                          "period_till": {
+                            "type": "string",
+                            "format": "date-time",
+                            "nullable": true
+                          },
+                          "duration_months": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "active": {
+                            "type": "boolean",
+                            "default": true
+                          },
+                          "rules": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "activity_type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ticket_purchase",
+                                    "season_pass_purchase",
+                                    "subscription_purchase"
+                                  ]
+                                },
+                                "points": {
+                                  "type": "number"
+                                },
+                                "active": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "activity_type",
+                                "points"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "expiration_type"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Create a configuration",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "name": "Season 2026/2027",
+                        "expiration_type": "period",
+                        "period_from": "2026-09-25T16:22:54.532Z",
+                        "period_till": "2027-09-25T16:22:54.532Z",
+                        "rules": [
+                          {
+                            "activity_type": "ticket_purchase",
+                            "points": 10,
+                            "active": true
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/loyalty/v1/{account_id}/configurations/{configuration_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "configuration_id",
+          "in": "path",
+          "required": true,
+          "description": "Configuration UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get a configuration",
+        "tags": [
+          "Configurations"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "3cf7e447-e2a6-4480-9c0c-f171071b88b6",
+                    "type": "loyalty_configurations",
+                    "attributes": {
+                      "name": "Season 2026/2027",
+                      "account_id": "17721aec-2c53-402a-a661-4d3720d2242e",
+                      "expiration_type": "period",
+                      "period_from": "2026-09-25T16:22:55.164Z",
+                      "period_till": "2027-09-25T16:22:55.164Z",
+                      "duration_months": null,
+                      "active": true,
+                      "rules": [
+                        {
+                          "activity_type": "ticket_purchase",
+                          "points": 10,
+                          "active": true
+                        },
+                        {
+                          "activity_type": "season_pass_purchase",
+                          "points": 50,
+                          "active": true
+                        }
+                      ],
+                      "created_at": "2026-09-25T16:22:55.165Z",
+                      "updated_at": "2026-09-25T16:22:55.165Z"
+                    },
+                    "links": {
+                      "self": "/loyalty/v1/17721aec-2c53-402a-a661-4d3720d2242e/configurations?configuration_id=3cf7e447-e2a6-4480-9c0c-f171071b88b6"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/loyalty_configuration"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "LOYALTY_1001",
+                      "title": "Loyalty Configuration Not Found",
+                      "detail": "The specific loyalty configuration could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update a configuration",
+        "tags": [
+          "Configurations"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "af7e56c2-9ef5-4636-8b88-ce49d8c83a39",
+                    "type": "loyalty_configurations",
+                    "attributes": {
+                      "name": "Updated Season Name",
+                      "account_id": "0cf8ebee-bbc9-4c90-9b3e-af49a5dd4df4",
+                      "expiration_type": "duration",
+                      "period_from": "2026-09-25T16:22:55.650Z",
+                      "period_till": "2027-09-25T16:22:55.650Z",
+                      "duration_months": 12,
+                      "active": true,
+                      "rules": [
+                        {
+                          "activity_type": "ticket_purchase",
+                          "points": 10,
+                          "active": true
+                        },
+                        {
+                          "activity_type": "season_pass_purchase",
+                          "points": 50,
+                          "active": true
+                        }
+                      ],
+                      "created_at": "2026-09-25T16:22:55.651Z",
+                      "updated_at": "2026-09-25T16:22:55.696Z"
+                    },
+                    "links": {
+                      "self": "/loyalty/v1/0cf8ebee-bbc9-4c90-9b3e-af49a5dd4df4/configurations?configuration_id=af7e56c2-9ef5-4636-8b88-ce49d8c83a39"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/loyalty_configuration"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "LOYALTY_1001",
+                      "title": "Loyalty Configuration Not Found",
+                      "detail": "The specific loyalty configuration could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "expiration_type": {
+                            "type": "string",
+                            "enum": [
+                              "period",
+                              "duration"
+                            ]
+                          },
+                          "period_from": {
+                            "type": "string",
+                            "format": "date-time",
+                            "nullable": true
+                          },
+                          "period_till": {
+                            "type": "string",
+                            "format": "date-time",
+                            "nullable": true
+                          },
+                          "duration_months": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "active": {
+                            "type": "boolean"
+                          },
+                          "rules": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "activity_type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "ticket_purchase",
+                                    "season_pass_purchase",
+                                    "subscription_purchase"
+                                  ]
+                                },
+                                "points": {
+                                  "type": "number"
+                                },
+                                "active": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "activity_type",
+                                "points"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update a configuration",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "active": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a configuration",
+        "tags": [
+          "Configurations"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successfully deleted"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "LOYALTY_1001",
+                      "title": "Loyalty Configuration Not Found",
+                      "detail": "The specific loyalty configuration could not be found."
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/loyalty/v1/{account_id}/{profile_id}/manual-adjustments": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "profile_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Manually award or deduct loyalty points",
+        "tags": [
+          "Manual Adjustments"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "ce01bfbb-8e8e-4088-94c4-01f2995b01a7",
+                    "type": "loyalty_journals",
+                    "attributes": {
+                      "transaction_id": "6495433b-1203-41f3-b572-ee3b05bdee81",
+                      "status": "completed",
+                      "action": "manual_adjustment",
+                      "resource_id": null,
+                      "resource_type": "ManualAdjustment",
+                      "config_id": "6e6f5de9-786b-49fa-a376-f791c3f14747",
+                      "config_version_id": 27,
+                      "rule_key": null,
+                      "internal_user_id": "bea50465-64d5-46ff-8f7f-4e48f8a79da7",
+                      "notes": "Winner of half-time quiz",
+                      "failure_reason": null,
+                      "metadata": {
+                        "points": 50,
+                        "valid_from": "2026-09-25T16:22:56Z",
+                        "valid_till": "2027-09-25T16:22:56Z"
+                      },
+                      "created_at": "2026-09-25T16:22:56.250Z",
+                      "updated_at": "2026-09-25T16:22:56.251Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/loyalty_journal"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "LOYALTY_1001",
+                      "title": "Loyalty Configuration Not Found",
+                      "detail": "The specific loyalty configuration could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "LOYALTY_1002",
+                      "title": "Validation Error",
+                      "detail": "Note is missing"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "points": {
+                            "type": "integer"
+                          },
+                          "notes": {
+                            "type": "string"
+                          },
+                          "config_id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "loyalty_type": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "points",
+                          "notes",
+                          "config_id"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Manually award or deduct loyalty points",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "points": -25,
+                        "notes": "Correction",
+                        "config_id": "d588ed19-44f7-44f4-964b-7958ef8446c3"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "loyalty_configuration": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "account_id": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "expiration_type": {
+                    "type": "string",
+                    "enum": [
+                      "period",
+                      "duration"
+                    ]
+                  },
+                  "period_from": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  },
+                  "period_till": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  },
+                  "duration_months": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "active": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "rules": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "activity_type": {
+                          "type": "string",
+                          "enum": [
+                            "ticket_purchase",
+                            "season_pass_purchase",
+                            "subscription_purchase"
+                          ]
+                        },
+                        "points": {
+                          "type": "number",
+                          "format": "float"
+                        },
+                        "active": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "loyalty_configurations": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "account_id": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "expiration_type": {
+                      "type": "string",
+                      "enum": [
+                        "period",
+                        "duration"
+                      ]
+                    },
+                    "period_from": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
+                    "period_till": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true
+                    },
+                    "duration_months": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "active": {
+                      "type": "boolean",
+                      "default": true
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "loyalty_journal": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "transaction_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "completed",
+                      "failed"
+                    ]
+                  },
+                  "action": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "resource_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  },
+                  "resource_type": {
+                    "type": "string"
+                  },
+                  "config_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  },
+                  "config_version_id": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "rule_key": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "internal_user_id": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "notes": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "failure_reason": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "metadata": {
+                    "type": "object"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

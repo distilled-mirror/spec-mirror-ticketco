@@ -1,0 +1,2123 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Tickets",
+    "version": "v2",
+    "description": ""
+  },
+  "paths": {
+    "/tickets/v2/{account_id}/{ticket_id}": {
+      "get": {
+        "summary": "Get ticket details",
+        "tags": [
+          "Tickets"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Returns a single ticket",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "description": "Ticket UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated list of relations to include. Supported: `product`, `inventory`, `inventory.event_inventories`, `event_tickets`, `event_tickets.product`, `event_tickets.inventory`, `subscription`, `item_grosses`. `item_grosses` lists the ticket's sales record and, for a closed bundle ticket, every part's. (`holder`/`buyer`/`place` are always included and never need to be requested.)",
+            "example": "product,inventory",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "style": "deepObject",
+            "explode": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Sparse fieldsets keyed by resource or nested relationship.",
+            "example": {
+              "holder": "email",
+              "product": "title"
+            }
+          },
+          {
+            "name": "fields[holder]",
+            "in": "query",
+            "required": false,
+            "description": "Sparse fieldset for the primary ticket holder.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[buyer]",
+            "in": "query",
+            "required": false,
+            "description": "Sparse fieldset for the primary ticket buyer.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[product]",
+            "in": "query",
+            "required": false,
+            "description": "Sparse fieldset for the product relationship.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[inventory]",
+            "in": "query",
+            "required": false,
+            "description": "Sparse fieldset for the inventory relationship.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[event_tickets]",
+            "in": "query",
+            "required": false,
+            "description": "Sparse fieldset for event tickets.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields[item_grosses]",
+            "in": "query",
+            "required": false,
+            "description": "Sparse fieldset for the sales records (item_grosses).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "q000000000000002",
+                    "type": "tickets",
+                    "attributes": {
+                      "kind": "ticket",
+                      "active": true,
+                      "artifacts": [
+                        {
+                          "kind": "pdf",
+                          "status": "pending",
+                          "url": null
+                        },
+                        {
+                          "kind": "qrcode",
+                          "status": "pending",
+                          "url": null
+                        },
+                        {
+                          "kind": "pkpass",
+                          "status": "pending",
+                          "url": null
+                        }
+                      ],
+                      "booking_id": "0000000000000002",
+                      "buyer": {
+                        "id": null,
+                        "email": null,
+                        "first_name": null,
+                        "last_name": null,
+                        "phone": null,
+                        "profile_id": null
+                      },
+                      "created_at": "2026-12-09T09:35:01+00:00",
+                      "deactivated": false,
+                      "holder": {
+                        "id": null,
+                        "email": "douglas.parisian@hagenes-lubowitz.test",
+                        "first_name": "Nelly",
+                        "last_name": "Gusikowski",
+                        "phone": null,
+                        "profile_id": null
+                      },
+                      "ordered_at": "2026-12-09T04:35:01-05:00",
+                      "original_reference": null,
+                      "place": null,
+                      "pricing": null,
+                      "reference": "q0002",
+                      "reservation_id": null,
+                      "season_pass_ticket_id": null,
+                      "status": "issued",
+                      "subscription_ticket_id": null,
+                      "usage": {
+                        "max_uses_count": 1,
+                        "remaining_uses_count": 1,
+                        "usage_events": [],
+                        "used_count": 0
+                      },
+                      "valid_for_entry": true,
+                      "validated_at": null
+                    },
+                    "relationships": {
+                      "inventory": {
+                        "data": {
+                          "id": "55b71ca8-0912-4d2d-a694-23ba3e226cd0",
+                          "type": "event_inventories"
+                        },
+                        "links": {
+                          "related": "/inventory/v2/8f83e839-6e16-44c8-acb8-2992e63c6822/55b71ca8-0912-4d2d-a694-23ba3e226cd0"
+                        }
+                      },
+                      "product": {
+                        "data": {
+                          "id": "0daf2513-140f-41f0-a247-9f638197f616",
+                          "type": "products"
+                        },
+                        "links": {
+                          "related": "/inventory/v1/8f83e839-6e16-44c8-acb8-2992e63c6822/55b71ca8-0912-4d2d-a694-23ba3e226cd0/products/0daf2513-140f-41f0-a247-9f638197f616"
+                        }
+                      }
+                    },
+                    "links": {
+                      "self": "/tickets/v2/8f83e839-6e16-44c8-acb8-2992e63c6822/q000000000000002?include=product%2Cinventory%2Cinventory.event_inventories%2Cevent_tickets%2Cevent_tickets.product%2Cevent_tickets.inventory",
+                      "manage_url": "/admin/events/entities/45/items?order_id=35"
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "0daf2513-140f-41f0-a247-9f638197f616",
+                      "type": "products",
+                      "attributes": {
+                        "availability": {
+                          "max_per_order": 10,
+                          "min_per_order": 1,
+                          "publish_at": "2026-12-09T02:35:00-05:00",
+                          "remaining": 199,
+                          "unpublish_at": "2026-12-09T06:35:00-05:00"
+                        },
+                        "capacity": {
+                          "id": "d6251ac0-45cd-430a-85c2-44c1923d6c23",
+                          "name": "Main capasity"
+                        },
+                        "category": null,
+                        "description": "Ticket description",
+                        "kind": "ticket",
+                        "time_validation": {
+                          "enabled": false,
+                          "valid_from": "2026-12-10T00:00:00-05:00",
+                          "valid_till": "2026-12-10T09:35:01-05:00"
+                        },
+                        "title": "Silver fan"
+                      },
+                      "relationships": {}
+                    },
+                    {
+                      "id": "55b71ca8-0912-4d2d-a694-23ba3e226cd0",
+                      "type": "event_inventories",
+                      "attributes": {
+                        "affected_by_access_code": false,
+                        "authentication_required": false,
+                        "description": "Description",
+                        "ends_at": "2026-12-10T09:35:01-05:00",
+                        "ingress": null,
+                        "kind": "event",
+                        "location": {
+                          "latitude": "25.705079",
+                          "longitude": "-80.261733",
+                          "name": "Concert Hall",
+                          "street_address": "Munkedamsveien 14"
+                        },
+                        "name": "Event 3",
+                        "starts_at": "2026-12-10T04:35:01-05:00",
+                        "territory": "no",
+                        "timezone": "America/New_York",
+                        "title": "Event 3"
+                      },
+                      "relationships": {},
+                      "links": {
+                        "self": "/inventory/v2/8f83e839-6e16-44c8-acb8-2992e63c6822/55b71ca8-0912-4d2d-a694-23ba3e226cd0",
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ticket_v2"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "unsupported include",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "TICKET_1004",
+                      "title": "Unsupported include.",
+                      "detail": "Unsupported include: nope",
+                      "source": {
+                        "pointer": "include"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden — insufficient role",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "account not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tickets/v2/{account_id}/{ticket_id}/couponize": {
+      "post": {
+        "summary": "Couponize a season pass ticket",
+        "tags": [
+          "Tickets"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Couponizes a season pass ticket, activates all covered event tickets, and returns the updated season-pass ticket with status `dormant` and `valid_for_entry: false`. Use `?include=event_tickets` to return the newly issued event tickets.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "description": "Ticket UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated list of relations to include.",
+            "example": "event_tickets",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful with event tickets after couponization",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "q000000000000010",
+                    "type": "tickets",
+                    "attributes": {
+                      "kind": "season_pass_ticket",
+                      "active": true,
+                      "artifacts": [
+                        {
+                          "kind": "pdf",
+                          "status": "pending",
+                          "url": null
+                        },
+                        {
+                          "kind": "qrcode",
+                          "status": "pending",
+                          "url": null
+                        },
+                        {
+                          "kind": "pkpass",
+                          "status": "pending",
+                          "url": null
+                        }
+                      ],
+                      "booking_id": "0000000000000010",
+                      "buyer": {
+                        "id": null,
+                        "email": null,
+                        "first_name": null,
+                        "last_name": null,
+                        "phone": null,
+                        "profile_id": null
+                      },
+                      "created_at": "2026-12-09T09:35:02+00:00",
+                      "deactivated": false,
+                      "holder": {
+                        "id": null,
+                        "email": "brady.lubowitz@towne.example",
+                        "first_name": "Karima",
+                        "last_name": "VonRueden",
+                        "phone": null,
+                        "profile_id": null
+                      },
+                      "ordered_at": "2026-12-09T04:35:02-05:00",
+                      "original_reference": null,
+                      "place": null,
+                      "pricing": null,
+                      "reference": "q0010",
+                      "reservation_id": null,
+                      "season_pass_ticket_id": null,
+                      "status": "dormant",
+                      "subscription_ticket_id": null,
+                      "usage": {
+                        "max_uses_count": 1,
+                        "remaining_uses_count": 1,
+                        "usage_events": [],
+                        "used_count": 0
+                      },
+                      "valid_for_entry": false,
+                      "validated_at": null
+                    },
+                    "relationships": {
+                      "event_tickets": {
+                        "data": [
+                          {
+                            "id": "q000000000000011",
+                            "type": "tickets"
+                          }
+                        ]
+                      }
+                    },
+                    "links": {
+                      "self": "/tickets/v2/d1ea314f-561a-46ff-8a37-c81b747d80d1/q000000000000010?include=event_tickets",
+                      "manage_url": "/admin/season_passes/entities/53/items?order_id=43"
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "q000000000000011",
+                      "type": "tickets",
+                      "attributes": {
+                        "active": true,
+                        "artifacts": [
+                          {
+                            "kind": "pdf",
+                            "status": "pending",
+                            "url": null
+                          },
+                          {
+                            "kind": "qrcode",
+                            "status": "pending",
+                            "url": null
+                          },
+                          {
+                            "kind": "pkpass",
+                            "status": "pending",
+                            "url": null
+                          }
+                        ],
+                        "booking_id": "0000000000000010",
+                        "buyer": {
+                          "email": null,
+                          "first_name": null,
+                          "id": null,
+                          "last_name": null,
+                          "phone": null,
+                          "profile_id": null
+                        },
+                        "created_at": "2026-12-09T09:35:02+00:00",
+                        "deactivated": false,
+                        "holder": {
+                          "email": null,
+                          "first_name": null,
+                          "id": null,
+                          "last_name": null,
+                          "phone": null,
+                          "profile_id": null
+                        },
+                        "kind": "ticket",
+                        "ordered_at": "2026-12-09T04:35:02-05:00",
+                        "original_reference": null,
+                        "place": null,
+                        "pricing": null,
+                        "reference": "q0011",
+                        "reservation_id": null,
+                        "season_pass_ticket_id": "q000000000000010",
+                        "status": "issued",
+                        "usage": {
+                          "max_uses_count": 1,
+                          "remaining_uses_count": 1,
+                          "usage_events": [],
+                          "used_count": 0
+                        },
+                        "valid_for_entry": true,
+                        "validated_at": null
+                      },
+                      "relationships": {
+                        "season_pass_ticket": {
+                          "data": {
+                            "id": "q000000000000010",
+                            "type": "tickets"
+                          }
+                        }
+                      },
+                      "links": {
+                        "self": "/tickets/v2/d1ea314f-561a-46ff-8a37-c81b747d80d1/q000000000000011",
+                        "manage_url": "/admin/events/entities/54/items?order_id=43"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ticket_v2"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "ticket is already couponized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "TICKET_1007",
+                      "title": "Ticket already couponized.",
+                      "detail": "Can not couponize already couponized ticket.",
+                      "source": {
+                        "pointer": "ticket_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ticket_v2_holder": {
+        "type": "object",
+        "nullable": true,
+        "description": "The person who will use this ticket. Always included in the response - no need to request it via `?include=`. Null only if no contact details have been collected for this ticket or its order. When the ticket has no holder details of its own, the buyer's details are used instead.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "example": null,
+            "description": "The holder's linked fan-account ID, when they have one. Null when not linked to a fan account (the common case today)."
+          },
+          "first_name": {
+            "type": "string",
+            "nullable": true,
+            "example": "John"
+          },
+          "last_name": {
+            "type": "string",
+            "nullable": true,
+            "example": "Doe"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "nullable": true,
+            "example": "john@example.com"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          },
+          "profile_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "example": null,
+            "description": "The holder's CRM profile ID. Falls back to the buyer's profile ID when this ticket has no holder-specific profile of its own (e.g. season passes, subscriptions, or tickets that were never individually assigned). Null when neither is set."
+          }
+        }
+      },
+      "ticket_v2_place": {
+        "type": "object",
+        "nullable": true,
+        "description": "Seating details for this ticket. Always included in the response - no need to request it via `?include=`. Null for general-admission tickets with no assigned seat.",
+        "properties": {
+          "section": {
+            "type": "string",
+            "nullable": true,
+            "example": "VIP",
+            "description": "Null when this ticket isn't tied to a specific seating section."
+          },
+          "row": {
+            "type": "string",
+            "nullable": true,
+            "example": "5"
+          },
+          "seat": {
+            "type": "string",
+            "nullable": true,
+            "example": "12"
+          },
+          "entrance": {
+            "type": "string",
+            "nullable": true,
+            "example": "Gate A",
+            "description": "Null unless an entrance is configured for this seating section."
+          },
+          "gate_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": [],
+            "description": "IDs of the gates this ticket can be scanned at. Empty array when no gates are configured - never null."
+          },
+          "arena_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "example": null,
+            "description": "ID of the seating map (arena/venue layout) this seat belongs to. Null when the ticket has no assigned seat, or its section isn't linked to a seating map."
+          }
+        }
+      },
+      "ticket_v2_buyer": {
+        "type": "object",
+        "nullable": true,
+        "description": "The person who purchased the order this ticket belongs to. Always included in the response - no need to request it via `?include=`. Null only if no contact details have been collected for the order or ticket. When the order has no buyer details of its own, the ticket holder's details are used instead.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "example": null,
+            "description": "The buyer's linked fan-account ID, when they have one. Null when not linked to a fan account (the common case today)."
+          },
+          "first_name": {
+            "type": "string",
+            "nullable": true,
+            "example": "Jane"
+          },
+          "last_name": {
+            "type": "string",
+            "nullable": true,
+            "example": "Doe"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "nullable": true,
+            "example": "jane@example.com"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": null
+          },
+          "profile_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "example": null,
+            "description": "The buyer's CRM profile ID. Null when no profile is linked."
+          }
+        }
+      },
+      "ticket_v2_artifact": {
+        "type": "object",
+        "description": "A downloadable proof of the ticket. Normally exactly 3 entries - one each for PDF, QR code, and wallet pass, in that order. Exception: a season pass's individual event tickets have an empty list until that event is activated, since no files exist yet.",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "example": "pdf",
+            "description": "pdf | qrcode | pkpass"
+          },
+          "status": {
+            "type": "string",
+            "example": "ready",
+            "description": "\"ready\" once the file is available to download, \"pending\" until then."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true,
+            "example": "https://tuploads.s3.amazonaws.com/.../ticket.pdf",
+            "description": "Where to download the file. Null until it is ready - the QR code is usually ready almost immediately, while the PDF and wallet pass may take a little longer to generate."
+          }
+        },
+        "required": [
+          "kind",
+          "status",
+          "url"
+        ]
+      },
+      "ticket_v2_product_relationship": {
+        "type": "object",
+        "nullable": true,
+        "description": "Included only when you request `?include=product` (or `?include=event_tickets.product` for a season pass's event tickets). Once included, the product data is always present.",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "products"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "related": {
+                "type": "string",
+                "nullable": true,
+                "format": "uri",
+                "example": "/inventory/v1/{account_id}/{event_uuid}/products/{product_uuid}",
+                "description": "Null in the rare case this ticket has no associated event to link to."
+              }
+            },
+            "required": [
+              "related"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ticket_v2_inventory_relationship": {
+        "type": "object",
+        "nullable": true,
+        "description": "Included only when you request `?include=inventory` (or `?include=event_tickets.inventory` for a season pass's event tickets).",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "event_inventories",
+                "description": "The resource type of the included inventory, e.g. `event_inventories`, `season_pass_inventories`, `gift_card_inventories`, or `subscription_plan_inventories`, depending on what kind of product this ticket is for."
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "related": {
+                "type": "string",
+                "format": "uri",
+                "example": "/inventory/v2/{account_id}/{event_uuid}"
+              }
+            },
+            "required": [
+              "related"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "links"
+        ]
+      },
+      "ticket_v2_ticket_linkage": {
+        "type": "object",
+        "description": "JSON:API resource linkage to another ticket.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "tickets"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ]
+      },
+      "ticket_v2_season_pass_ticket_relationship": {
+        "type": "object",
+        "nullable": true,
+        "description": "Links to the season pass ticket this ticket belongs to. Present whenever it applies, without `?include=` (which does not accept it); like every relationship, left out when a `?fields=` sparse fieldset omits it.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ticket_v2_ticket_linkage"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ticket_v2_subscription_ticket_relationship": {
+        "type": "object",
+        "nullable": true,
+        "description": "Links to the subscription ticket this per-match ticket was issued for. Present whenever it applies, without `?include=` (which does not accept it); like every relationship, left out when a `?fields=` sparse fieldset omits it.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ticket_v2_ticket_linkage"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ticket_v2_subscription_relationship": {
+        "type": "object",
+        "nullable": true,
+        "description": "Present only when all three hold: the ticket's `kind` is `subscription_ticket`, `?include=subscription` was requested, and the ticket's order actually resolves to a live subscription.",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "subscriptions"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "related": {
+                "type": "string",
+                "format": "uri",
+                "example": "/subscriptions/v2/{account_id}/{subscription_id}"
+              }
+            },
+            "required": [
+              "related"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "links"
+        ]
+      },
+      "ticket_v2_event_tickets_relationship": {
+        "type": "object",
+        "nullable": true,
+        "description": "Included only when you request `?include=event_tickets`. Empty array for tickets that aren't season passes or subscriptions - never null.",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "tickets"
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "required": [
+                "type",
+                "id"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ticket_v2_item_grosses_relationship": {
+        "type": "object",
+        "description": "Included only when you request `?include=item_grosses`, and left out (not empty) when the ticket has no sales record yet: before it is paid, and for a few seconds after. The ticket's own record first; a closed bundle ticket then lists one record per part ticket, refunded parts included.",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "example": "item_grosses"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "The id of the ticket the record is for."
+                }
+              },
+              "required": [
+                "type",
+                "id"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ticket_v2_included_item_gross": {
+        "type": "object",
+        "description": "One sales record, included when you request `?include=item_grosses`: what one ticket was sold at, as recorded when its order was paid. Money amounts are integers in minor currency units. `vat_amount` is the VAT of `actual_price`, so the records of an order add up to its VAT. A closed bundle is sold on its parts: in most cases the bundle's own record has an `actual_price`, `vat_rate` and `vat_amount` of 0 and each part's record holds its share of the bundle price at the part's own rate; a bundle booked with item prices holds the whole price on its own record, at the bundle's rate, with its parts at 0.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id of the ticket the record is for (same as `inventory_item_id`)."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "item_grosses"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "description": "Every attribute is returned unless `fields[item_grosses]` names a subset; then only those are.",
+            "properties": {
+              "inventory_item_id": {
+                "type": "string",
+                "description": "The id of the ticket the record is for."
+              },
+              "bundle_inventory_item_id": {
+                "type": "string",
+                "nullable": true,
+                "description": "For a bundle's part, closed or open: the id of the bundle ticket it was sold in. Null otherwise. Only a closed bundle ticket lists its parts' records; an open bundle ticket lists its own record only."
+              },
+              "product_id": {
+                "type": "string",
+                "format": "uuid",
+                "nullable": true,
+                "description": "The UUID of the product the ticket was sold as."
+              },
+              "title": {
+                "type": "string",
+                "nullable": true,
+                "example": "Concert",
+                "description": "The product's title as it was when the ticket was sold."
+              },
+              "currency": {
+                "type": "string",
+                "example": "NOK",
+                "description": "The 3-letter currency code of the amounts below."
+              },
+              "retail_price": {
+                "type": "integer",
+                "example": 50000,
+                "description": "The product's list price, VAT and fee included, as it was sold. 0 for a closed bundle's own record."
+              },
+              "actual_price": {
+                "type": "integer",
+                "example": 45455,
+                "description": "What was paid for the ticket, VAT and fee included."
+              },
+              "discount_amount": {
+                "type": "integer",
+                "example": 4545,
+                "description": "The discount applied to the ticket, counted off its `retail_price` and capped at it. Not always `retail_price` − `actual_price`: a price the seller set without a discount, or a closed bundle's own record (whose `retail_price` is 0), shows 0 here."
+              },
+              "vat_rate": {
+                "type": "number",
+                "example": 0.12,
+                "description": "The VAT rate of `actual_price`, as a decimal (0.12 = 12%). 0 for a closed bundle's own record when its price was split over its parts. Stored as a whole percentage: a fractional product rate is cut (13.5% gives 0.13), and `vat_amount` is counted at the cut rate (known limitation)."
+              },
+              "vat_amount": {
+                "type": "integer",
+                "example": 4870,
+                "description": "The VAT in `actual_price`, booking fee included: the whole of `actual_price` is taxed at `vat_rate`, the rate checkout and the receipt tax the booking fee at too. Rounded once, as the receipt counts it."
+              },
+              "transaction_date": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "description": "When the sale was recorded."
+              },
+              "refunded_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "description": "When the ticket was refunded. Null unless it was."
+              },
+              "settlement_types": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "example": [
+                  "checkout"
+                ],
+                "description": "How the order was paid."
+              },
+              "sales_channel": {
+                "type": "string",
+                "nullable": true,
+                "example": "web",
+                "description": "Where the ticket was sold, e.g. `web` or `pos`."
+              },
+              "marketing_consent": {
+                "type": "boolean",
+                "nullable": true,
+                "example": true,
+                "description": "Whether the buyer agreed at checkout to receive marketing from the organizer. Null when the event did not ask. The same for every record of an order."
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ]
+      },
+      "ticket_v2_attributes": {
+        "type": "object",
+        "description": "Shared attributes shape for both the top-level `data` resource and any season-pass event ticket nested in `included` (via ?include=event_tickets).",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "example": "ticket",
+            "description": "ticket | season_pass_ticket | subscription_ticket - the kind of product this ticket is for. A season pass's or subscription's individual event tickets are also reported as \"ticket\"."
+          },
+          "reference": {
+            "type": "string",
+            "nullable": true,
+            "example": "TC-10042",
+            "description": "A short human-readable reference for this ticket. Null if none was generated, and null after the event once the reference has moved to `original_reference`."
+          },
+          "original_reference": {
+            "type": "string",
+            "nullable": true,
+            "description": "The reference kept after the event. Two months after the event ends the reference moves here and `reference` becomes null. Null until then (empty values are returned as null). Revoked and superseded tickets can also have a value here, which for a ticket from a subscription migration can be the reference of the old ticket."
+          },
+          "status": {
+            "type": "string",
+            "example": "issued",
+            "description": "pending | dormant | issued | used | expired | refunded - never null. Precedence is refunded, unpaid pending, dormant, used, expired, then issued. Dormant applies to a couponized season pass and to a season pass event ticket whose parent has not yet been couponized."
+          },
+          "valid_for_entry": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether this ticket can currently be used for entry. False for a refunded ticket, a ticket whose order is not paid, a couponized season pass, and an event ticket whose parent season pass has not yet been couponized; true for any other paid, non-refunded ticket (the season pass before couponization, an activated event ticket, and every other ticket kind). Never true for a refunded or unpaid ticket. Never null."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "holder": {
+            "$ref": "#/components/schemas/ticket_v2_holder"
+          },
+          "place": {
+            "$ref": "#/components/schemas/ticket_v2_place"
+          },
+          "buyer": {
+            "$ref": "#/components/schemas/ticket_v2_buyer"
+          },
+          "booking_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "example": "d65990d3-a76f-4cbf-9e41-2304e13dbf38",
+            "description": "ID of the completed order this ticket belongs to, present only once the order has been paid. Exactly one of `booking_id` / `reservation_id` is ever set."
+          },
+          "reservation_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "example": null,
+            "description": "ID of the order this ticket belongs to while it is still an unpaid reservation. Exactly one of `booking_id` / `reservation_id` is ever set."
+          },
+          "validated_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": null,
+            "description": "When this ticket was first scanned for entry, in the event's own local time. Null until it has been scanned at least once."
+          },
+          "ordered_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-03-01T09:55:00-04:00",
+            "description": "When the order this ticket belongs to was placed, in the event's own local time."
+          },
+          "season_pass_ticket_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "example": null,
+            "description": "ID of the season pass ticket this ticket belongs to. Null unless this is one of the event tickets a season pass covers; mirrors the `season_pass_ticket` relationship."
+          },
+          "subscription_ticket_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "example": null,
+            "description": "ID of the subscription ticket this ticket was issued for. Null unless this is a per-match ticket of a subscription; mirrors the `subscription_ticket` relationship."
+          },
+          "deactivated": {
+            "type": "boolean",
+            "example": false,
+            "description": "Whether this ticket has been manually deactivated by the organizer."
+          },
+          "active": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether this ticket is currently active. False if it has been deactivated, released back to inventory, refunded (including the event tickets of a refunded season pass), or has a refund in progress."
+          },
+          "pricing": {
+            "$ref": "#/components/schemas/ticket_v2_pricing"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/ticket_v2_usage"
+          },
+          "artifacts": {
+            "type": "array",
+            "description": "Downloadable proof-of-ticket files. Empty for a season pass's event tickets before they have been activated; otherwise always the 3 entries described in `ticket_v2_artifact`.",
+            "items": {
+              "$ref": "#/components/schemas/ticket_v2_artifact"
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "reference",
+          "original_reference",
+          "status",
+          "valid_for_entry",
+          "created_at",
+          "artifacts",
+          "holder",
+          "buyer",
+          "place",
+          "booking_id",
+          "reservation_id",
+          "validated_at",
+          "ordered_at",
+          "deactivated",
+          "active",
+          "pricing",
+          "usage"
+        ]
+      },
+      "ticket_v2_pricing_breakdown": {
+        "type": "object",
+        "description": "A breakdown of one part of the price (either the ticket itself or the booking fee) into its pre-VAT amount and VAT. All amounts are integers in minor currency units (e.g. cents).",
+        "properties": {
+          "net": {
+            "type": "integer",
+            "example": 2000,
+            "description": "Amount before VAT, in minor currency units."
+          },
+          "vat_rate": {
+            "type": "number",
+            "format": "float",
+            "example": 0.25,
+            "description": "VAT rate as a fraction (e.g. 0.25 for 25%)."
+          },
+          "vat_amount": {
+            "type": "integer",
+            "example": 500,
+            "description": "The VAT amount, in minor currency units."
+          },
+          "gross": {
+            "type": "integer",
+            "example": 2500,
+            "description": "Amount including VAT, in minor currency units."
+          }
+        },
+        "required": [
+          "net",
+          "vat_rate",
+          "vat_amount",
+          "gross"
+        ]
+      },
+      "ticket_v2_pricing": {
+        "type": "object",
+        "nullable": true,
+        "description": "A full breakdown of what this ticket costs. Null if pricing has not been calculated for this ticket yet. All monetary values are integers in minor currency units (e.g. 2750 means 27.50 in the ticket's currency).",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "example": "NOK",
+            "description": "The 3-letter currency code this ticket was priced in."
+          },
+          "presentation": {
+            "type": "string",
+            "example": "as_separate_element",
+            "description": "part_of_price | as_separate_element - whether the organizer includes the booking fee inside the ticket price, or shows it as a separate line item."
+          },
+          "total_price": {
+            "type": "integer",
+            "example": 2750,
+            "description": "The total amount actually charged for this ticket, in minor currency units."
+          },
+          "retail_price": {
+            "type": "integer",
+            "example": 2750,
+            "description": "The ticket's list price before any discount, in minor currency units."
+          },
+          "discount_amount": {
+            "type": "integer",
+            "example": 0,
+            "description": "The amount discounted off the list price, in minor currency units."
+          },
+          "refunded_amount": {
+            "type": "integer",
+            "example": 0,
+            "description": "The amount refunded for this ticket. Equal to `total_price` once refunded, otherwise 0."
+          },
+          "product_price": {
+            "$ref": "#/components/schemas/ticket_v2_pricing_breakdown",
+            "description": "Breakdown of the ticket's own price."
+          },
+          "booking_fee": {
+            "$ref": "#/components/schemas/ticket_v2_pricing_breakdown",
+            "description": "Breakdown of the booking fee."
+          }
+        },
+        "required": [
+          "currency",
+          "presentation",
+          "total_price",
+          "retail_price",
+          "discount_amount",
+          "refunded_amount",
+          "product_price",
+          "booking_fee"
+        ]
+      },
+      "ticket_v2_usage_event": {
+        "type": "object",
+        "description": "One scan of this ticket at the door. `validator`, `department_id`, and `validation_period_id` are left out of the response entirely (not sent as null) when there is no value recorded for them.",
+        "properties": {
+          "used_at": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-08-01T19:02:11+02:00",
+            "description": "When this ticket was scanned."
+          },
+          "validator": {
+            "type": "string",
+            "nullable": true,
+            "example": "Jane Gatekeeper",
+            "description": "Name of the staff member or device that performed the scan. Null if not recorded."
+          },
+          "department_id": {
+            "type": "integer",
+            "nullable": true,
+            "example": null,
+            "description": "ID of the department that performed the scan, if department-level tracking is used. Null otherwise."
+          },
+          "validation_period_id": {
+            "type": "integer",
+            "nullable": true,
+            "example": null,
+            "description": "ID of the specific entry window this scan was recorded against, if applicable. Null otherwise."
+          }
+        },
+        "required": [
+          "used_at"
+        ]
+      },
+      "ticket_v2_usage": {
+        "type": "object",
+        "description": "How much this ticket has been used, and its scan history. For a season pass or subscription, these numbers are totalled across all of its individual event tickets.",
+        "properties": {
+          "used_count": {
+            "type": "integer",
+            "example": 0,
+            "description": "Number of times this ticket has been scanned for entry (or, for a season pass or subscription, the number of its event tickets already used)."
+          },
+          "max_uses_count": {
+            "type": "integer",
+            "example": 1,
+            "description": "Total number of scans this ticket allows (or, for a season pass or subscription, its total number of event tickets)."
+          },
+          "remaining_uses_count": {
+            "type": "integer",
+            "example": 1,
+            "description": "Number of uses left - `max_uses_count` minus `used_count`."
+          },
+          "usage_events": {
+            "type": "array",
+            "description": "The individual scan events for this ticket, in chronological order.",
+            "items": {
+              "$ref": "#/components/schemas/ticket_v2_usage_event"
+            }
+          }
+        },
+        "required": [
+          "used_count",
+          "max_uses_count",
+          "remaining_uses_count",
+          "usage_events"
+        ]
+      },
+      "ticket_v2_included_product": {
+        "type": "object",
+        "description": "The product (ticket type) this ticket was bought for. Included when you request `?include=product` (or `?include=event_tickets.product`).",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "example": "products"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "nullable": true,
+                "example": "VIP Ticket"
+              },
+              "kind": {
+                "type": "string",
+                "example": "ticket",
+                "description": "`ticket` | `season_pass_ticket` | `subscription_ticket` - the kind of product this is. Does not affect this resource's JSON:API `type`, which is always `products`."
+              },
+              "description": {
+                "type": "string",
+                "nullable": true,
+                "example": "Front-row seating with lounge access.",
+                "description": "A plain-text description of the product. Null when none was set."
+              },
+              "capacity": {
+                "type": "object",
+                "nullable": true,
+                "description": "The area/room this product grants access to. Null when the product has no associated capacity.",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "2fb200ca-740f-4102-9c60-482915d88966"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "Main Hall"
+                  }
+                }
+              },
+              "category": {
+                "type": "object",
+                "nullable": true,
+                "description": "The category this product belongs to. Null when uncategorized.",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "a37c8450-e927-427c-a734-58244c15b36c"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "VIP"
+                  }
+                }
+              },
+              "availability": {
+                "type": "object",
+                "description": "The product's remaining stock and sales window.",
+                "properties": {
+                  "remaining": {
+                    "type": "integer",
+                    "example": 190,
+                    "description": "Tickets still purchasable, not capped by max_per_order. Never null."
+                  },
+                  "max_per_order": {
+                    "type": "integer",
+                    "example": 5,
+                    "description": "Max quantity per single reservation. Never null."
+                  },
+                  "min_per_order": {
+                    "type": "integer",
+                    "example": 1,
+                    "description": "Min quantity per reservation. Never null."
+                  },
+                  "publish_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true,
+                    "example": "2026-01-01T10:00:00Z",
+                    "description": "Null means available from creation."
+                  },
+                  "unpublish_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true,
+                    "example": "2026-12-31T23:59:59Z",
+                    "description": "Null means no cutoff."
+                  }
+                },
+                "required": [
+                  "remaining",
+                  "max_per_order",
+                  "min_per_order",
+                  "publish_at",
+                  "unpublish_at"
+                ]
+              },
+              "time_validation": {
+                "type": "object",
+                "description": "The product's own entry-validity window, if it has one independent of the event's own dates.",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean",
+                    "example": false,
+                    "description": "Whether this product has its own validity window, distinct from the event dates."
+                  },
+                  "valid_from": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true,
+                    "example": "2024-06-01T00:00:00+02:00",
+                    "description": "When this product becomes valid for entry. Falls back to the event start when `enabled` is false."
+                  },
+                  "valid_till": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true,
+                    "example": "2024-06-01T23:00:00+02:00",
+                    "description": "When this product stops being valid for entry. Falls back to the event end when `enabled` is false."
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "valid_from",
+                  "valid_till"
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "kind",
+              "description",
+              "capacity",
+              "category",
+              "availability",
+              "time_validation"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ]
+      },
+      "ticket_v2_included_event_inventory": {
+        "type": "object",
+        "description": "The event (or other inventory item, such as a season pass or gift card) this ticket is for. Included when you request `?include=inventory` (or `?include=event_tickets.inventory`).",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "example": "event_inventories",
+            "description": "The resource type of this inventory item, e.g. `event_inventories`, `season_pass_inventories`, `gift_card_inventories`, or `subscription_plan_inventories`, depending on what kind of product this ticket is for."
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "nullable": true,
+                "example": "Summer Festival 2024"
+              },
+              "name": {
+                "type": "string",
+                "nullable": true,
+                "example": "Summer Festival 2024",
+                "description": "Same as `title`, kept for backwards compatibility."
+              },
+              "description": {
+                "type": "string",
+                "nullable": true,
+                "example": null
+              },
+              "territory": {
+                "type": "string",
+                "nullable": false,
+                "example": "no",
+                "description": "The country/market this event belongs to. Never null."
+              },
+              "timezone": {
+                "type": "string",
+                "nullable": true,
+                "example": "Europe/Oslo"
+              },
+              "starts_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "example": "2024-06-01T18:00:00+02:00",
+                "description": "When the event starts. Null if no start time is set."
+              },
+              "ends_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "example": "2024-06-01T23:00:00+02:00",
+                "description": "When the event ends. Null if no end time is set."
+              },
+              "location": {
+                "type": "object",
+                "description": "Always an object once this attribute is active - individual keys below may still be null.",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "Ekebergsletta"
+                  },
+                  "street_address": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "Kongsveien 1"
+                  },
+                  "latitude": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "59.9006"
+                  },
+                  "longitude": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "10.7710"
+                  }
+                }
+              },
+              "kind": {
+                "type": "string",
+                "example": "event",
+                "description": "What kind of inventory this is: event | daily_time_slot | time_slot | season_pass | subscription_plan | gift_card | membership | cash_free | click_card | voucher."
+              },
+              "authentication_required": {
+                "type": "boolean",
+                "example": false,
+                "description": "Whether entry requires an authenticated profile (event-page profiling mode). Never null."
+              },
+              "affected_by_access_code": {
+                "type": "boolean",
+                "example": true,
+                "description": "Whether any of this inventory's products are gated behind a promo/access code. Never null."
+              },
+              "ingress": {
+                "type": "string",
+                "nullable": true,
+                "example": "Doors open at 18:00",
+                "description": "Free-text entry instructions. Null when none was set."
+              }
+            },
+            "required": [
+              "title",
+              "name",
+              "description",
+              "territory",
+              "timezone",
+              "starts_at",
+              "ends_at",
+              "location",
+              "kind",
+              "authentication_required",
+              "affected_by_access_code",
+              "ingress"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri",
+                "example": "/inventory/v2/{account_id}/{inventory_id}"
+              },
+              "image_url": {
+                "type": "string",
+                "format": "uri",
+                "example": "http://localhost:3000/images/defaults/default_event_image.png",
+                "description": "Falls back to a default placeholder image when the event has none of its own."
+              }
+            },
+            "required": [
+              "self",
+              "image_url"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ]
+      },
+      "ticket_v2_included_subscription": {
+        "type": "object",
+        "description": "The subscription this ticket belongs to. Included when you request `?include=subscription`; only present for a ticket whose `kind` is `subscription_ticket`.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "example": "subscriptions"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "type": "string",
+                "example": "active",
+                "description": "active | overdue | cancelled | terminated | modified | future | frozen | unknown"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "next_process_at": {
+                "type": "string",
+                "format": "date",
+                "nullable": true,
+                "example": "2026-09-01",
+                "description": "When the next recurring charge is due. Null once the subscription has terminated."
+              },
+              "terminates_at": {
+                "type": "string",
+                "format": "date",
+                "nullable": true,
+                "example": null,
+                "description": "When the subscription is scheduled to terminate, if a termination has been requested. Null otherwise."
+              },
+              "terminated_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "example": null,
+                "description": "When the subscription actually terminated. Null while still active."
+              },
+              "frozen_to": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "example": null,
+                "description": "When a temporary freeze ends. Null unless the subscription is currently frozen."
+              },
+              "lock_period": {
+                "type": "integer",
+                "nullable": true,
+                "example": null,
+                "description": "Minimum number of billing periods the subscriber is locked into, if any."
+              },
+              "preferred_payment_day": {
+                "type": "integer",
+                "nullable": true,
+                "example": 1,
+                "description": "Day of the month the subscriber prefers to be charged on."
+              },
+              "payment_active": {
+                "type": "boolean",
+                "example": true,
+                "description": "Whether recurring payment collection is currently active for this subscription."
+              }
+            },
+            "required": [
+              "state",
+              "created_at",
+              "next_process_at",
+              "terminates_at",
+              "terminated_at",
+              "frozen_to",
+              "lock_period",
+              "preferred_payment_day",
+              "payment_active"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ]
+      },
+      "ticket_v2_included_ticket": {
+        "type": "object",
+        "description": "One of a season pass's or subscription's individual event tickets, included when you request `?include=event_tickets`. Same shape as the top-level ticket resource.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "example": "tickets"
+          },
+          "attributes": {
+            "$ref": "#/components/schemas/ticket_v2_attributes"
+          },
+          "links": {
+            "type": "object",
+            "description": "This event ticket's own `self`/`manage_url`, pointing at itself (not the parent season pass ticket).",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "manage_url": {
+                "type": "string",
+                "format": "uri",
+                "nullable": true
+              }
+            },
+            "required": [
+              "self",
+              "manage_url"
+            ]
+          },
+          "relationships": {
+            "type": "object",
+            "description": "Every event ticket here links back to its season pass via `season_pass_ticket`. `product`/`inventory` appear only if you also request `?include=event_tickets.product` / `event_tickets.inventory`.",
+            "properties": {
+              "season_pass_ticket": {
+                "$ref": "#/components/schemas/ticket_v2_season_pass_ticket_relationship"
+              },
+              "product": {
+                "$ref": "#/components/schemas/ticket_v2_product_relationship",
+                "description": "Present only when ?include=event_tickets.product"
+              },
+              "inventory": {
+                "$ref": "#/components/schemas/ticket_v2_inventory_relationship",
+                "description": "Present only when ?include=event_tickets.inventory"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ]
+      },
+      "ticket_v2": {
+        "type": "object",
+        "description": "A single ticket. `holder`, `buyer`, `place`, `booking_id`, and `reservation_id` are always included (their value may be null); everything under `relationships`/`included` is opt-in via `?include=` and is left out entirely (not null) when not requested.",
+        "example": {
+          "data": {
+            "id": "d65990d3-a76f-4cbf-9e41-2304e13dbf38",
+            "type": "tickets",
+            "attributes": {
+              "kind": "ticket",
+              "reference": "TC-10042",
+              "original_reference": null,
+              "status": "issued",
+              "valid_for_entry": true,
+              "created_at": "2024-03-01T10:00:00.000Z",
+              "holder": {
+                "id": null,
+                "first_name": "John",
+                "last_name": "Doe",
+                "email": "john@example.com",
+                "phone": null
+              },
+              "buyer": {
+                "id": null,
+                "first_name": "Jane",
+                "last_name": "Doe",
+                "email": "jane@example.com",
+                "phone": null
+              },
+              "place": {
+                "section": "VIP",
+                "row": "5",
+                "seat": "12",
+                "entrance": "Gate A",
+                "gate_ids": [],
+                "arena_id": null
+              },
+              "booking_id": "d65990d3-a76f-4cbf-9e41-2304e13dbf38",
+              "reservation_id": null,
+              "deactivated": false,
+              "active": true,
+              "pricing": {
+                "currency": "NOK",
+                "presentation": "as_separate_element",
+                "total_price": 2750,
+                "retail_price": 2750,
+                "discount_amount": 0,
+                "refunded_amount": 0,
+                "product_price": {
+                  "net": 2000,
+                  "vat_rate": 0.25,
+                  "vat_amount": 500,
+                  "gross": 2500
+                },
+                "booking_fee": {
+                  "net": 400,
+                  "vat_rate": 0.25,
+                  "vat_amount": 100,
+                  "gross": 500
+                }
+              },
+              "usage": {
+                "used_count": 0,
+                "max_uses_count": 1,
+                "remaining_uses_count": 1,
+                "usage_events": []
+              },
+              "artifacts": [
+                {
+                  "kind": "pdf",
+                  "status": "ready",
+                  "url": "https://tuploads.s3.amazonaws.com/.../ticket.pdf"
+                },
+                {
+                  "kind": "qrcode",
+                  "status": "ready",
+                  "url": "https://tuploads.s3.amazonaws.com/.../qr.png"
+                },
+                {
+                  "kind": "pkpass",
+                  "status": "pending",
+                  "url": null
+                }
+              ]
+            },
+            "relationships": {},
+            "links": {
+              "self": "/tickets/v2/{account_id}/{ticket_id}",
+              "manage_url": "/admin/events/entities/1088962/items?order_id=48354868"
+            }
+          }
+        },
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "example": "d65990d3-a76f-4cbf-9e41-2304e13dbf38"
+              },
+              "type": {
+                "type": "string",
+                "example": "tickets"
+              },
+              "attributes": {
+                "$ref": "#/components/schemas/ticket_v2_attributes"
+              },
+              "links": {
+                "type": "object",
+                "description": "Always present, independent of `?fields=`/`?include=` - same as a JSON:API resource-object `self` link.",
+                "properties": {
+                  "self": {
+                    "type": "string",
+                    "format": "uri",
+                    "example": "/tickets/v2/{account_id}/{ticket_id}"
+                  },
+                  "manage_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "nullable": true,
+                    "description": "Deep link into the TicketCo admin UI to manage the order this ticket belongs to, without exposing the internal event id as its own field. Null when this ticket kind has no admin management page.",
+                    "example": "/admin/events/entities/1088962/items?order_id=48354868"
+                  }
+                },
+                "required": [
+                  "self",
+                  "manage_url"
+                ]
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "inventory": {
+                    "$ref": "#/components/schemas/ticket_v2_inventory_relationship",
+                    "description": "?include=inventory"
+                  },
+                  "product": {
+                    "$ref": "#/components/schemas/ticket_v2_product_relationship",
+                    "description": "?include=product"
+                  },
+                  "event_tickets": {
+                    "$ref": "#/components/schemas/ticket_v2_event_tickets_relationship",
+                    "description": "?include=event_tickets"
+                  },
+                  "season_pass_ticket": {
+                    "$ref": "#/components/schemas/ticket_v2_season_pass_ticket_relationship",
+                    "description": "Data-driven, not ?include=-gated - see schema."
+                  },
+                  "subscription_ticket": {
+                    "$ref": "#/components/schemas/ticket_v2_subscription_ticket_relationship",
+                    "description": "Data-driven, not ?include=-gated - see schema."
+                  },
+                  "subscription": {
+                    "$ref": "#/components/schemas/ticket_v2_subscription_relationship",
+                    "description": "?include=subscription - only present when `kind` is `subscription_ticket`."
+                  },
+                  "item_grosses": {
+                    "$ref": "#/components/schemas/ticket_v2_item_grosses_relationship",
+                    "description": "?include=item_grosses - left out until the ticket has a sales record."
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          },
+          "included": {
+            "type": "array",
+            "description": "Present when `?include=` requests at least one related resource (product, inventory, event_tickets, subscription, item_grosses, or their nested forms). Each entry is one of the shapes below, distinguished by `type`.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ticket_v2_included_ticket"
+                },
+                {
+                  "$ref": "#/components/schemas/ticket_v2_included_product"
+                },
+                {
+                  "$ref": "#/components/schemas/ticket_v2_included_event_inventory"
+                },
+                {
+                  "$ref": "#/components/schemas/ticket_v2_included_subscription"
+                },
+                {
+                  "$ref": "#/components/schemas/ticket_v2_included_item_gross"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "404"
+          },
+          "code": {
+            "type": "string",
+            "example": "TICKET_1001"
+          },
+          "title": {
+            "type": "string",
+            "example": "Not Found"
+          },
+          "detail": {
+            "type": "string",
+            "example": "The requested ticket could not be found."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string"
+              },
+              "parameter": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

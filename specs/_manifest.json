@@ -1,0 +1,292 @@
+[
+  {
+    "name": "Arenas",
+    "component": "arenas",
+    "version": "v2",
+    "url": "https://ticketco.events/docs/api/arenas/v2/swagger.json",
+    "output": "arenas_v2.json",
+    "title": "Arenas",
+    "openapi": "3.0.1",
+    "paths": 2
+  },
+  {
+    "name": "Authentications",
+    "component": "authentications",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/authentications/v1/swagger.json",
+    "output": "authentications_v1.json",
+    "title": "Authentications",
+    "openapi": "3.0.1",
+    "paths": 2
+  },
+  {
+    "name": "Authorizations",
+    "component": "authorizations",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/authorizations/v1/swagger.json",
+    "output": "authorizations_v1.json",
+    "title": "Authorizations",
+    "openapi": "3.0.1",
+    "paths": 1
+  },
+  {
+    "name": "Bookings",
+    "component": "bookings",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/bookings/v1/swagger.json",
+    "output": "bookings_v1.json",
+    "title": "Bookings",
+    "openapi": "3.0.1",
+    "paths": 2
+  },
+  {
+    "name": "Brandings",
+    "component": "brandings",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/brandings/v1/swagger.json",
+    "output": "brandings_v1.json",
+    "title": "Brandings",
+    "openapi": "3.0.1",
+    "paths": 1
+  },
+  {
+    "name": "Configurations",
+    "component": "configurations",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/configurations/v1/swagger.json",
+    "output": "configurations_v1.json",
+    "title": "Configurations",
+    "openapi": "3.0.1",
+    "paths": 2
+  },
+  {
+    "name": "Core",
+    "component": "core",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/core/v1/swagger.json",
+    "output": "core_v1.json",
+    "title": "Core",
+    "openapi": "3.0.1",
+    "paths": 23
+  },
+  {
+    "name": "Discounts",
+    "component": "discounts",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/discounts/v1/swagger.json",
+    "output": "discounts_v1.json",
+    "title": "Discounts",
+    "openapi": "3.0.1",
+    "paths": 5
+  },
+  {
+    "name": "Distributions",
+    "component": "distributions",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/distributions/v1/swagger.json",
+    "output": "distributions_v1.json",
+    "title": "Distributions API V1",
+    "openapi": "3.0.1",
+    "paths": 2
+  },
+  {
+    "name": "Eligibility",
+    "component": "eligibility",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/eligibility/v1/swagger.json",
+    "output": "eligibility_v1.json",
+    "title": "Eligibility API V1",
+    "openapi": "3.0.1",
+    "paths": 8
+  },
+  {
+    "name": "Events V1",
+    "component": "events",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/events/v1/swagger.json",
+    "output": "events_v1.json",
+    "title": "Events",
+    "openapi": "3.0.1",
+    "paths": 10
+  },
+  {
+    "name": "Events V2",
+    "component": "events",
+    "version": "v2",
+    "url": "https://ticketco.events/docs/api/events/v2/swagger.json",
+    "output": "events_v2.json",
+    "title": "Events",
+    "openapi": "3.0.1",
+    "paths": 7
+  },
+  {
+    "name": "Gift Cards",
+    "component": "gift_cards",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/gift_cards/v1/swagger.json",
+    "output": "gift_cards_v1.json",
+    "title": "Gift Cards",
+    "openapi": "3.0.1",
+    "paths": 7
+  },
+  {
+    "name": "Inventory V1",
+    "component": "inventory",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/inventory/v1/swagger.json",
+    "output": "inventory_v1.json",
+    "title": "Inventory",
+    "openapi": "3.0.1",
+    "paths": 10
+  },
+  {
+    "name": "Inventory V2",
+    "component": "inventory",
+    "version": "v2",
+    "url": "https://ticketco.events/docs/api/inventory/v2/swagger.json",
+    "output": "inventory_v2.json",
+    "title": "Inventory",
+    "openapi": "3.0.1",
+    "paths": 2
+  },
+  {
+    "name": "Loyalty",
+    "component": "loyalty",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/loyalty/v1/swagger.json",
+    "output": "loyalty_v1.json",
+    "title": "Loyalty",
+    "openapi": "3.0.1",
+    "paths": 3
+  },
+  {
+    "name": "Offers",
+    "component": "offers",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/offers/v1/swagger.json",
+    "output": "offers_v1.json",
+    "title": "Offers",
+    "openapi": "3.0.1",
+    "paths": 19
+  },
+  {
+    "name": "Public",
+    "component": "public",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/public/v1/swagger.json",
+    "output": "public_v1.json",
+    "title": "Public",
+    "openapi": "3.0.1",
+    "paths": 12
+  },
+  {
+    "name": "Reservations",
+    "component": "reservations",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/reservations/v1/swagger.json",
+    "output": "reservations_v1.json",
+    "title": "Reservations",
+    "openapi": "3.0.1",
+    "paths": 9
+  },
+  {
+    "name": "Search",
+    "component": "search",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/search/v1/swagger.json",
+    "output": "search_v1.json",
+    "title": "Search",
+    "openapi": "3.0.1",
+    "paths": 2
+  },
+  {
+    "name": "Season Passes",
+    "component": "season_passes",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/season_passes/v1/swagger.json",
+    "output": "season_passes_v1.json",
+    "title": "Season Passes",
+    "openapi": "3.0.1",
+    "paths": 2
+  },
+  {
+    "name": "SMS",
+    "component": "sms",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/sms/v1/swagger.json",
+    "output": "sms_v1.json",
+    "title": "SMS",
+    "openapi": "3.0.1",
+    "paths": 4
+  },
+  {
+    "name": "Subscriptions",
+    "component": "subscriptions",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/subscriptions/v1/swagger.json",
+    "output": "subscriptions_v1.json",
+    "title": "Subscriptions API V1",
+    "openapi": "3.0.1",
+    "paths": 12
+  },
+  {
+    "name": "Subscriptions V2",
+    "component": "subscriptions",
+    "version": "v2",
+    "url": "https://ticketco.events/docs/api/subscriptions/v2/swagger.json",
+    "output": "subscriptions_v2.json",
+    "title": "Subscriptions",
+    "openapi": "3.0.1",
+    "paths": 1
+  },
+  {
+    "name": "Tickets V1",
+    "component": "tickets",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/tickets/v1/swagger.json",
+    "output": "tickets_v1.json",
+    "title": "Tickets",
+    "openapi": "3.0.1",
+    "paths": 8
+  },
+  {
+    "name": "Tickets V2",
+    "component": "tickets",
+    "version": "v2",
+    "url": "https://ticketco.events/docs/api/tickets/v2/swagger.json",
+    "output": "tickets_v2.json",
+    "title": "Tickets",
+    "openapi": "3.0.1",
+    "paths": 2
+  },
+  {
+    "name": "Token",
+    "component": "token",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/token/v1/swagger.json",
+    "output": "token_v1.json",
+    "title": "Token",
+    "openapi": "3.0.1",
+    "paths": 2
+  },
+  {
+    "name": "Users",
+    "component": "users",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/users/v1/swagger.json",
+    "output": "users_v1.json",
+    "title": "Users",
+    "openapi": "3.0.1",
+    "paths": 10
+  },
+  {
+    "name": "Validators",
+    "component": "validators",
+    "version": "v1",
+    "url": "https://ticketco.events/docs/api/validators/v1/swagger.json",
+    "output": "validators_v1.json",
+    "title": "Validators",
+    "openapi": "3.0.1",
+    "paths": 2
+  }
+]

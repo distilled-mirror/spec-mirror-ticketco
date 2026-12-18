@@ -1,0 +1,755 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Subscriptions",
+    "version": "v2",
+    "description": ""
+  },
+  "paths": {
+    "/subscriptions/v2/{account_id}/{subscription_id}": {
+      "get": {
+        "summary": "Get subscription details",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Returns a single subscription",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated list of relations to include: buyer, payment_method, termination_actor, subscription_plan, subscription_plan.season_pass_inventories.",
+            "example": "buyer,payment_method",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated sparse fieldset for the subscription itself, e.g. `fields=state,created_at`.",
+            "example": "state,created_at",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful — subscription_plan included",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "c0ce1438-9082-4f41-b2e8-27f22ffaaea2",
+                    "type": "subscriptions",
+                    "attributes": {
+                      "state": "active",
+                      "created_at": "2026-09-25T14:59:56+00:00",
+                      "next_process_at": "2026-10-25",
+                      "terminates_at": null,
+                      "terminated_at": null,
+                      "frozen_to": null,
+                      "lock_period": null,
+                      "preferred_payment_day": null,
+                      "payment_active": true
+                    },
+                    "relationships": {
+                      "buyer": {
+                        "data": {
+                          "id": "cid260925270979715",
+                          "type": "profiles"
+                        }
+                      },
+                      "payment_method": {
+                        "data": {
+                          "id": "1c51f028-755c-431b-aaef-981608ad47e2",
+                          "type": "payment_methods"
+                        },
+                        "links": {
+                          "related": "/payments/v1/d63e6d0e-645e-4c8c-9ef4-4184ec71a90b/payment_methods/1c51f028-755c-431b-aaef-981608ad47e2"
+                        }
+                      },
+                      "termination_actor": {
+                        "data": {
+                          "id": "cid260925848314049",
+                          "type": "users"
+                        }
+                      },
+                      "subscription_plan": {
+                        "data": {
+                          "id": "26bf1294-5916-4637-aaef-5048849cf425",
+                          "type": "subscription_plan_inventories"
+                        },
+                        "links": {
+                          "related": "/inventory/v2/ec2f95aa-1f2f-432b-9344-dd16f07a070a/26bf1294-5916-4637-aaef-5048849cf425"
+                        }
+                      }
+                    },
+                    "links": {
+                      "self": "/subscriptions/v2/ec2f95aa-1f2f-432b-9344-dd16f07a070a/c0ce1438-9082-4f41-b2e8-27f22ffaaea2"
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "26bf1294-5916-4637-aaef-5048849cf425",
+                      "type": "subscription_plan_inventories",
+                      "attributes": {
+                        "title": "Event 796",
+                        "status": "upcoming",
+                        "lock_in_months": 6,
+                        "ends_at": "2026-09-26T15:59:56-04:00"
+                      },
+                      "relationships": {
+                        "season_pass_inventories": {
+                          "data": []
+                        }
+                      },
+                      "links": {
+                        "self": "/inventory/v2/ec2f95aa-1f2f-432b-9344-dd16f07a070a/26bf1294-5916-4637-aaef-5048849cf425",
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_v2"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "unsupported sparse field",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "SUBSCRIPTION_1026",
+                      "title": "Unsupported field.",
+                      "detail": "Unknown field for root: nope",
+                      "source": {
+                        "pointer": "fields"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden — insufficient role",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "account not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "subscription_v2_attributes": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "example": "active",
+            "description": "active | overdue | cancelled | terminated | modified | future | frozen | unknown"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "next_process_at": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "example": "2026-09-01",
+            "description": "When the next recurring charge is due. Null once the subscription has terminated."
+          },
+          "terminates_at": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "example": null,
+            "description": "When the subscription is scheduled to terminate, if a termination has been requested. Null otherwise."
+          },
+          "terminated_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": null,
+            "description": "When the subscription actually terminated. Null while still active."
+          },
+          "frozen_to": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "example": null,
+            "description": "When a temporary freeze ends. Null unless the subscription is currently frozen."
+          },
+          "lock_period": {
+            "type": "integer",
+            "nullable": true,
+            "example": null,
+            "description": "Minimum number of billing periods the subscriber is locked into, if any."
+          },
+          "preferred_payment_day": {
+            "type": "integer",
+            "nullable": true,
+            "example": 1,
+            "description": "Day of the month the subscriber prefers to be charged on."
+          },
+          "payment_active": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether recurring payment collection is currently active for this subscription."
+          }
+        },
+        "required": [
+          "state",
+          "created_at",
+          "next_process_at",
+          "terminates_at",
+          "terminated_at",
+          "frozen_to",
+          "lock_period",
+          "preferred_payment_day",
+          "payment_active"
+        ]
+      },
+      "subscription_v2_buyer_relationship": {
+        "type": "object",
+        "nullable": true,
+        "description": "Included only when you request `?include=buyer`, and only present when the subscription has a linked user.",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "profiles"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "subscription_v2_payment_method_relationship": {
+        "type": "object",
+        "nullable": true,
+        "description": "Included only when you request `?include=payment_method`, and only present when the subscription has a linked payment method. Reference only (ADR-008) — payment_methods belongs to the Payments component, so this never appears in `included`; fetch it via `links.related`.",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "payment_methods"
+              },
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "related": {
+                "type": "string",
+                "format": "uri",
+                "example": "/payments/v1/{account_id}/payment_methods/{id}"
+              }
+            },
+            "required": [
+              "related"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "subscription_v2_termination_actor_relationship": {
+        "type": "object",
+        "nullable": true,
+        "description": "Included only when you request `?include=termination_actor`, and only present when the subscription was terminated by a user.",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "users"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "subscription_v2_subscription_plan_relationship": {
+        "type": "object",
+        "nullable": true,
+        "description": "Included only when you request `?include=subscription_plan`.",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "subscription_plan_inventories"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "related": {
+                "type": "string",
+                "format": "uri",
+                "example": "/inventory/v2/{account_id}/{id}"
+              }
+            },
+            "required": [
+              "related"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "subscription_v2_included_profile": {
+        "type": "object",
+        "description": "The subscription buyer, included when you request `?include=buyer`.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "profiles"
+            ],
+            "example": "profiles"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "first_name": {
+                "type": "string",
+                "nullable": true,
+                "example": "Jane"
+              },
+              "last_name": {
+                "type": "string",
+                "nullable": true,
+                "example": "Doe"
+              },
+              "email": {
+                "type": "string",
+                "format": "email",
+                "nullable": true,
+                "example": "jane@example.com"
+              },
+              "phone": {
+                "type": "string",
+                "nullable": true,
+                "example": null
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ]
+      },
+      "subscription_v2_included_user": {
+        "type": "object",
+        "description": "The user who terminated the subscription, included when you request `?include=termination_actor`.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "users"
+            ],
+            "example": "users"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "first_name": {
+                "type": "string",
+                "nullable": true,
+                "example": "Jane"
+              },
+              "last_name": {
+                "type": "string",
+                "nullable": true,
+                "example": "Doe"
+              },
+              "email": {
+                "type": "string",
+                "format": "email",
+                "nullable": true,
+                "example": "jane@example.com"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ]
+      },
+      "subscription_v2_included_subscription_plan": {
+        "type": "object",
+        "description": "The subscription plan (event) this subscription is for, included when you request `?include=subscription_plan`.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "subscription_plan_inventories"
+            ],
+            "example": "subscription_plan_inventories"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "example": "Season Pass 2026"
+              },
+              "status": {
+                "type": "string",
+                "nullable": true
+              },
+              "lock_in_months": {
+                "type": "integer",
+                "nullable": true
+              },
+              "ends_at": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ]
+      },
+      "subscription_v2": {
+        "type": "object",
+        "description": "A single subscription. Everything under `relationships`/`included` is opt-in via `?include=` and is left out entirely (not null) when not requested.",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "type": "string",
+                "example": "subscriptions"
+              },
+              "attributes": {
+                "$ref": "#/components/schemas/subscription_v2_attributes"
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "string",
+                    "format": "uri",
+                    "example": "/subscriptions/v2/{account_id}/{subscription_id}"
+                  }
+                },
+                "required": [
+                  "self"
+                ]
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "buyer": {
+                    "$ref": "#/components/schemas/subscription_v2_buyer_relationship",
+                    "description": "?include=buyer"
+                  },
+                  "payment_method": {
+                    "$ref": "#/components/schemas/subscription_v2_payment_method_relationship",
+                    "description": "?include=payment_method"
+                  },
+                  "termination_actor": {
+                    "$ref": "#/components/schemas/subscription_v2_termination_actor_relationship",
+                    "description": "?include=termination_actor"
+                  },
+                  "subscription_plan": {
+                    "$ref": "#/components/schemas/subscription_v2_subscription_plan_relationship",
+                    "description": "?include=subscription_plan"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          },
+          "included": {
+            "type": "array",
+            "description": "Present when `?include=` requests at least one related resource. Each entry is one of the shapes below, distinguished by `type`.",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/subscription_v2_included_profile"
+                },
+                {
+                  "$ref": "#/components/schemas/subscription_v2_included_user"
+                },
+                {
+                  "$ref": "#/components/schemas/subscription_v2_included_subscription_plan"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "404"
+          },
+          "code": {
+            "type": "string",
+            "example": "SUBSCRIPTION_1001"
+          },
+          "title": {
+            "type": "string",
+            "example": "Not Found"
+          },
+          "detail": {
+            "type": "string",
+            "example": "The requested subscription could not be found."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string"
+              },
+              "parameter": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

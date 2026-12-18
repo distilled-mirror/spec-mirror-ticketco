@@ -1,0 +1,1164 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Season Passes",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/season_passes/v1/{account_id}/{id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Season pass UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "include",
+          "in": "query",
+          "required": false,
+          "description": "Relationships to embed in `included`, as a comma-separated list (`include=events,events.products`) or repeated (`include[]=events&include[]=events.products`). Supported: `arena`, `events`, `events.products`, `events.arena`. Unsupported names are ignored. All of them are embedded when omitted, empty, or when no supported name is given.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Show season pass",
+        "tags": [
+          "Season Passes"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "show_season_pass": {
+                    "value": {
+                      "data": {
+                        "id": "2bc2c909-b80a-4127-b67a-acdd97a80310",
+                        "type": "season_pass",
+                        "attributes": {
+                          "title": "Summer Concert Series",
+                          "ingress": null,
+                          "description": "Description",
+                          "location_name": "Concert Hall",
+                          "street_address": null,
+                          "latitude": null,
+                          "longitude": null,
+                          "map_info": null,
+                          "zoom": null,
+                          "start_at": "2026-05-26T06:25:20.444-04:00",
+                          "end_at": "2026-05-26T11:25:20.444-04:00",
+                          "timezone": "America/New_York",
+                          "status": "upcoming",
+                          "tags": [],
+                          "territory": "no",
+                          "published_at": "2026-05-25T10:25:20.444Z",
+                          "created_at": "2026-05-25T10:25:20.447Z",
+                          "updated_at": "2026-05-25T10:25:20.452Z"
+                        },
+                        "relationships": {
+                          "arena": {},
+                          "events": {
+                            "data": [
+                              {
+                                "id": "6ae9f9d7-47b8-48c7-a9f8-47eabe1f22ac",
+                                "type": "event"
+                              },
+                              {
+                                "id": "ac7a3f61-4250-4c3b-ac48-85d00f773f42",
+                                "type": "event"
+                              }
+                            ]
+                          }
+                        },
+                        "links": {
+                          "self": "/season_passes/v1/cb115ab1-6639-46ed-b7f8-d8c60f49b0d6/2bc2c909-b80a-4127-b67a-acdd97a80310"
+                        }
+                      },
+                      "included": [
+                        {
+                          "id": "2cf33e46-d982-45a6-9c6a-9443a29fa2ba",
+                          "type": "arena",
+                          "attributes": {
+                            "name": "Main Arena",
+                            "svg": ""
+                          }
+                        },
+                        {
+                          "id": "1bdcfbd4-f946-4ea8-b357-3d6d8ed7f925",
+                          "type": "arena",
+                          "attributes": {
+                            "name": "Section A",
+                            "svg": ""
+                          }
+                        },
+                        {
+                          "id": "164273d3-d59e-4133-acbf-7829a9211aed",
+                          "type": "arena",
+                          "attributes": {
+                            "name": "Section B",
+                            "svg": ""
+                          }
+                        },
+                        {
+                          "id": "a5e2ea9f-ee99-49d3-84f4-7d08571f4541",
+                          "type": "product",
+                          "attributes": {
+                            "title": "Ticket 3",
+                            "description": "Ticket description",
+                            "capacity_name": "Main capacity",
+                            "category_id": null
+                          }
+                        },
+                        {
+                          "id": "6ae9f9d7-47b8-48c7-a9f8-47eabe1f22ac",
+                          "type": "event",
+                          "attributes": {
+                            "title": "Event 2",
+                            "ingress": null,
+                            "description": "Description",
+                            "location_name": "Concert Hall",
+                            "street_address": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "map_info": null,
+                            "zoom": null,
+                            "start_at": "2026-05-26T06:25:20.417-04:00",
+                            "end_at": "2026-05-26T11:25:20.417-04:00",
+                            "timezone": "America/New_York",
+                            "status": "upcoming",
+                            "tags": [],
+                            "territory": "no",
+                            "published_at": "2026-05-25T10:25:20.417Z",
+                            "created_at": "2026-05-25T10:25:20.420Z",
+                            "updated_at": "2026-05-25T10:25:20.606Z"
+                          },
+                          "relationships": {
+                            "arena": {
+                              "data": {
+                                "id": "164273d3-d59e-4133-acbf-7829a9211aed",
+                                "type": "arena"
+                              }
+                            },
+                            "products": {
+                              "data": [
+                                {
+                                  "id": "a5e2ea9f-ee99-49d3-84f4-7d08571f4541",
+                                  "type": "product"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "90bf2e39-b3bf-451f-a112-6ffc0f744f60",
+                          "type": "product",
+                          "attributes": {
+                            "title": "Ticket 1",
+                            "description": "Ticket description",
+                            "capacity_name": "Main capacity",
+                            "category_id": null
+                          }
+                        },
+                        {
+                          "id": "bb4dbf33-6d2e-4ea6-ae30-c152e8d0f4bb",
+                          "type": "product",
+                          "attributes": {
+                            "title": "Ticket 2",
+                            "description": "Ticket description",
+                            "capacity_name": "Main capacity",
+                            "category_id": null
+                          }
+                        },
+                        {
+                          "id": "ac7a3f61-4250-4c3b-ac48-85d00f773f42",
+                          "type": "event",
+                          "attributes": {
+                            "title": "Event 1",
+                            "ingress": null,
+                            "description": "Description",
+                            "location_name": "Concert Hall",
+                            "street_address": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "map_info": null,
+                            "zoom": null,
+                            "start_at": "2026-05-26T06:25:20.361-04:00",
+                            "end_at": "2026-05-26T11:25:20.361-04:00",
+                            "timezone": "America/New_York",
+                            "status": "upcoming",
+                            "tags": [],
+                            "territory": "no",
+                            "published_at": "2026-05-25T10:25:20.361Z",
+                            "created_at": "2026-05-25T10:25:20.383Z",
+                            "updated_at": "2026-05-25T10:25:20.598Z"
+                          },
+                          "relationships": {
+                            "arena": {
+                              "data": {
+                                "id": "1bdcfbd4-f946-4ea8-b357-3d6d8ed7f925",
+                                "type": "arena"
+                              }
+                            },
+                            "products": {
+                              "data": [
+                                {
+                                  "id": "90bf2e39-b3bf-451f-a112-6ffc0f744f60",
+                                  "type": "product"
+                                },
+                                {
+                                  "id": "bb4dbf33-6d2e-4ea6-ae30-c152e8d0f4bb",
+                                  "type": "product"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "show_season_pass_with_include": {
+                    "value": {
+                      "data": {
+                        "id": "2bc2c909-b80a-4127-b67a-acdd97a80310",
+                        "type": "season_pass",
+                        "attributes": {
+                          "title": "Summer Concert Series",
+                          "ingress": null,
+                          "description": "Description",
+                          "location_name": "Concert Hall",
+                          "street_address": null,
+                          "latitude": null,
+                          "longitude": null,
+                          "map_info": null,
+                          "zoom": null,
+                          "start_at": "2026-05-26T06:25:20.444-04:00",
+                          "end_at": "2026-05-26T11:25:20.444-04:00",
+                          "timezone": "America/New_York",
+                          "status": "upcoming",
+                          "tags": [],
+                          "territory": "no",
+                          "published_at": "2026-05-25T10:25:20.444Z",
+                          "created_at": "2026-05-25T10:25:20.447Z",
+                          "updated_at": "2026-05-25T10:25:20.452Z"
+                        },
+                        "relationships": {
+                          "arena": {},
+                          "events": {
+                            "data": [
+                              {
+                                "id": "ac7a3f61-4250-4c3b-ac48-85d00f773f42",
+                                "type": "event"
+                              }
+                            ]
+                          }
+                        },
+                        "links": {
+                          "self": "/season_passes/v1/cb115ab1-6639-46ed-b7f8-d8c60f49b0d6/2bc2c909-b80a-4127-b67a-acdd97a80310"
+                        }
+                      },
+                      "included": [
+                        {
+                          "id": "90bf2e39-b3bf-451f-a112-6ffc0f744f60",
+                          "type": "product",
+                          "attributes": {
+                            "title": "Ticket 1",
+                            "description": "Ticket description",
+                            "capacity_name": "Main capacity",
+                            "category_id": null
+                          }
+                        },
+                        {
+                          "id": "ac7a3f61-4250-4c3b-ac48-85d00f773f42",
+                          "type": "event",
+                          "attributes": {
+                            "title": "Event 1",
+                            "ingress": null,
+                            "description": "Description",
+                            "location_name": "Concert Hall",
+                            "street_address": null,
+                            "latitude": null,
+                            "longitude": null,
+                            "map_info": null,
+                            "zoom": null,
+                            "start_at": "2026-05-26T06:25:20.361-04:00",
+                            "end_at": "2026-05-26T11:25:20.361-04:00",
+                            "timezone": "America/New_York",
+                            "status": "upcoming",
+                            "tags": [],
+                            "territory": "no",
+                            "published_at": "2026-05-25T10:25:20.361Z",
+                            "created_at": "2026-05-25T10:25:20.383Z",
+                            "updated_at": "2026-05-25T10:25:20.598Z"
+                          },
+                          "relationships": {
+                            "arena": {
+                              "data": {
+                                "id": "1bdcfbd4-f946-4ea8-b357-3d6d8ed7f925",
+                                "type": "arena"
+                              }
+                            },
+                            "products": {
+                              "data": [
+                                {
+                                  "id": "90bf2e39-b3bf-451f-a112-6ffc0f744f60",
+                                  "type": "product"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/season_pass"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SEASON_PASSES_1001",
+                      "title": "Season Pass Not Found",
+                      "detail": "The requested season pass could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/season_passes/v1/{account_id}/{season_pass_id}/tickets": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "season_pass_id",
+          "in": "path",
+          "required": true,
+          "description": "Season pass UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filter[status]",
+          "in": "query",
+          "required": false,
+          "description": "Ticket statuses, comma-separated or repeated as `filter[status][]=`: any of `refunded`, `pending`, `dormant`, `used`, `expired`, `issued`. Combines with payment_status using AND. Example: `?filter[status]=used,issued`",
+          "example": "used,issued",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filter[payment_status]",
+          "in": "query",
+          "required": false,
+          "description": "Order payment status: `paid` or `unpaid`. Both are listed by default. Combines with status using AND. Comma-separated or repeated values are accepted.",
+          "example": "unpaid",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "style": "deepObject",
+          "explode": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "description": "Sparse fieldsets. `fields[root]`: any of `kind`, `status`.",
+          "example": {
+            "root": "status"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "description": "Default: 1",
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "description": "Default: 20, at most 100",
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "summary": "List the tickets of a season pass",
+        "tags": [
+          "Season Passes"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Lists the season pass tickets of a season pass, newest first, with their `kind` and `status`. Their per-match tickets are left out. Both paid and unpaid orders are listed by default. Payment and ticket status filters combine using AND.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "q000000000000176",
+                      "type": "tickets",
+                      "attributes": {
+                        "kind": "season_pass_ticket",
+                        "status": "pending"
+                      },
+                      "relationships": {},
+                      "links": {
+                        "self": "/tickets/v2/105dd0d8-484f-4d9d-a2f2-712a14e10844/q000000000000176",
+                        "manage_url": "/admin/season_passes/entities/68/items?order_id=155"
+                      }
+                    },
+                    {
+                      "id": "q000000000000175",
+                      "type": "tickets",
+                      "attributes": {
+                        "kind": "season_pass_ticket",
+                        "status": "issued"
+                      },
+                      "relationships": {},
+                      "links": {
+                        "self": "/tickets/v2/105dd0d8-484f-4d9d-a2f2-712a14e10844/q000000000000175",
+                        "manage_url": "/admin/season_passes/entities/68/items?order_id=154"
+                      }
+                    },
+                    {
+                      "id": "q000000000000174",
+                      "type": "tickets",
+                      "attributes": {
+                        "kind": "season_pass_ticket",
+                        "status": "dormant"
+                      },
+                      "relationships": {},
+                      "links": {
+                        "self": "/tickets/v2/105dd0d8-484f-4d9d-a2f2-712a14e10844/q000000000000174",
+                        "manage_url": "/admin/season_passes/entities/68/items?order_id=153"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 3,
+                    "page": 1,
+                    "per_page": 20,
+                    "total_pages": 1
+                  },
+                  "links": {
+                    "self": "/season_passes/v1/105dd0d8-484f-4d9d-a2f2-712a14e10844/90b0d389-4d7b-446e-9f97-410a3ba1261f/tickets"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_tickets"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1006",
+                      "title": "Inventory Not Found",
+                      "detail": "The specific inventory could not be found.",
+                      "source": {
+                        "pointer": "season_pass_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Season Passes",
+      "description": "Season pass operations"
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "season_pass": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "example": "2bc2c909-b80a-4127-b67a-acdd97a80310"
+              },
+              "type": {
+                "type": "string",
+                "example": "season_pass"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "Summer Festival Pass"
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "Access to all summer events"
+                  },
+                  "location_name": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "Main Arena"
+                  },
+                  "start_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true,
+                    "example": "2025-06-01T10:00:00-04:00"
+                  },
+                  "end_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true,
+                    "example": "2025-08-31T22:00:00-04:00"
+                  },
+                  "timezone": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "America/New_York"
+                  },
+                  "published_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true,
+                    "example": "2025-05-01T08:00:00Z"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2025-04-01T12:00:00Z"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time",
+                    "example": "2025-04-15T09:30:00Z"
+                  }
+                }
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "arena": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "nullable": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "type": {
+                            "type": "string",
+                            "example": "arena"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "events": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "type": {
+                              "type": "string",
+                              "example": "event"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "string",
+                    "format": "uri",
+                    "example": "/season_passes/v1/{account_id}/{id}"
+                  }
+                }
+              }
+            }
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "description": "Included event",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "type": {
+                      "type": "string",
+                      "example": "event"
+                    },
+                    "attributes": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "description": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "location_name": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "start_at": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        },
+                        "end_at": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        },
+                        "opening_hours": {
+                          "type": "array",
+                          "description": "Saved opening hours in event local time, in saved order; [] when empty. An end earlier than the start closes next day; equal times do not imply rollover. ",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "label",
+                              "from"
+                            ],
+                            "properties": {
+                              "label": {
+                                "type": "string",
+                                "maxLength": 30
+                              },
+                              "from": {
+                                "type": "string",
+                                "example": "23:00"
+                              },
+                              "to": {
+                                "type": "string",
+                                "nullable": true,
+                                "example": "02:00"
+                              }
+                            }
+                          },
+                          "example": [
+                            {
+                              "label": "Doors",
+                              "from": "18:00",
+                              "to": null
+                            },
+                            {
+                              "label": "Bar",
+                              "from": "23:00",
+                              "to": "02:00"
+                            }
+                          ]
+                        },
+                        "timezone": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "published_at": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true
+                        },
+                        "created_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updated_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "relationships": {
+                      "type": "object",
+                      "properties": {
+                        "arena": {
+                          "type": "object",
+                          "properties": {
+                            "data": {
+                              "type": "object",
+                              "nullable": true,
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "format": "uuid"
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "example": "arena"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "products": {
+                          "type": "object",
+                          "properties": {
+                            "data": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "example": "product"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "description": "Included product",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "type": {
+                      "type": "string",
+                      "example": "product"
+                    },
+                    "attributes": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "description": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "capacity_name": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "category_id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "description": "Included arena",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "type": {
+                      "type": "string",
+                      "example": "arena"
+                    },
+                    "attributes": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "svg": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., SEASON_PASSES_1001). Consumers should rely on this.",
+            "example": "SEASON_PASSES_1001"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Not Found"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "Season pass not found."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error.",
+                "example": "/data/attributes/id"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[id]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "Authorization"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "inventory_tickets": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Ticket id",
+                  "example": "q000000000000038"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "tickets"
+                  ]
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "ticket",
+                        "season_pass_ticket",
+                        "subscription_ticket"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "refunded",
+                        "pending",
+                        "dormant",
+                        "used",
+                        "expired",
+                        "issued"
+                      ]
+                    }
+                  }
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "self": {
+                      "type": "string"
+                    },
+                    "manage_url": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              },
+              "page": {
+                "type": "integer"
+              },
+              "per_page": {
+                "type": "integer"
+              },
+              "total_pages": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "total",
+              "page",
+              "per_page",
+              "total_pages"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              },
+              "prev": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,2745 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Events",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/events/v1/{account_id}/season_passes/{season_pass_id}": {
+      "post": {
+        "summary": "Free event ticket from season pass",
+        "tags": [
+          "Season Pass"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "season_pass_id",
+            "in": "path",
+            "required": true,
+            "description": "Season Pass UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successfully free ticket from season pass",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "type": "action"
+                  },
+                  "meta": {
+                    "code": 200
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/season_pass_free_ticket"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "unsupported method",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "The method is not found. Please, pass valid method."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "method": {
+                            "type": "string",
+                            "enum": [
+                              "free_ticket",
+                              "free_profile_ticket"
+                            ]
+                          },
+                          "tickets_uuids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "method",
+                          "tickets_uuids"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Free event ticket from season pass",
+                  "value": {
+                    "data": {
+                      "type": "ticket",
+                      "attributes": {
+                        "method": "free_ticket",
+                        "tickets_uuids": [
+                          "q000000000000002"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/events/v1/{account_id}/subscriptions": {
+      "get": {
+        "summary": "Returns subscription events",
+        "tags": [
+          "Events Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Items per page",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "0dd7e467-8400-4e60-a6f7-3a0ee53f1301",
+                      "type": "event",
+                      "attributes": {
+                        "title": "Event 6",
+                        "internal_id": 10,
+                        "start_at": "2028-11-27T00:00:00+00:00",
+                        "end_at": "2028-11-28T00:00:00+00:00",
+                        "timezone": "America/New_York",
+                        "status": "published",
+                        "location": {
+                          "latitude": "25.705079",
+                          "longitude": "-80.261733"
+                        },
+                        "ingress": "Qui voluptatibus velit. Assumenda quia ~eos.~ Facere omnis non.",
+                        "description": "Description",
+                        "waiver": null,
+                        "restrictions": null,
+                        "location_name": "Concert Hall",
+                        "street_address": "Munkedamsveien 14",
+                        "zoom": 13,
+                        "map_info": null,
+                        "tags": [],
+                        "seating_arrangement_id": null,
+                        "affected_by_access_code": false,
+                        "sold_items": 0,
+                        "available_amount": 0,
+                        "locked_amount": 0,
+                        "remaining_tickets": 0,
+                        "lock_in_months": 6,
+                        "notify_expiring_cards": false,
+                        "notify_expiring_cards_before": 1,
+                        "terminate_at": null,
+                        "subscription_inactive_payment": false
+                      },
+                      "relationships": {},
+                      "links": {
+                        "self": "/events/v2/2d9786f2-b719-4205-93d4-72c78b4cc168/0dd7e467-8400-4e60-a6f7-3a0ee53f1301",
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "event_url": "http://localhost:3000/no/nb/events/10"
+                      }
+                    },
+                    {
+                      "id": "5751c7b2-04a5-48ae-9427-fd5543c19d7b",
+                      "type": "event",
+                      "attributes": {
+                        "title": "Event 5",
+                        "internal_id": 9,
+                        "start_at": "2028-11-27T00:00:00+00:00",
+                        "end_at": "2028-11-28T00:00:00+00:00",
+                        "timezone": "America/New_York",
+                        "status": "published",
+                        "location": {
+                          "latitude": "25.705079",
+                          "longitude": "-80.261733"
+                        },
+                        "ingress": "Consequatur deleniti incidunt. Voluptatum rerum ea. Reiciendis dolore **soluta.**",
+                        "description": "Description",
+                        "waiver": null,
+                        "restrictions": null,
+                        "location_name": "Concert Hall",
+                        "street_address": "Munkedamsveien 14",
+                        "zoom": 13,
+                        "map_info": null,
+                        "tags": [],
+                        "seating_arrangement_id": null,
+                        "affected_by_access_code": false,
+                        "sold_items": 0,
+                        "available_amount": 0,
+                        "locked_amount": 0,
+                        "remaining_tickets": 0,
+                        "lock_in_months": 6,
+                        "notify_expiring_cards": false,
+                        "notify_expiring_cards_before": 1,
+                        "terminate_at": null,
+                        "subscription_inactive_payment": false
+                      },
+                      "relationships": {},
+                      "links": {
+                        "self": "/events/v2/2d9786f2-b719-4205-93d4-72c78b4cc168/5751c7b2-04a5-48ae-9427-fd5543c19d7b",
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "event_url": "http://localhost:3000/no/nb/events/9"
+                      }
+                    },
+                    {
+                      "id": "87f638bd-cc57-498e-9bf6-0158ca6a65df",
+                      "type": "event",
+                      "attributes": {
+                        "title": "Event 7",
+                        "internal_id": 11,
+                        "start_at": "2028-11-27T00:00:00+00:00",
+                        "end_at": "2028-11-28T00:00:00+00:00",
+                        "timezone": "America/New_York",
+                        "status": "published",
+                        "location": {
+                          "latitude": "25.705079",
+                          "longitude": "-80.261733"
+                        },
+                        "ingress": "Necessitatibus suscipit explicabo. In fugiat **quo.** Et tenetur qui.",
+                        "description": "Description",
+                        "waiver": null,
+                        "restrictions": null,
+                        "location_name": "Concert Hall",
+                        "street_address": "Munkedamsveien 14",
+                        "zoom": 13,
+                        "map_info": null,
+                        "tags": [],
+                        "seating_arrangement_id": null,
+                        "affected_by_access_code": false,
+                        "sold_items": 0,
+                        "available_amount": 0,
+                        "locked_amount": 0,
+                        "remaining_tickets": 0,
+                        "lock_in_months": 6,
+                        "notify_expiring_cards": false,
+                        "notify_expiring_cards_before": 1,
+                        "terminate_at": null,
+                        "subscription_inactive_payment": false
+                      },
+                      "relationships": {},
+                      "links": {
+                        "self": "/events/v2/2d9786f2-b719-4205-93d4-72c78b4cc168/87f638bd-cc57-498e-9bf6-0158ca6a65df",
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "event_url": "http://localhost:3000/no/nb/events/11"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 3
+                  },
+                  "links": {
+                    "self": "/events/v1/2d9786f2-b719-4205-93d4-72c78b4cc168/subscriptions",
+                    "next": "/events/v1/2d9786f2-b719-4205-93d4-72c78b4cc168/subscriptions?page=2&per_page=20"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/v1/{account_uuid}/subscriptions/{event_uuid}": {
+      "get": {
+        "summary": "Returns a subscription event details",
+        "tags": [
+          "Events Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Event UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "83b30cfe-0254-45fb-b3d3-c77ee6f0c0e7",
+                    "type": "event",
+                    "attributes": {
+                      "title": "Event 8",
+                      "internal_id": 12,
+                      "start_at": "2026-11-11T14:18:50+00:00",
+                      "end_at": "2026-11-11T19:18:50+00:00",
+                      "timezone": "America/New_York",
+                      "status": "published",
+                      "location": {
+                        "latitude": "25.705079",
+                        "longitude": "-80.261733"
+                      },
+                      "ingress": "Tempora eos ad. Et *sed* maxime. Laboriosam accusantium dolor.",
+                      "description": "Description",
+                      "waiver": null,
+                      "restrictions": null,
+                      "location_name": "Concert Hall",
+                      "street_address": "Munkedamsveien 14",
+                      "zoom": 13,
+                      "map_info": null,
+                      "tags": [],
+                      "seating_arrangement_id": null,
+                      "affected_by_access_code": false,
+                      "sold_items": 0,
+                      "available_amount": 0,
+                      "locked_amount": 0,
+                      "remaining_tickets": 0,
+                      "lock_in_months": 6,
+                      "notify_expiring_cards": false,
+                      "notify_expiring_cards_before": 1,
+                      "terminate_at": null,
+                      "subscription_inactive_payment": false
+                    },
+                    "relationships": {},
+                    "links": {
+                      "self": "/events/v2/9e62a700-2c3c-4a9c-bbf5-3b31477d409c/83b30cfe-0254-45fb-b3d3-c77ee6f0c0e7",
+                      "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                      "event_url": "http://localhost:3000/no/nb/events/12"
+                    }
+                  },
+                  "meta": {
+                    "actions": []
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update subscription event",
+        "tags": [
+          "Events Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Event UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "5941465b-8626-4d14-b03a-8085195488d8",
+                    "type": "event",
+                    "attributes": {
+                      "title": "Updated Subscription Event",
+                      "internal_id": 13,
+                      "start_at": "2026-11-11T14:18:50+00:00",
+                      "end_at": "2026-11-11T19:18:50+00:00",
+                      "timezone": "America/New_York",
+                      "status": "published",
+                      "location": {
+                        "latitude": "25.705079",
+                        "longitude": "-80.261733"
+                      },
+                      "ingress": "Vitae non magnam. Eum cumque odit. Nihil omnis _similique._",
+                      "description": "Description",
+                      "waiver": null,
+                      "restrictions": null,
+                      "location_name": "Concert Hall",
+                      "street_address": "Munkedamsveien 14",
+                      "zoom": 13,
+                      "map_info": null,
+                      "tags": [],
+                      "seating_arrangement_id": null,
+                      "affected_by_access_code": false,
+                      "sold_items": 0,
+                      "available_amount": 0,
+                      "locked_amount": 0,
+                      "remaining_tickets": 0,
+                      "lock_in_months": 2,
+                      "notify_expiring_cards": false,
+                      "notify_expiring_cards_before": 1,
+                      "terminate_at": null,
+                      "subscription_inactive_payment": false
+                    },
+                    "relationships": {},
+                    "links": {
+                      "self": "/events/v2/b31e32ed-bbd8-470d-ba6f-7005ac572b26/5941465b-8626-4d14-b03a-8085195488d8",
+                      "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                      "event_url": "http://localhost:3000/no/nb/events/13"
+                    }
+                  },
+                  "meta": {
+                    "actions": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "private": {
+                            "type": "boolean"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "lock_in_months": {
+                            "type": "integer"
+                          },
+                          "notify_expiring_cards": {
+                            "type": "boolean"
+                          },
+                          "notify_expiring_cards_before": {
+                            "type": "integer"
+                          },
+                          "terminate_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "subscription_inactive_payment": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update subscription event",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "title": "Updated Subscription Event",
+                        "lock_in_months": 2
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/events/v1/{account_uuid}/templates": {
+      "get": {
+        "summary": "Returns events marked as template",
+        "tags": [
+          "Templates"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "3d91d6e4-2eb3-4005-9301-8c1fb3f7dcbc",
+                      "type": "template",
+                      "attributes": {
+                        "internal_id": 14,
+                        "title": "Event 10",
+                        "type": "Event",
+                        "ingress": ""
+                      },
+                      "links": {
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png"
+                      }
+                    },
+                    {
+                      "id": "4c1bb259-b58f-4def-9af3-2150da433cce",
+                      "type": "template",
+                      "attributes": {
+                        "internal_id": 15,
+                        "title": "Event 11",
+                        "type": "Event",
+                        "ingress": ""
+                      },
+                      "links": {
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png"
+                      }
+                    },
+                    {
+                      "id": "22405ff5-97e6-4ce4-8777-4e46c668028a",
+                      "type": "template",
+                      "attributes": {
+                        "internal_id": 16,
+                        "title": "Event 12",
+                        "type": "Event",
+                        "ingress": ""
+                      },
+                      "links": {
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 30
+                  },
+                  "links": {
+                    "self": "/events/v1/27da97d2-908e-4d33-930e-d8361ea43a18/templates",
+                    "next": "/events/v1/27da97d2-908e-4d33-930e-d8361ea43a18/templates?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/templates"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/v1/{account_uuid}": {
+      "get": {
+        "summary": "Returns future events. Only type: Events and TimeSlotEvents ",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "10e27e73-bff0-4bce-b964-65f3f422069e",
+                      "type": "events",
+                      "attributes": {
+                        "title": "Event 41",
+                        "internal_id": 45,
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "start_at": "2029-04-30T00:00:00+00:00",
+                        "end_at": "2029-05-01T00:00:00+00:00",
+                        "private": false,
+                        "ingress": "Voluptate omnis iure. Corrupti quibusdam ~porro.~ Autem aliquid culpa.",
+                        "status": "published",
+                        "event_url": "http://localhost:3000/no/nb/events/45",
+                        "sold_items": 0,
+                        "available_amount": 0,
+                        "locked_amount": 0,
+                        "remaining_tickets": 0
+                      },
+                      "links": {
+                        "self": "/events/v1/23cf3d77-6737-4a5f-9702-c8b90ed87ca1/10e27e73-bff0-4bce-b964-65f3f422069e"
+                      }
+                    },
+                    {
+                      "id": "89f3ad72-3d7b-4e07-9796-6ba255cdcbdf",
+                      "type": "events",
+                      "attributes": {
+                        "title": "Event 42",
+                        "internal_id": 46,
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "start_at": "2029-04-30T00:00:00+00:00",
+                        "end_at": "2029-05-01T00:00:00+00:00",
+                        "private": false,
+                        "ingress": "Quis rerum _earum._ Et delectus ipsum. Sed mollitia est.",
+                        "status": "published",
+                        "event_url": "http://localhost:3000/no/nb/events/46",
+                        "sold_items": 0,
+                        "available_amount": 0,
+                        "locked_amount": 0,
+                        "remaining_tickets": 0
+                      },
+                      "links": {
+                        "self": "/events/v1/23cf3d77-6737-4a5f-9702-c8b90ed87ca1/89f3ad72-3d7b-4e07-9796-6ba255cdcbdf"
+                      }
+                    },
+                    {
+                      "id": "c486b625-b1f1-4f27-acb1-50698fa1046a",
+                      "type": "events",
+                      "attributes": {
+                        "title": "Event 40",
+                        "internal_id": 44,
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "start_at": "2029-04-30T00:00:00+00:00",
+                        "end_at": "2029-05-01T00:00:00+00:00",
+                        "private": false,
+                        "ingress": "Ad itaque cum. Ut natus ~eum.~ Non ex et.",
+                        "status": "published",
+                        "event_url": "http://localhost:3000/no/nb/events/44",
+                        "sold_items": 0,
+                        "available_amount": 0,
+                        "locked_amount": 0,
+                        "remaining_tickets": 0
+                      },
+                      "links": {
+                        "self": "/events/v1/23cf3d77-6737-4a5f-9702-c8b90ed87ca1/c486b625-b1f1-4f27-acb1-50698fa1046a"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 3
+                  },
+                  "links": {
+                    "self": "/events/v1/23cf3d77-6737-4a5f-9702-c8b90ed87ca1",
+                    "next": "/events/v1/23cf3d77-6737-4a5f-9702-c8b90ed87ca1?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/events"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates an event",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "282b33fa-9091-49bd-92fb-e134605a3987",
+                    "type": "event",
+                    "attributes": {
+                      "title": "Event 16",
+                      "internal_id": 47,
+                      "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                      "start_at": "2024-10-29T10:30:00+00:00",
+                      "end_at": "2024-10-29T11:30:00+00:00",
+                      "private": false,
+                      "ingress": "Some text",
+                      "status": "draft",
+                      "location": {
+                        "latitude": "49.839683",
+                        "longitude": "24.029717"
+                      },
+                      "event_url": "http://localhost:3000/no/nb/events/47",
+                      "sold_items": 0,
+                      "available_amount": 0,
+                      "locked_amount": 0,
+                      "remaining_tickets": 0
+                    },
+                    "links": {
+                      "self": "/events/v1/76a20059-ebb4-4721-9fd8-2069db6875d3/282b33fa-9091-49bd-92fb-e134605a3987"
+                    }
+                  },
+                  "meta": {
+                    "actions": [
+                      {
+                        "action": "publish",
+                        "title": "Publish Event",
+                        "type": "primary",
+                        "request": {
+                          "url": "/events/v1/76a20059-ebb4-4721-9fd8-2069db6875d3/282b33fa-9091-49bd-92fb-e134605a3987/publish",
+                          "method": "POST"
+                        },
+                        "default": true
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/event"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "start_at is required",
+                      "source": {
+                        "pointer": "end_at"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "entity_path": {
+                            "type": "string"
+                          },
+                          "ingress": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "start_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "end_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "street_address": {
+                            "type": "string"
+                          },
+                          "latitude": {
+                            "type": "string"
+                          },
+                          "longitude": {
+                            "type": "string"
+                          },
+                          "location_name": {
+                            "type": "string"
+                          },
+                          "zoom_level": {
+                            "type": "integer"
+                          },
+                          "category_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            }
+                          },
+                          "tags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The organiser's own labels, stored lower-cased. Used by the inventory `filter[tags][]`."
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "entity_path",
+                          "start_at",
+                          "end_at",
+                          "category_ids",
+                          "latitude",
+                          "longitude",
+                          "location_name"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Creates an event",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "title": "Event 16",
+                        "entity_path": "event_2_test_16",
+                        "ingress": "Some text",
+                        "description": "Some description",
+                        "start_at": "2024-10-29T09:30Z",
+                        "end_at": "2024-10-29T10:30Z",
+                        "street_address": "Lviv, Lviv Oblast, Ukraine",
+                        "latitude": "49.839683",
+                        "longitude": "24.029717",
+                        "location_name": "Lviv",
+                        "zoom_level": 13,
+                        "category_ids": [
+                          63
+                        ],
+                        "tags": [
+                          "vip",
+                          "family"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/events/v1/{account_uuid}/{event_uuid}": {
+      "get": {
+        "summary": "Returns an event details",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Event UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "2a19b935-89f0-45f4-bfca-81313b31c2c6",
+                    "type": "event",
+                    "attributes": {
+                      "title": "Event 43",
+                      "internal_id": 48,
+                      "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                      "start_at": "2026-11-11T14:18:52+00:00",
+                      "end_at": "2026-11-11T19:18:52+00:00",
+                      "private": false,
+                      "ingress": "~Aspernatur~ saepe sunt. Architecto incidunt aliquam. Et placeat iure.",
+                      "status": "published",
+                      "location": {
+                        "latitude": "25.705079",
+                        "longitude": "-80.261733"
+                      },
+                      "event_url": "http://localhost:3000/no/nb/events/48",
+                      "sold_items": 0,
+                      "available_amount": 0,
+                      "locked_amount": 0,
+                      "remaining_tickets": 0
+                    },
+                    "links": {
+                      "self": "/events/v1/42fb87b2-5470-4549-9121-6e7f952e12c8/2a19b935-89f0-45f4-bfca-81313b31c2c6"
+                    }
+                  },
+                  "meta": {
+                    "actions": []
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/event"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "Core::NotFoundError"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update event",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Event Id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "7826d4e5-19d5-4270-b7fb-ae2a76af7172",
+                    "type": "event",
+                    "attributes": {
+                      "title": "Kvartfinale #5 VIF - SPARTA",
+                      "internal_id": 61,
+                      "start_at": "2026-10-04T19:00:00+00:00",
+                      "end_at": "2026-10-04T20:00:00+00:00",
+                      "timezone": "America/New_York",
+                      "status": "published",
+                      "location": {
+                        "latitude": "25.705079",
+                        "longitude": "-80.261733"
+                      },
+                      "ingress": "Just testing",
+                      "description": "Description",
+                      "waiver": null,
+                      "restrictions": null,
+                      "location_name": "Concert Hall",
+                      "street_address": "Munkedamsveien 14",
+                      "zoom": 13,
+                      "map_info": null,
+                      "tags": [],
+                      "seating_arrangement_id": null,
+                      "affected_by_access_code": false,
+                      "sold_items": 0,
+                      "available_amount": 0,
+                      "locked_amount": 0,
+                      "remaining_tickets": 0
+                    },
+                    "relationships": {},
+                    "links": {
+                      "self": "/events/v2/a5f678ee-170a-4363-88c8-a84334e55069/7826d4e5-19d5-4270-b7fb-ae2a76af7172",
+                      "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                      "event_url": "http://localhost:3000/no/nb/events/61"
+                    }
+                  },
+                  "meta": {
+                    "actions": []
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/v2_event"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "Core::NotFoundError"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "Validation failed: End at must be after , Start at can't be blank"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "ingress": {
+                            "type": "string"
+                          },
+                          "private": {
+                            "type": "boolean"
+                          },
+                          "start_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "end_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update event",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "private": true,
+                        "title": "Kvartfinale #5 VIF - SPARTA",
+                        "start_at": "2026-10-04Z19:00",
+                        "end_at": "26-10-04Z20:00",
+                        "ingress": "Just testing"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/events/v1/{account_id}/copy/{event_id}": {
+      "post": {
+        "summary": "copy event",
+        "tags": [
+          "Events"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "description": "Original event identifier (UUID or ID)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "accepted",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "type": "async_response",
+                    "id": "5b16144e-9f22-4be0-a2f3-186cbdf1dd82",
+                    "attributes": {
+                      "jobs_activity_uuid": "5b16144e-9f22-4be0-a2f3-186cbdf1dd82"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/async_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "start_at/end_at/entity_path are required"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "entity_path": {
+                    "type": "string"
+                  },
+                  "ingress": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "start_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "end_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "street_address": {
+                    "type": "string"
+                  },
+                  "latitude": {
+                    "type": "string"
+                  },
+                  "longitude": {
+                    "type": "string"
+                  },
+                  "location_name": {
+                    "type": "string"
+                  },
+                  "zoom_level": {
+                    "type": "integer"
+                  },
+                  "category_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "entity_path",
+                  "start_at",
+                  "end_at",
+                  "category_ids",
+                  "street_address",
+                  "latitude",
+                  "longitude",
+                  "location_name",
+                  "zoom_level"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "copy event",
+                  "value": {
+                    "title": "Event 16",
+                    "entity_path": "event_2_test_16",
+                    "start_at": "2024-10-29T09:30Z",
+                    "end_at": "2024-10-29T10:30Z"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/events/v1/{account_id}/{event_id}/copy": {
+      "post": {
+        "summary": "Copy event",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "description": "Original event identifier (UUID or ID)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "accepted",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "type": "async_response",
+                    "id": "eacae7bc-dd50-4105-b8a0-c2e959ec319c",
+                    "attributes": {
+                      "jobs_activity_uuid": "eacae7bc-dd50-4105-b8a0-c2e959ec319c"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/async_response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "start_at/end_at/entity_path are required"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "entity_path": {
+                            "type": "string"
+                          },
+                          "ingress": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "start_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "end_at": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "street_address": {
+                            "type": "string"
+                          },
+                          "latitude": {
+                            "type": "string"
+                          },
+                          "longitude": {
+                            "type": "string"
+                          },
+                          "location_name": {
+                            "type": "string"
+                          },
+                          "zoom_level": {
+                            "type": "integer"
+                          },
+                          "category_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "entity_path",
+                          "start_at",
+                          "end_at",
+                          "category_ids",
+                          "street_address",
+                          "latitude",
+                          "longitude",
+                          "location_name",
+                          "zoom_level"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Copy event",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "title": "Event 16",
+                        "entity_path": "event_2_test_16",
+                        "start_at": "2024-10-29T09:30Z",
+                        "end_at": "2024-10-29T10:30Z",
+                        "ingress": "BrandNewIngress"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/events/v1/{account_uuid}/{event_uuid}/publish": {
+      "post": {
+        "summary": "Publish event",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Event UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "6d986e23-e5d9-4379-b3fb-a2d4dee92199",
+                    "type": "event",
+                    "attributes": {
+                      "title": "Event 50",
+                      "internal_id": 59,
+                      "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                      "start_at": "2026-11-11T14:18:53+00:00",
+                      "end_at": "2026-11-11T19:18:53+00:00",
+                      "private": false,
+                      "ingress": null,
+                      "status": "published",
+                      "location": {
+                        "latitude": "25.705079",
+                        "longitude": "-80.261733"
+                      },
+                      "event_url": "http://localhost:3000/no/nb/events/59",
+                      "sold_items": 0,
+                      "available_amount": 0,
+                      "locked_amount": 0,
+                      "remaining_tickets": 0
+                    },
+                    "links": {
+                      "self": "/events/v1/365de736-c144-4708-9b73-47e6e97b03e4/6d986e23-e5d9-4379-b3fb-a2d4dee92199"
+                    }
+                  },
+                  "meta": {
+                    "actions": []
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/event"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "Not found"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "bad request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "Event is already published"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/v1/{account_id}/{event_id}/update_capacity": {
+      "put": {
+        "summary": "Update capacity",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account Id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "description": "Event Id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "5",
+                    "type": "section",
+                    "attributes": {
+                      "amount": 100
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/section"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "SECTION_1002",
+                      "title": "Invalid payload",
+                      "detail": "Capacity is missing or is lower than the number of bought tickets"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "EVENT_1001",
+                      "title": "Event not found",
+                      "detail": "Event does not exist"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "SECTION_1003",
+                      "title": "Section in numbered",
+                      "detail": "Capacity can be updated only in unnumbered sections"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "section_id": {
+                            "type": "integer"
+                          },
+                          "capacity": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update capacity",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "section_id": 5,
+                        "capacity": 100
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "async_response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "jobs_activity_uuid": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "jobs_activity_uuid"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        }
+      },
+      "season_pass_free_ticket": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "meta": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "section": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "v2_event": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "internal_id": {
+                    "type": "integer"
+                  },
+                  "start_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "opening_hours": {
+                    "type": "array",
+                    "description": "Saved opening hours in event local time, in saved order; [] when empty. An end earlier than the start closes next day; equal times do not imply rollover. ",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "label",
+                        "from"
+                      ],
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "maxLength": 30
+                        },
+                        "from": {
+                          "type": "string",
+                          "example": "23:00"
+                        },
+                        "to": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": "02:00"
+                        }
+                      }
+                    },
+                    "example": [
+                      {
+                        "label": "Doors",
+                        "from": "18:00",
+                        "to": null
+                      },
+                      {
+                        "label": "Bar",
+                        "from": "23:00",
+                        "to": "02:00"
+                      }
+                    ]
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "object",
+                    "properties": {
+                      "latitude": {
+                        "type": "string"
+                      },
+                      "longitude": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "ingress": {
+                    "type": "string"
+                  },
+                  "sold_items": {
+                    "type": "integer"
+                  },
+                  "available_amount": {
+                    "type": "integer"
+                  },
+                  "locked_amount": {
+                    "type": "integer"
+                  },
+                  "remaining_tickets": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "title",
+                  "internal_id",
+                  "location",
+                  "start_at",
+                  "status",
+                  "ingress"
+                ]
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "string"
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "event_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "self",
+                  "image_url",
+                  "event_url"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "links"
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "request": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        },
+                        "method": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "default": {
+                      "type": "boolean",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "event": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "internal_id": {
+                    "type": "integer"
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "opening_hours": {
+                    "type": "array",
+                    "description": "Saved opening hours in event local time, in saved order; [] when empty. An end earlier than the start closes next day; equal times do not imply rollover. ",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "label",
+                        "from"
+                      ],
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "maxLength": 30
+                        },
+                        "from": {
+                          "type": "string",
+                          "example": "23:00"
+                        },
+                        "to": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": "02:00"
+                        }
+                      }
+                    },
+                    "example": [
+                      {
+                        "label": "Doors",
+                        "from": "18:00",
+                        "to": null
+                      },
+                      {
+                        "label": "Bar",
+                        "from": "23:00",
+                        "to": "02:00"
+                      }
+                    ]
+                  },
+                  "start_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "object",
+                    "properties": {
+                      "latitude": {
+                        "type": "string"
+                      },
+                      "longitude": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "event_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "sold_items": {
+                    "type": "integer"
+                  },
+                  "available_amount": {
+                    "type": "integer"
+                  },
+                  "locked_amount": {
+                    "type": "integer"
+                  },
+                  "remaining_tickets": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "title",
+                  "internal_id",
+                  "image_url",
+                  "location",
+                  "start_at",
+                  "event_url",
+                  "status"
+                ]
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "links"
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "request": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        },
+                        "method": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "default": {
+                      "type": "boolean",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "events": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "image_url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "opening_hours": {
+                      "type": "array",
+                      "description": "Saved opening hours in event local time, in saved order; [] when empty. An end earlier than the start closes next day; equal times do not imply rollover. ",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "label",
+                          "from"
+                        ],
+                        "properties": {
+                          "label": {
+                            "type": "string",
+                            "maxLength": 30
+                          },
+                          "from": {
+                            "type": "string",
+                            "example": "23:00"
+                          },
+                          "to": {
+                            "type": "string",
+                            "nullable": true,
+                            "example": "02:00"
+                          }
+                        }
+                      },
+                      "example": [
+                        {
+                          "label": "Doors",
+                          "from": "18:00",
+                          "to": null
+                        },
+                        {
+                          "label": "Bar",
+                          "from": "23:00",
+                          "to": "02:00"
+                        }
+                      ]
+                    },
+                    "start_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "sold_items": {
+                      "type": "integer"
+                    },
+                    "available_amount": {
+                      "type": "integer"
+                    },
+                    "locked_amount": {
+                      "type": "integer"
+                    },
+                    "remaining_tickets": {
+                      "type": "integer"
+                    },
+                    "event_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "image_url",
+                    "start_at",
+                    "event_url",
+                    "status"
+                  ]
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "self": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes",
+                "links"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "templates": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "internal_id": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "ingress": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "internal_id",
+                    "title",
+                    "type",
+                    "ingress"
+                  ]
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "image_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "image_url"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes",
+                "links"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

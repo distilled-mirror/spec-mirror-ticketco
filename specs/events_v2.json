@@ -1,0 +1,2830 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Events",
+    "version": "v2",
+    "description": ""
+  },
+  "paths": {
+    "/events/v2/{account_id}": {
+      "get": {
+        "summary": "List of future events",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "c5c6fee0-22c3-4b01-a95c-b8116da7fda0",
+                      "type": "event",
+                      "attributes": {
+                        "kind": "event",
+                        "title": "Event 150",
+                        "internal_id": 343,
+                        "start_at": "2028-05-13T00:00:00+00:00",
+                        "end_at": "2028-05-14T00:00:00+00:00",
+                        "opening_hours": [],
+                        "timezone": "America/New_York",
+                        "status": "published",
+                        "location": {
+                          "latitude": "25.705079",
+                          "longitude": "-80.261733"
+                        },
+                        "ingress": "Aut recusandae corrupti. Perferendis architecto sint. Nihil _adipisci_ ad.",
+                        "description": "Description",
+                        "waiver": null,
+                        "restrictions": null,
+                        "location_name": "Concert Hall",
+                        "street_address": "Munkedamsveien 14",
+                        "zoom": 13,
+                        "map_info": null,
+                        "tags": [],
+                        "seating_arrangement_id": 179,
+                        "affected_by_access_code": false,
+                        "authentication_required": false,
+                        "sold_items": 0,
+                        "available_amount": 0,
+                        "locked_amount": 0,
+                        "remaining_tickets": 0
+                      },
+                      "relationships": {
+                        "arena": {
+                          "data": {
+                            "id": "c5f8f6a1-a0c4-4f3a-9c60-718d40516501",
+                            "type": "arena"
+                          },
+                          "links": {
+                            "related": "/arenas/v1/76742914-6520-4dc0-bb88-6baf2f717db9/c5f8f6a1-a0c4-4f3a-9c60-718d40516501"
+                          }
+                        }
+                      },
+                      "links": {
+                        "self": "/events/v2/76742914-6520-4dc0-bb88-6baf2f717db9/c5c6fee0-22c3-4b01-a95c-b8116da7fda0",
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "arena_url": "/arenas/v1/76742914-6520-4dc0-bb88-6baf2f717db9/c5f8f6a1-a0c4-4f3a-9c60-718d40516501",
+                        "event_url": "http://localhost:3000/no/nb/events/343"
+                      }
+                    },
+                    {
+                      "id": "442110a2-1adb-4c8e-a214-d616ae0e6504",
+                      "type": "event",
+                      "attributes": {
+                        "kind": "event",
+                        "title": "Event 151",
+                        "internal_id": 344,
+                        "start_at": "2028-05-13T00:00:00+00:00",
+                        "end_at": "2028-05-14T00:00:00+00:00",
+                        "opening_hours": [],
+                        "timezone": "America/New_York",
+                        "status": "published",
+                        "location": {
+                          "latitude": "25.705079",
+                          "longitude": "-80.261733"
+                        },
+                        "ingress": "Dolorum ducimus ipsum. Odit occaecati rerum. _Impedit_ a aliquam.",
+                        "description": "Description",
+                        "waiver": null,
+                        "restrictions": null,
+                        "location_name": "Concert Hall",
+                        "street_address": "Munkedamsveien 14",
+                        "zoom": 13,
+                        "map_info": null,
+                        "tags": [],
+                        "seating_arrangement_id": null,
+                        "affected_by_access_code": false,
+                        "authentication_required": false,
+                        "sold_items": 0,
+                        "available_amount": 0,
+                        "locked_amount": 0,
+                        "remaining_tickets": 0
+                      },
+                      "relationships": {
+                        "arena": {
+                          "data": null,
+                          "links": {
+                            "related": null
+                          }
+                        }
+                      },
+                      "links": {
+                        "self": "/events/v2/76742914-6520-4dc0-bb88-6baf2f717db9/442110a2-1adb-4c8e-a214-d616ae0e6504",
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "event_url": "http://localhost:3000/no/nb/events/344"
+                      }
+                    },
+                    {
+                      "id": "322d1138-c02c-4c29-9de8-75a26090e800",
+                      "type": "event",
+                      "attributes": {
+                        "kind": "event",
+                        "title": "Event 152",
+                        "internal_id": 345,
+                        "start_at": "2028-05-13T00:00:00+00:00",
+                        "end_at": "2028-05-14T00:00:00+00:00",
+                        "opening_hours": [],
+                        "timezone": "America/New_York",
+                        "status": "published",
+                        "location": {
+                          "latitude": "25.705079",
+                          "longitude": "-80.261733"
+                        },
+                        "ingress": "Libero *ab* minima. Tempora id cupiditate. Quidem eum fugiat.",
+                        "description": "Description",
+                        "waiver": null,
+                        "restrictions": null,
+                        "location_name": "Concert Hall",
+                        "street_address": "Munkedamsveien 14",
+                        "zoom": 13,
+                        "map_info": null,
+                        "tags": [],
+                        "seating_arrangement_id": null,
+                        "affected_by_access_code": false,
+                        "authentication_required": false,
+                        "sold_items": 0,
+                        "available_amount": 0,
+                        "locked_amount": 0,
+                        "remaining_tickets": 0
+                      },
+                      "relationships": {
+                        "arena": {
+                          "data": null,
+                          "links": {
+                            "related": null
+                          }
+                        }
+                      },
+                      "links": {
+                        "self": "/events/v2/76742914-6520-4dc0-bb88-6baf2f717db9/322d1138-c02c-4c29-9de8-75a26090e800",
+                        "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "event_url": "http://localhost:3000/no/nb/events/345"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 3,
+                    "page": 1,
+                    "per_page": 20,
+                    "total_pages": 1
+                  },
+                  "links": {
+                    "self": "/events/v2/76742914-6520-4dc0-bb88-6baf2f717db9",
+                    "next": "/events/v2/76742914-6520-4dc0-bb88-6baf2f717db9?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/events"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/v2/{account_id}/{event_id}": {
+      "get": {
+        "summary": "Event details",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "description": "Event UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "5be40125-2654-41b0-be20-38f29440be43",
+                    "type": "event",
+                    "attributes": {
+                      "kind": "event",
+                      "title": "Event 154",
+                      "internal_id": 347,
+                      "start_at": "2026-09-26T14:58:20+00:00",
+                      "end_at": "2026-09-26T19:58:20+00:00",
+                      "opening_hours": [],
+                      "timezone": "America/New_York",
+                      "status": "published",
+                      "location": {
+                        "latitude": "25.705079",
+                        "longitude": "-80.261733"
+                      },
+                      "ingress": "Esse nam _non._ Deleniti officia et. Ut rerum quisquam.",
+                      "description": "Description",
+                      "waiver": null,
+                      "restrictions": null,
+                      "location_name": "Concert Hall",
+                      "street_address": "Munkedamsveien 14",
+                      "zoom": 13,
+                      "map_info": null,
+                      "tags": [],
+                      "seating_arrangement_id": 180,
+                      "affected_by_access_code": false,
+                      "authentication_required": false,
+                      "sold_items": 0,
+                      "available_amount": 0,
+                      "locked_amount": 0,
+                      "remaining_tickets": 0
+                    },
+                    "relationships": {
+                      "arena": {
+                        "data": {
+                          "id": "35002452-2195-49d7-a9ae-a3fe8314a6cd",
+                          "type": "arena"
+                        },
+                        "links": {
+                          "related": "/arenas/v1/fe842c26-c512-4aa9-b63b-addc811bb5ea/35002452-2195-49d7-a9ae-a3fe8314a6cd"
+                        }
+                      }
+                    },
+                    "links": {
+                      "self": "/events/v2/fe842c26-c512-4aa9-b63b-addc811bb5ea/5be40125-2654-41b0-be20-38f29440be43",
+                      "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                      "arena_url": "/arenas/v1/fe842c26-c512-4aa9-b63b-addc811bb5ea/35002452-2195-49d7-a9ae-a3fe8314a6cd",
+                      "event_url": "http://localhost:3000/no/nb/events/347"
+                    }
+                  },
+                  "meta": {
+                    "actions": []
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/event"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "EVENT_1001",
+                      "title": "Event not found",
+                      "detail": "Event does not exist"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/v2/{account_id}/{event_id}/capacities": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "event_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Create a capacity",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "ecd0fb00-f812-436c-893a-deaf547098ad",
+                    "type": "capacities",
+                    "attributes": {
+                      "name": "North Stand",
+                      "amount": 500
+                    },
+                    "relationships": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found — unknown event",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "EVENT_1001",
+                      "title": "Event not found",
+                      "detail": "Event does not exist"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity — amount missing",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "PRODUCT_1011",
+                      "title": "Capacity validation error",
+                      "detail": "The provided capacity data failed validation.",
+                      "source": {
+                        "pointer": "capacity/amount"
+                      }
+                    },
+                    {
+                      "status": "422",
+                      "code": "PRODUCT_1011",
+                      "title": "Capacity validation error",
+                      "detail": "The provided capacity data failed validation.",
+                      "source": {
+                        "pointer": "capacity/amount"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "examples": {
+                "example": {
+                  "summary": "Create a capacity",
+                  "value": {
+                    "capacity": {
+                      "name": "North Stand",
+                      "amount": 500
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "List capacities",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "13d24fcf-9ddc-40a2-9da7-027bdd2c45e1",
+                      "type": "capacities",
+                      "attributes": {
+                        "name": "North Stand",
+                        "amount": 500
+                      },
+                      "relationships": {}
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found — unknown event",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "EVENT_1001",
+                      "title": "Event not found",
+                      "detail": "Event does not exist"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/v2/{account_id}/{event_id}/capacities/{capacity_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "event_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "capacity_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Show a capacity",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful — with ?include=products",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "5bd0ecf3-9c9b-4726-bc14-66976d497661",
+                    "type": "capacities",
+                    "attributes": {
+                      "name": "North Stand",
+                      "amount": 500
+                    },
+                    "relationships": {
+                      "products": {
+                        "data": [
+                          {
+                            "id": "0975c7d6-3e24-4599-a23a-73386645abeb",
+                            "type": "products"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "0975c7d6-3e24-4599-a23a-73386645abeb",
+                      "type": "products",
+                      "attributes": {
+                        "availability": {
+                          "max_per_order": 10,
+                          "min_per_order": 1,
+                          "publish_at": "2026-09-25T08:58:00-04:00",
+                          "remaining": 200,
+                          "unpublish_at": "2026-09-25T12:58:00-04:00"
+                        },
+                        "capacity": {
+                          "id": "5bd0ecf3-9c9b-4726-bc14-66976d497661",
+                          "name": "North Stand"
+                        },
+                        "category": null,
+                        "description": "Ticket description",
+                        "kind": "ticket",
+                        "time_validation": {
+                          "enabled": false,
+                          "valid_from": "2026-09-26T00:00:00-04:00",
+                          "valid_till": "2026-09-26T15:58:21-04:00"
+                        },
+                        "title": "GA Ticket"
+                      },
+                      "relationships": {}
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found — unknown event",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "EVENT_1001",
+                      "title": "Event not found",
+                      "detail": "Event does not exist"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/v2/{account_id}/{event_id}/products": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "event_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Create a product",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated list of relationships to include: primary_products, gates, redeemable_click_cards, required_memberships, bundled_products.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful — price_zones relationship",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "28daecc8-74e5-4796-aee7-da2c7fd12820",
+                    "type": "products",
+                    "attributes": {
+                      "title": "Standard Ticket",
+                      "kind": "ticket",
+                      "description": null,
+                      "usage": {},
+                      "capacity": {
+                        "id": "9b97b0a3-5bd4-4fc0-906e-ea19651ec138",
+                        "name": "Main capasity"
+                      },
+                      "category": null,
+                      "pricing": {
+                        "currency": "NOK",
+                        "presentation": "part_of_price",
+                        "total_price": 35000,
+                        "retail_price": 35000,
+                        "product_price": {
+                          "net": 35000,
+                          "vat_rate": 0,
+                          "vat_amount": 0,
+                          "gross": 35000
+                        },
+                        "booking_fee": null
+                      },
+                      "availability": {
+                        "total": 200,
+                        "max_per_order": 5,
+                        "min_per_order": 1,
+                        "publish_at": "2026-01-01T04:00:00-05:00",
+                        "remaining": 10,
+                        "unpublish_at": "2026-02-01T04:00:00-05:00"
+                      },
+                      "time_validation": {
+                        "enabled": false,
+                        "valid_from": "2026-09-26T00:00:00-04:00",
+                        "valid_till": "2026-09-26T15:58:22-04:00"
+                      },
+                      "age_restriction": {},
+                      "expiration": {},
+                      "synchronization": {
+                        "type": "app"
+                      },
+                      "sales_channels": [],
+                      "spektrix_ticket_type_id": null,
+                      "image": null,
+                      "allowed_countries": [],
+                      "post_scan_action": {}
+                    },
+                    "relationships": {
+                      "primary_products": {
+                        "data": [
+                          {
+                            "id": "a2aa35d3-9251-42ab-9b58-9df56b0f932b",
+                            "type": "products"
+                          }
+                        ]
+                      },
+                      "gates": {
+                        "data": [
+                          {
+                            "id": "92166d44-53d0-4fb9-a3f9-e233d8de0d8e",
+                            "type": "gates"
+                          }
+                        ]
+                      },
+                      "product_upgrades": {
+                        "data": [
+                          {
+                            "id": "2",
+                            "type": "product_upgrades"
+                          }
+                        ]
+                      },
+                      "departments": {
+                        "data": [
+                          {
+                            "id": "305",
+                            "type": "departments"
+                          }
+                        ]
+                      },
+                      "legal_term": {
+                        "data": {
+                          "id": "1",
+                          "type": "legal_terms"
+                        }
+                      },
+                      "product_group": {
+                        "data": {
+                          "id": "1",
+                          "type": "product_groups"
+                        }
+                      },
+                      "promo_code": {
+                        "data": {
+                          "id": "1",
+                          "type": "promo_codes"
+                        }
+                      },
+                      "external_managers": {
+                        "data": [
+                          {
+                            "id": "5",
+                            "type": "external_managers"
+                          }
+                        ]
+                      },
+                      "eligibility_rules": {
+                        "data": [
+                          {
+                            "id": "1",
+                            "type": "eligibility_rules"
+                          }
+                        ]
+                      },
+                      "validation_periods": {
+                        "data": [
+                          {
+                            "id": "1",
+                            "type": "validation_periods"
+                          }
+                        ]
+                      },
+                      "required_memberships": {
+                        "data": [
+                          {
+                            "id": "30224639-fc51-4e92-bf4f-cc76aa969273",
+                            "type": "products"
+                          }
+                        ],
+                        "meta": {
+                          "30224639-fc51-4e92-bf4f-cc76aa969273": {
+                            "multiple_per_membership": true
+                          }
+                        }
+                      },
+                      "redeemable_click_cards": {
+                        "data": [
+                          {
+                            "id": "90e3c451-9d2d-4ebc-a717-06d5207f8d3e",
+                            "type": "products"
+                          }
+                        ]
+                      },
+                      "attachments": {
+                        "data": [
+                          {
+                            "id": "upload-key-1",
+                            "type": "attachments"
+                          },
+                          {
+                            "id": "upload-key-2",
+                            "type": "attachments"
+                          }
+                        ]
+                      },
+                      "tags": {
+                        "data": [
+                          {
+                            "id": "ga",
+                            "type": "tags"
+                          },
+                          {
+                            "id": "standard",
+                            "type": "tags"
+                          }
+                        ]
+                      },
+                      "bundled_products": {
+                        "data": [
+                          {
+                            "id": "a32468df-e738-4355-8f52-d4e47c4c86d5",
+                            "type": "products"
+                          }
+                        ],
+                        "meta": {
+                          "a32468df-e738-4355-8f52-d4e47c4c86d5": {
+                            "amount": 4
+                          }
+                        }
+                      },
+                      "price_zones": {
+                        "data": [
+                          {
+                            "id": "94b93e53-695f-41ca-b18a-5feaa7bd75e8",
+                            "type": "price_zones"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "94b93e53-695f-41ca-b18a-5feaa7bd75e8",
+                      "type": "price_zones",
+                      "attributes": {
+                        "name": "Zone",
+                        "color": "#FF0000",
+                        "always_visible": true,
+                        "seating_arrangement_id": "4c7ac640-2173-40d0-926e-0970b095d1b8"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "attributes": {
+                          "type": "object",
+                          "properties": {
+                            "pricing": {
+                              "type": "object",
+                              "properties": {
+                                "product_price": {
+                                  "type": "object",
+                                  "properties": {
+                                    "net": {
+                                      "type": "integer",
+                                      "description": "Without VAT, in minor currency units."
+                                    },
+                                    "vat_rate": {
+                                      "type": "number",
+                                      "description": "The VAT rate of the product. A closed bundle has no single rate: this is the bundle's own rate, while its parts are counted at theirs. Take the VAT from vat_amount, not from gross and this rate."
+                                    },
+                                    "vat_amount": {
+                                      "type": "integer",
+                                      "description": "The VAT included in gross. For a closed bundle, the sum of its parts' VAT at their own rates, so not gross × vat_rate."
+                                    },
+                                    "gross": {
+                                      "type": "integer",
+                                      "description": "With VAT, in minor currency units."
+                                    }
+                                  },
+                                  "required": [
+                                    "net",
+                                    "vat_rate",
+                                    "vat_amount",
+                                    "gross"
+                                  ],
+                                  "description": "The product price. For a closed bundle, the bundle price is shared over its parts by their normal prices and each share is counted at the part's own VAT rate, so net and vat_amount are what CORE books."
+                                },
+                                "booking_fee": {
+                                  "type": "object",
+                                  "properties": {
+                                    "net": {
+                                      "type": "integer",
+                                      "description": "Without VAT, in minor currency units."
+                                    },
+                                    "vat_rate": {
+                                      "type": "number",
+                                      "description": "The VAT rate of the product. A closed bundle has no single rate: this is the bundle's own rate, while its parts are counted at theirs. Take the VAT from vat_amount, not from gross and this rate."
+                                    },
+                                    "vat_amount": {
+                                      "type": "integer",
+                                      "description": "The VAT included in gross. For a closed bundle, the sum of its parts' VAT at their own rates, so not gross × vat_rate."
+                                    },
+                                    "gross": {
+                                      "type": "integer",
+                                      "description": "With VAT, in minor currency units."
+                                    }
+                                  },
+                                  "required": [
+                                    "net",
+                                    "vat_rate",
+                                    "vat_amount",
+                                    "gross"
+                                  ],
+                                  "description": "The booking fee. For a closed bundle, counted from its parts the same way as product_price.",
+                                  "nullable": true
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found — unknown event",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "EVENT_1001",
+                      "title": "Event not found",
+                      "detail": "Event does not exist"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity — unsupported kind",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "PRODUCT_1004",
+                      "title": "Unsupported product kind",
+                      "detail": "The requested product kind is not supported.",
+                      "source": {
+                        "pointer": "kind"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "products"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string",
+                            "example": "Standard Ticket"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "example": "ticket",
+                            "description": "e.g. ticket, membership, closed_bundle, click_card"
+                          },
+                          "description": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "image": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "spektrix_ticket_type_id": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "usage": {
+                            "type": "object",
+                            "properties": {
+                              "description": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "pricing": {
+                            "type": "object",
+                            "properties": {
+                              "retail_price": {
+                                "type": "integer",
+                                "description": "Minor currency units (coins)",
+                                "example": 35000
+                              },
+                              "fee": {
+                                "type": "integer",
+                                "example": 2500
+                              },
+                              "vat": {
+                                "type": "number",
+                                "example": 0
+                              },
+                              "visible_vat": {
+                                "type": "boolean"
+                              }
+                            }
+                          },
+                          "availability": {
+                            "type": "object",
+                            "properties": {
+                              "total": {
+                                "type": "integer",
+                                "example": 200
+                              },
+                              "max_per_order": {
+                                "type": "integer",
+                                "example": 5
+                              },
+                              "min_per_order": {
+                                "type": "integer",
+                                "example": 1
+                              },
+                              "publish_at": {
+                                "type": "string",
+                                "format": "date-time",
+                                "example": "2026-01-01T10:00:00+01:00"
+                              },
+                              "unpublish_at": {
+                                "type": "string",
+                                "format": "date-time",
+                                "example": "2026-02-01T10:00:00+01:00"
+                              }
+                            }
+                          },
+                          "time_validation": {
+                            "type": "object",
+                            "properties": {
+                              "enabled": {
+                                "type": "boolean"
+                              },
+                              "valid_from": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "valid_till": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          },
+                          "age_restriction": {
+                            "type": "object",
+                            "properties": {
+                              "from_age": {
+                                "type": "integer"
+                              },
+                              "till_age": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "expiration": {
+                            "type": "object",
+                            "properties": {
+                              "months_after_purchase": {
+                                "type": "integer"
+                              },
+                              "days_after_first_view": {
+                                "type": "integer"
+                              }
+                            }
+                          },
+                          "synchronization": {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "sales_channels": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "post_scan_action": {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string"
+                              },
+                              "text": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "allowed_countries": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "title",
+                          "kind"
+                        ]
+                      },
+                      "relationships": {
+                        "type": "object",
+                        "description": "JSON:API relationships. capacity is required; the rest are optional. See product_create_payload.md for the full write shape of each relationship.",
+                        "example": {
+                          "capacity": {
+                            "data": {
+                              "type": "capacities",
+                              "id": "5e6f2b8a-2b7b-4b8b-9b8b-2b7b4b8b9b8b"
+                            }
+                          }
+                        },
+                        "properties": {
+                          "capacity": {
+                            "$ref": "#/components/schemas/product_to_one_relationship"
+                          },
+                          "category": {
+                            "$ref": "#/components/schemas/product_to_one_relationship"
+                          },
+                          "legal_term": {
+                            "$ref": "#/components/schemas/product_to_one_relationship"
+                          },
+                          "product_group": {
+                            "$ref": "#/components/schemas/product_to_one_relationship"
+                          },
+                          "primary_products": {
+                            "$ref": "#/components/schemas/product_to_many_relationship"
+                          },
+                          "gates": {
+                            "$ref": "#/components/schemas/product_to_many_relationship"
+                          },
+                          "attachments": {
+                            "$ref": "#/components/schemas/product_to_many_relationship"
+                          },
+                          "tags": {
+                            "$ref": "#/components/schemas/product_to_many_relationship"
+                          },
+                          "price_zones": {
+                            "$ref": "#/components/schemas/product_to_many_relationship"
+                          },
+                          "redeemable_click_cards": {
+                            "$ref": "#/components/schemas/product_to_many_relationship"
+                          },
+                          "departments": {
+                            "$ref": "#/components/schemas/product_to_many_relationship"
+                          },
+                          "required_memberships": {
+                            "type": "object",
+                            "description": "To-many; each entry may carry meta.multiple_per_membership.",
+                            "properties": {
+                              "data": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "example": "products"
+                                    },
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "meta": {
+                                      "type": "object",
+                                      "properties": {
+                                        "multiple_per_membership": {
+                                          "type": "boolean"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "bundled_products": {
+                            "type": "object",
+                            "description": "To-many; each entry carries meta.amount. Requires kind: closed_bundle.",
+                            "properties": {
+                              "data": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "example": "products"
+                                    },
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid"
+                                    },
+                                    "meta": {
+                                      "type": "object",
+                                      "properties": {
+                                        "amount": {
+                                          "type": "integer"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "product_upgrades": {
+                            "type": "object",
+                            "description": "To-many resource with its own attributes and a target_product relationship.",
+                            "properties": {
+                              "data": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "example": "product_upgrades"
+                                    },
+                                    "attributes": {
+                                      "type": "object",
+                                      "properties": {
+                                        "price": {
+                                          "type": "integer"
+                                        },
+                                        "fee": {
+                                          "type": "integer"
+                                        },
+                                        "vat": {
+                                          "type": "number"
+                                        },
+                                        "retail_price": {
+                                          "type": "integer"
+                                        },
+                                        "channel": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    },
+                                    "relationships": {
+                                      "type": "object",
+                                      "properties": {
+                                        "target_product": {
+                                          "$ref": "#/components/schemas/product_to_one_relationship"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "promo_code": {
+                            "type": "object",
+                            "properties": {
+                              "data": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "example": "promo_codes"
+                                  },
+                                  "attributes": {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "example": "single_code"
+                                      },
+                                      "name": {
+                                        "type": "string"
+                                      },
+                                      "amount": {
+                                        "type": "integer"
+                                      },
+                                      "previously_purchased_product_id": {
+                                        "type": "string",
+                                        "nullable": true
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "external_managers": {
+                            "type": "object",
+                            "properties": {
+                              "data": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "example": "external_managers"
+                                    },
+                                    "attributes": {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": {
+                                          "type": "string"
+                                        },
+                                        "email": {
+                                          "type": "string"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "validation_periods": {
+                            "type": "object",
+                            "properties": {
+                              "data": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "example": "validation_periods"
+                                    },
+                                    "attributes": {
+                                      "type": "object",
+                                      "properties": {
+                                        "valid_from": {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        },
+                                        "valid_till": {
+                                          "type": "string",
+                                          "format": "date-time"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "eligibility_rules": {
+                            "type": "object",
+                            "properties": {
+                              "data": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "type": {
+                                      "type": "string",
+                                      "example": "eligibility_rules"
+                                    },
+                                    "attributes": {
+                                      "type": "object",
+                                      "properties": {
+                                        "kind": {
+                                          "type": "string",
+                                          "example": "age"
+                                        },
+                                        "min": {
+                                          "type": "integer"
+                                        },
+                                        "max": {
+                                          "type": "integer"
+                                        },
+                                        "applies_to": {
+                                          "type": "string",
+                                          "example": "buyer"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "capacity"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes",
+                      "relationships"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "basic": {
+                  "summary": "Minimal product with an existing capacity",
+                  "value": {
+                    "data": {
+                      "type": "products",
+                      "attributes": {
+                        "title": "Standard Ticket",
+                        "kind": "ticket",
+                        "pricing": {
+                          "retail_price": 35000,
+                          "fee": 2500,
+                          "vat": 0
+                        },
+                        "availability": {
+                          "total": 200,
+                          "max_per_order": 5,
+                          "min_per_order": 1,
+                          "publish_at": "2026-01-01T10:00:00+01:00",
+                          "unpublish_at": "2026-02-01T10:00:00+01:00"
+                        }
+                      },
+                      "relationships": {
+                        "capacity": {
+                          "data": {
+                            "type": "capacities",
+                            "id": "5e6f2b8a-2b7b-4b8b-9b8b-2b7b4b8b9b8b"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "with_relationships": {
+                  "summary": "Product with a category and gates attached",
+                  "value": {
+                    "data": {
+                      "type": "products",
+                      "attributes": {
+                        "title": "VIP Ticket",
+                        "kind": "ticket",
+                        "pricing": {
+                          "retail_price": 75000,
+                          "fee": 3500,
+                          "vat": 0
+                        },
+                        "availability": {
+                          "total": 50,
+                          "max_per_order": 4,
+                          "min_per_order": 1,
+                          "publish_at": "2026-01-01T10:00:00+01:00",
+                          "unpublish_at": "2026-02-01T10:00:00+01:00"
+                        }
+                      },
+                      "relationships": {
+                        "capacity": {
+                          "data": {
+                            "type": "capacities",
+                            "id": "5e6f2b8a-2b7b-4b8b-9b8b-2b7b4b8b9b8b"
+                          }
+                        },
+                        "category": {
+                          "data": {
+                            "type": "categories",
+                            "id": "7c9a1d3e-4f5b-4a2c-8e6d-1b2c3d4e5f6a"
+                          }
+                        },
+                        "gates": {
+                          "data": [
+                            {
+                              "type": "gates",
+                              "id": "9d8c7b6a-5e4f-4d3c-2b1a-0f9e8d7c6b5a"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/v2/{account_id}/{event_id}/products/{product_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "event_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "product_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Show a product",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated list of relationships to include: primary_products, gates, redeemable_click_cards, required_memberships, bundled_products.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful — includes references as relationships",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "8b1bab15-0204-4a48-81b8-9d6f2875fc34",
+                    "type": "products",
+                    "attributes": {
+                      "title": "Ticket type 201",
+                      "kind": "ticket",
+                      "description": "Ticket description",
+                      "usage": {},
+                      "capacity": {
+                        "id": "15ed0ce8-89ad-4b36-8988-dd9215f37d66",
+                        "name": "Main capasity"
+                      },
+                      "category": null,
+                      "pricing": {
+                        "currency": "NOK",
+                        "presentation": "as_separate_element",
+                        "total_price": 2000000,
+                        "retail_price": 2000000,
+                        "product_price": {
+                          "net": 2000000,
+                          "vat_rate": 0,
+                          "vat_amount": 0,
+                          "gross": 2000000
+                        },
+                        "booking_fee": {
+                          "net": 0,
+                          "vat_rate": 0,
+                          "vat_amount": 0,
+                          "gross": 0
+                        }
+                      },
+                      "availability": {
+                        "total": 200,
+                        "max_per_order": 10,
+                        "min_per_order": 1,
+                        "publish_at": "2026-09-25T08:58:00-04:00",
+                        "remaining": 10,
+                        "unpublish_at": "2026-09-25T12:58:00-04:00"
+                      },
+                      "time_validation": {
+                        "enabled": false,
+                        "valid_from": "2026-09-26T00:00:00-04:00",
+                        "valid_till": "2026-09-26T15:58:23-04:00"
+                      },
+                      "age_restriction": {},
+                      "expiration": {},
+                      "synchronization": {
+                        "type": "app"
+                      },
+                      "sales_channels": [
+                        "pos",
+                        "mobile_web",
+                        "desktop_web"
+                      ],
+                      "spektrix_ticket_type_id": null,
+                      "image": null,
+                      "allowed_countries": [],
+                      "post_scan_action": {}
+                    },
+                    "relationships": {
+                      "gates": {
+                        "data": [
+                          {
+                            "id": "c5828eb2-4906-47f5-8305-0fcad0878c55",
+                            "type": "gates"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "c5828eb2-4906-47f5-8305-0fcad0878c55",
+                      "type": "gates",
+                      "attributes": {
+                        "name": "MyString",
+                        "image": null,
+                        "seating_arrangement_id": "51aea0a6-58bd-4d0e-bd15-c687053cea3c"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "attributes": {
+                          "type": "object",
+                          "properties": {
+                            "pricing": {
+                              "type": "object",
+                              "properties": {
+                                "product_price": {
+                                  "type": "object",
+                                  "properties": {
+                                    "net": {
+                                      "type": "integer",
+                                      "description": "Without VAT, in minor currency units."
+                                    },
+                                    "vat_rate": {
+                                      "type": "number",
+                                      "description": "The VAT rate of the product. A closed bundle has no single rate: this is the bundle's own rate, while its parts are counted at theirs. Take the VAT from vat_amount, not from gross and this rate."
+                                    },
+                                    "vat_amount": {
+                                      "type": "integer",
+                                      "description": "The VAT included in gross. For a closed bundle, the sum of its parts' VAT at their own rates, so not gross × vat_rate."
+                                    },
+                                    "gross": {
+                                      "type": "integer",
+                                      "description": "With VAT, in minor currency units."
+                                    }
+                                  },
+                                  "required": [
+                                    "net",
+                                    "vat_rate",
+                                    "vat_amount",
+                                    "gross"
+                                  ],
+                                  "description": "The product price. For a closed bundle, the bundle price is shared over its parts by their normal prices and each share is counted at the part's own VAT rate, so net and vat_amount are what CORE books."
+                                },
+                                "booking_fee": {
+                                  "type": "object",
+                                  "properties": {
+                                    "net": {
+                                      "type": "integer",
+                                      "description": "Without VAT, in minor currency units."
+                                    },
+                                    "vat_rate": {
+                                      "type": "number",
+                                      "description": "The VAT rate of the product. A closed bundle has no single rate: this is the bundle's own rate, while its parts are counted at theirs. Take the VAT from vat_amount, not from gross and this rate."
+                                    },
+                                    "vat_amount": {
+                                      "type": "integer",
+                                      "description": "The VAT included in gross. For a closed bundle, the sum of its parts' VAT at their own rates, so not gross × vat_rate."
+                                    },
+                                    "gross": {
+                                      "type": "integer",
+                                      "description": "With VAT, in minor currency units."
+                                    }
+                                  },
+                                  "required": [
+                                    "net",
+                                    "vat_rate",
+                                    "vat_amount",
+                                    "gross"
+                                  ],
+                                  "description": "The booking fee. For a closed bundle, counted from its parts the same way as product_price.",
+                                  "nullable": true
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found — unknown event",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "EVENT_1001",
+                      "title": "Event not found",
+                      "detail": "Event does not exist"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update a product",
+        "tags": [
+          "Products"
+        ],
+        "description": "Partial update: only keys present in the payload are touched. To-many relationships take the full desired set. validation_periods, external_managers and product_upgrades entries are matched by `data[].id` (the integer id from a show/create response; omit it to create a new entry); any existing entry not named is removed. kind and capacity cannot be changed.",
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful — clears an existing promo_code via kind: \"none\"",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "attributes": {
+                          "type": "object",
+                          "properties": {
+                            "pricing": {
+                              "type": "object",
+                              "properties": {
+                                "product_price": {
+                                  "type": "object",
+                                  "properties": {
+                                    "net": {
+                                      "type": "integer",
+                                      "description": "Without VAT, in minor currency units."
+                                    },
+                                    "vat_rate": {
+                                      "type": "number",
+                                      "description": "The VAT rate of the product. A closed bundle has no single rate: this is the bundle's own rate, while its parts are counted at theirs. Take the VAT from vat_amount, not from gross and this rate."
+                                    },
+                                    "vat_amount": {
+                                      "type": "integer",
+                                      "description": "The VAT included in gross. For a closed bundle, the sum of its parts' VAT at their own rates, so not gross × vat_rate."
+                                    },
+                                    "gross": {
+                                      "type": "integer",
+                                      "description": "With VAT, in minor currency units."
+                                    }
+                                  },
+                                  "required": [
+                                    "net",
+                                    "vat_rate",
+                                    "vat_amount",
+                                    "gross"
+                                  ],
+                                  "description": "The product price. For a closed bundle, the bundle price is shared over its parts by their normal prices and each share is counted at the part's own VAT rate, so net and vat_amount are what CORE books."
+                                },
+                                "booking_fee": {
+                                  "type": "object",
+                                  "properties": {
+                                    "net": {
+                                      "type": "integer",
+                                      "description": "Without VAT, in minor currency units."
+                                    },
+                                    "vat_rate": {
+                                      "type": "number",
+                                      "description": "The VAT rate of the product. A closed bundle has no single rate: this is the bundle's own rate, while its parts are counted at theirs. Take the VAT from vat_amount, not from gross and this rate."
+                                    },
+                                    "vat_amount": {
+                                      "type": "integer",
+                                      "description": "The VAT included in gross. For a closed bundle, the sum of its parts' VAT at their own rates, so not gross × vat_rate."
+                                    },
+                                    "gross": {
+                                      "type": "integer",
+                                      "description": "With VAT, in minor currency units."
+                                    }
+                                  },
+                                  "required": [
+                                    "net",
+                                    "vat_rate",
+                                    "vat_amount",
+                                    "gross"
+                                  ],
+                                  "description": "The booking fee. For a closed bundle, counted from its parts the same way as product_price.",
+                                  "nullable": true
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found — unknown product",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity — same id sent twice for a diffed-by-id relationship",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a product",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful — soft-removes the product"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found — unknown product"
+          },
+          "409": {
+            "description": "Conflict — product has reserved items and cannot be removed"
+          }
+        }
+      }
+    },
+    "/events/v2/{account_id}/{event_id}/tickets": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "event_id",
+          "in": "path",
+          "required": true,
+          "description": "UUID of an event, time slot or daily time slot",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filter[status]",
+          "in": "query",
+          "required": false,
+          "description": "Ticket statuses, comma-separated or repeated as `filter[status][]=`: any of `refunded`, `pending`, `dormant`, `used`, `expired`, `issued`. Combines with payment_status using AND. Example: `?filter[status]=used,issued`",
+          "example": "used,issued",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filter[payment_status]",
+          "in": "query",
+          "required": false,
+          "description": "Order payment status: `paid` or `unpaid`. Both are listed by default. Combines with status using AND. Comma-separated or repeated values are accepted.",
+          "example": "unpaid",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "fields",
+          "in": "query",
+          "required": false,
+          "style": "deepObject",
+          "explode": true,
+          "schema": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "description": "Sparse fieldsets. `fields[root]`: any of `kind`, `status`.",
+          "example": {
+            "root": "status"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "description": "Default: 1",
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "required": false,
+          "description": "Default: 20, at most 100",
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "summary": "List the tickets of an event",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Lists the regular tickets of an event or daily time slot, newest first, with their `kind` and `status`; for a time slot, the tickets of all its daily time slots. Tickets sold inside a closed bundle are listed. Season pass and subscription per-match tickets and the children of open bundles are left out. Both paid and unpaid orders are listed by default. Payment and ticket status filters combine using AND.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "q000000000000127",
+                      "type": "tickets",
+                      "attributes": {
+                        "kind": "ticket",
+                        "status": "pending"
+                      },
+                      "relationships": {},
+                      "links": {
+                        "self": "/tickets/v2/cbfe1927-a7a5-48e6-b99e-98e88a36ce67/q000000000000127",
+                        "manage_url": "/admin/events/entities/47/items?order_id=111"
+                      }
+                    },
+                    {
+                      "id": "q000000000000124",
+                      "type": "tickets",
+                      "attributes": {
+                        "kind": "ticket",
+                        "status": "used"
+                      },
+                      "relationships": {},
+                      "links": {
+                        "self": "/tickets/v2/cbfe1927-a7a5-48e6-b99e-98e88a36ce67/q000000000000124",
+                        "manage_url": "/admin/events/entities/47/items?order_id=108"
+                      }
+                    },
+                    {
+                      "id": "q000000000000123",
+                      "type": "tickets",
+                      "attributes": {
+                        "kind": "ticket",
+                        "status": "issued"
+                      },
+                      "relationships": {},
+                      "links": {
+                        "self": "/tickets/v2/cbfe1927-a7a5-48e6-b99e-98e88a36ce67/q000000000000123",
+                        "manage_url": "/admin/events/entities/47/items?order_id=107"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 4,
+                    "page": 1,
+                    "per_page": 20,
+                    "total_pages": 1
+                  },
+                  "links": {
+                    "self": "/events/v2/cbfe1927-a7a5-48e6-b99e-98e88a36ce67/39c080c6-bb78-48a7-abae-11a94c7e4d7c/tickets",
+                    "prev": "/events/v2/94291d43-c343-4fc7-aca9-6de4fafe27fa/f54dac9f-06da-4ec1-a751-97ae9ad196d3/tickets?page=1&per_page=2",
+                    "next": "/events/v2/aab89c6c-3f4e-429c-84bd-d3573b963841/b879c710-339d-4082-9123-aca021fdaee1/tickets?page=2&per_page=2"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_tickets"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "INVALID_400",
+                      "title": "Invalid payload",
+                      "detail": "Unknown status: sold. Allowed: refunded, pending, dormant, used, expired, issued.",
+                      "source": {
+                        "pointer": "filter[status]"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1006",
+                      "title": "Inventory Not Found",
+                      "detail": "The specific inventory could not be found.",
+                      "source": {
+                        "pointer": "event_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "event": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "event",
+                      "time_slot",
+                      "daily_time_slot",
+                      "season_pass",
+                      "subscription_plan",
+                      "gift_card",
+                      "voucher",
+                      "membership",
+                      "click_card",
+                      "cash_free",
+                      null
+                    ],
+                    "nullable": true,
+                    "description": "Which kind of inventory this is. start_at and end_at are always null for membership, gift_card, voucher, click_card and cash_free; null until published for time_slot, daily_time_slot, season_pass and subscription_plan; set for event, except on an event template. kind is null only for a legacy row with no inventory type."
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "internal_id": {
+                    "type": "integer"
+                  },
+                  "opening_hours": {
+                    "type": "array",
+                    "description": "Saved opening hours in event local time, in saved order; [] when empty. An end earlier than the start closes next day; equal times do not imply rollover. ",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "label",
+                        "from"
+                      ],
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "maxLength": 30
+                        },
+                        "from": {
+                          "type": "string",
+                          "example": "23:00"
+                        },
+                        "to": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": "02:00"
+                        }
+                      }
+                    },
+                    "example": [
+                      {
+                        "label": "Doors",
+                        "from": "18:00",
+                        "to": null
+                      },
+                      {
+                        "label": "Bar",
+                        "from": "23:00",
+                        "to": "02:00"
+                      }
+                    ]
+                  },
+                  "start_at": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "end_at": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "timezone": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "object",
+                    "properties": {
+                      "latitude": {
+                        "type": "string"
+                      },
+                      "longitude": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "ingress": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "waiver": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "restrictions": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "location_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "street_address": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "zoom": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "map_info": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "tags": {
+                    "type": "array"
+                  },
+                  "seating_arrangement_id": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "sold_items": {
+                    "type": "integer"
+                  },
+                  "available_amount": {
+                    "type": "integer"
+                  },
+                  "locked_amount": {
+                    "type": "integer"
+                  },
+                  "remaining_tickets": {
+                    "type": "integer"
+                  },
+                  "affected_by_access_code": {
+                    "type": "boolean"
+                  },
+                  "authentication_required": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "title",
+                  "internal_id",
+                  "location",
+                  "start_at",
+                  "status",
+                  "ingress"
+                ]
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "arena": {
+                    "type": "object",
+                    "nullable": true,
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "nullable": true,
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "example": "arena"
+                          },
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          }
+                        }
+                      },
+                      "links": {
+                        "type": "object",
+                        "properties": {
+                          "related": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "string"
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "arena_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "nullable": true
+                  },
+                  "event_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                },
+                "required": [
+                  "self",
+                  "image_url",
+                  "event_url"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "relationships",
+              "links"
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "request": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        },
+                        "method": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "default": {
+                      "type": "boolean",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta"
+        ]
+      },
+      "events": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/event/properties/data"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer"
+              },
+              "per_page": {
+                "type": "integer"
+              },
+              "total_pages": {
+                "type": "integer"
+              },
+              "total_count": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "product_to_one_relationship": {
+        "type": "object",
+        "description": "A JSON:API to-one relationship linkage.",
+        "properties": {
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "product_to_many_relationship": {
+        "type": "object",
+        "description": "A JSON:API to-many relationship linkage.",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "type",
+                "id"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "inventory_tickets": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Ticket id",
+                  "example": "q000000000000038"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "tickets"
+                  ]
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "ticket",
+                        "season_pass_ticket",
+                        "subscription_ticket"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "refunded",
+                        "pending",
+                        "dormant",
+                        "used",
+                        "expired",
+                        "issued"
+                      ]
+                    }
+                  }
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "self": {
+                      "type": "string"
+                    },
+                    "manage_url": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              },
+              "page": {
+                "type": "integer"
+              },
+              "per_page": {
+                "type": "integer"
+              },
+              "total_pages": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "total",
+              "page",
+              "per_page",
+              "total_pages"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              },
+              "prev": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      }
+    }
+  }
+}

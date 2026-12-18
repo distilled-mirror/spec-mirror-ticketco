@@ -1,0 +1,3267 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Subscriptions API V1",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/subscriptions/v1/{account_id}/{subscription_id}/events": {
+      "get": {
+        "summary": "list events for a subscription",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "1",
+                      "type": "event",
+                      "attributes": {
+                        "action_type": "test",
+                        "note": "test test",
+                        "amount": null,
+                        "payment_id": null,
+                        "created_at": "2026-09-25T14:59:41+00:00"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 1
+                  },
+                  "links": {
+                    "self": "/subscriptions/v1/1be3517f-7bf5-4240-8888-bbe92faa874e/039405fb-5dec-4a17-a6af-4d7717b7adbe/events",
+                    "next": "/subscriptions/v1/1be3517f-7bf5-4240-8888-bbe92faa874e/039405fb-5dec-4a17-a6af-4d7717b7adbe/events?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_events"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SUBSCRIPTION_1001",
+                      "title": "Subscription Not Found",
+                      "detail": "Subscription does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/notify": {
+      "post": {
+        "summary": "Notify subscriptions users",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "2ba356ac-9ed1-43f3-9502-12d7cd9196a7",
+                    "type": "subscription_notification",
+                    "attributes": {
+                      "success": true,
+                      "count": 2
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_notify"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "required": [
+                          "ids"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Notify subscriptions users",
+                  "value": {
+                    "data": {
+                      "type": "subscription_notification",
+                      "attributes": {
+                        "ids": [
+                          19,
+                          20
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/{subscription_id}/payments": {
+      "get": {
+        "summary": "list payments for a subscription",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Items per page",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "515",
+                      "type": "payment",
+                      "attributes": {
+                        "created_at": "2026-09-25T14:59:43+00:00",
+                        "status": "paid_by_customer",
+                        "amount": 20000,
+                        "currency": "NOK",
+                        "payment_type": "online",
+                        "months_count": 1,
+                        "recurrent": true,
+                        "refund_id": null
+                      }
+                    },
+                    {
+                      "id": "514",
+                      "type": "payment",
+                      "attributes": {
+                        "created_at": "2026-09-25T14:59:43+00:00",
+                        "status": "paid_by_customer",
+                        "amount": 20000,
+                        "currency": "NOK",
+                        "payment_type": "online",
+                        "months_count": 1,
+                        "recurrent": false,
+                        "refund_id": null
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/subscriptions/v1/ca237372-08ba-4426-904e-abf280308218/65ff9ad7-7286-40fb-8f9b-e96261d97e92/payments",
+                    "next": "/subscriptions/v1/ca237372-08ba-4426-904e-abf280308218/65ff9ad7-7286-40fb-8f9b-e96261d97e92/payments?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_payments"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "subscription not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SUBSCRIPTION_1001",
+                      "title": "Subscription Not Found",
+                      "detail": "Subscription does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/{subscription_id}/payments/{payment_id}/refund": {
+      "put": {
+        "summary": "refund a payment",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "payment_id",
+            "in": "path",
+            "required": true,
+            "description": "Payment ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful recurrent payment refund",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "8",
+                    "type": "event",
+                    "attributes": {
+                      "action_type": "payment_refund_request",
+                      "note": "Payment 521, from 2026-09-25 14:59:43, sent for a refund by test@test.com",
+                      "amount": null,
+                      "payment_id": null,
+                      "created_at": "2026-09-25T14:59:44+00:00"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_event"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "payment not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SUBSCRIPTION_1002",
+                      "title": "Payment Not Found",
+                      "detail": "Payment not found for this subscription."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "payment already refunded",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "SUBSCRIPTION_1003",
+                      "title": "Payment Already Refunded",
+                      "detail": "Payment already refunded"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/{subscription_id}/products": {
+      "get": {
+        "summary": "list products for subscription",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Items per page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "filter[section_id]",
+            "in": "query",
+            "description": "Filter by section_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[row]",
+            "in": "query",
+            "description": "Filter by row",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[seat]",
+            "in": "query",
+            "description": "Filter by seat",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "ed6e082f-3a9b-491e-a5ae-d7b7bf41d24f",
+                      "type": "products",
+                      "attributes": {
+                        "title": "Ticket type 1049",
+                        "price": "100.0",
+                        "currency": "NOK",
+                        "remaining_amount": 200,
+                        "internal_id": 1879
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 1
+                  },
+                  "links": {
+                    "self": "/subscriptions/v1/f935d78a-f9ef-4b99-992d-520af015fa42/418f033a-69ad-47ba-aa00-db1eb243589a/products?filter[section_id]=&filter[row]=&filter[seat]=",
+                    "next": "/subscriptions/v1/f935d78a-f9ef-4b99-992d-520af015fa42/418f033a-69ad-47ba-aa00-db1eb243589a/products?filter[row]=&filter[seat]=&filter[section_id]=&page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_products"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "subscription not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SUBSCRIPTION_1001",
+                      "title": "Subscription Not Found",
+                      "detail": "Subscription does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "SUBSCRIPTION_1021",
+                      "title": "Invalid combination of filter params",
+                      "detail": "Combination of those filter params are not allowed. Check for missing or extra params."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/stats": {
+      "get": {
+        "summary": "Show statistics",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "0e9ad93b-35ce-4091-9365-3b37499322bb",
+                    "type": "subscription_stats",
+                    "attributes": {
+                      "subscriber": {
+                        "current": 5,
+                        "prior": 0
+                      },
+                      "overdue": {
+                        "current": 1,
+                        "prior": 0
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscriptions_stats"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/{subscription_id}/action": {
+      "post": {
+        "summary": "Make an action to a subscription",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription id",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Response example": {
+                    "value": {
+                      "data": {
+                        "id": "1",
+                        "type": "subscription_action",
+                        "attributes": {
+                          "success": true,
+                          "error": null
+                        }
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_action"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "action_type": {
+                        "type": "string",
+                        "description": "Action name [note, split]"
+                      },
+                      "note": {
+                        "type": "string",
+                        "description": "Note to add to subscription journal log. Required for action_type: note"
+                      },
+                      "item_id": {
+                        "type": "string",
+                        "description": "Note to add to subscription journal log. Required for action_type: split"
+                      }
+                    },
+                    "required": [
+                      "action_type"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "Note action": {
+                  "summary": "Request example for note action",
+                  "value": {
+                    "data": {
+                      "action_type": "note",
+                      "note": "test note"
+                    }
+                  }
+                },
+                "Split action": {
+                  "summary": "Request example for split action",
+                  "value": {
+                    "data": {
+                      "action_type": "split",
+                      "item_id": "1"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/{subscription_id}/adjustments": {
+      "get": {
+        "summary": "Get subscription adjustment",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "emails[]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Profile emails. Example: [\"test@mail.com\"]"
+          },
+          {
+            "name": "phones[]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Profile phones. Example: [\"380784567\"]"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "type": "adjustment",
+                    "will_apply_at": "2026-09-25",
+                    "changes": {
+                      "product_id": {
+                        "old": "1924",
+                        "new": "1923",
+                        "changed": true
+                      },
+                      "product_title": {
+                        "old": "Ticket type 1094",
+                        "new": "Ticket type 1093",
+                        "changed": true
+                      },
+                      "retail_price": {
+                        "old": "100.0",
+                        "new": "100.0",
+                        "changed": false
+                      }
+                    }
+                  },
+                  "meta": {
+                    "code": 200
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_adjustment"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SUBSCRIPTION_1017",
+                      "title": "Adjustments not found",
+                      "detail": "This subscription does not have any adjustments."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Make an adjusment to a subscription",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "type": "adjustment",
+                    "will_apply_at": "2026-10-25",
+                    "changes": {
+                      "product_id": {
+                        "old": "1926",
+                        "new": "1927",
+                        "changed": true
+                      },
+                      "product_title": {
+                        "old": "Ticket type 1096",
+                        "new": "Ticket type 1097",
+                        "changed": true
+                      },
+                      "retail_price": {
+                        "old": "100.0",
+                        "new": "100.0",
+                        "changed": false
+                      },
+                      "seat": {
+                        "old": "1",
+                        "new": "1",
+                        "changed": false
+                      },
+                      "row": {
+                        "old": "1",
+                        "new": "1",
+                        "changed": false
+                      },
+                      "section_id": {
+                        "old": "272",
+                        "new": "272",
+                        "changed": false
+                      },
+                      "entrance": {
+                        "old": "Default",
+                        "new": "Default",
+                        "changed": false
+                      },
+                      "section_name": {
+                        "old": "Default section",
+                        "new": "Default section",
+                        "changed": false
+                      }
+                    }
+                  },
+                  "meta": {
+                    "code": 200
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_adjustment"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "PRODUCT_1001",
+                      "title": "Product not found",
+                      "detail": "Product does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "SUBSCRIPTION_1014",
+                      "title": "Personal Data Missing",
+                      "detail": "Cannot determine whether subscription belongs to profile."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "product_id": {
+                        "type": "integer",
+                        "description": "Product ID"
+                      },
+                      "note": {
+                        "type": "string",
+                        "description": "Note to add to subscription journal log."
+                      },
+                      "notify_customer": {
+                        "type": "boolean",
+                        "description": "Whether to send email to customer or not"
+                      },
+                      "place_details": {
+                        "type": "object",
+                        "description": "Details about place change",
+                        "properties": {
+                          "section_id": {
+                            "type": "string",
+                            "description": "Section ID"
+                          },
+                          "row": {
+                            "type": "string",
+                            "description": "Row"
+                          },
+                          "seat": {
+                            "type": "string",
+                            "description": "Seat"
+                          },
+                          "area_uuid": {
+                            "type": "string",
+                            "description": "Area UUID"
+                          }
+                        }
+                      },
+                      "profile_data": {
+                        "type": "object",
+                        "description": "Details about user profile",
+                        "properties": {
+                          "emails": {
+                            "type": "array",
+                            "description": "User's emails",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "phones": {
+                            "type": "array",
+                            "description": "User's phones",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "profile_data"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "Make an adjusment to a subscription",
+                  "value": {
+                    "data": {
+                      "product_id": 1927,
+                      "note": "test note",
+                      "profile_data": {
+                        "emails": [
+                          "email@mail.com"
+                        ],
+                        "phones": [
+                          null
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "delete": {
+        "summary": "Delete subscription adjustment",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "emails[]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Profile emails. Example: [\"test@mail.com\"]"
+          },
+          {
+            "name": "phones[]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Profile phones. Example: [\"380784567\"]"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful"
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SUBSCRIPTION_1017",
+                      "title": "Adjustments not found",
+                      "detail": "This subscription does not have any adjustments."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/{subscription_id}/freeze": {
+      "post": {
+        "summary": "freeze a subscription",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "14",
+                    "type": "event",
+                    "attributes": {
+                      "action_type": "freeze",
+                      "note": "Subscription 89 is frozen by test@test.com\nFreeze until: 2026-09-27 14:59:49\nSeat freed\nMessage: Test freeze message",
+                      "amount": null,
+                      "payment_id": null,
+                      "created_at": "2026-09-25T14:59:49+00:00"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_event"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "subscription not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SUBSCRIPTION_1001",
+                      "title": "Subscription Not Found",
+                      "detail": "Subscription does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "freeze_to date too soon",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "SUBSCRIPTION_1011",
+                      "title": "Freeze Date Too Soon",
+                      "detail": "Freeze_to date must be at least 1 days from now"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "free_seat": {
+                            "type": "boolean",
+                            "description": "Whether to free the seat"
+                          },
+                          "freeze_to": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "Freeze until date"
+                          },
+                          "message": {
+                            "type": "string",
+                            "description": "Optional message for the freeze"
+                          }
+                        },
+                        "required": [
+                          "freeze_to"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "freeze a subscription",
+                  "value": {
+                    "data": {
+                      "type": "subscription_freeze",
+                      "attributes": {
+                        "free_seat": true,
+                        "freeze_to": "2026-09-27T14:59:49Z",
+                        "message": "Test freeze message"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/{subscription_id}/items": {
+      "get": {
+        "summary": "subscription items",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "q000000000000762",
+                      "type": "ticket",
+                      "attributes": {
+                        "event_uuid": "d7c9c352-314d-41b4-a108-8e1f6beedcc4",
+                        "order_id": 583,
+                        "validated_at": null,
+                        "ordered_at": "2026-09-25T14:59:50",
+                        "event_id": 1289,
+                        "event_parent_id": null,
+                        "event_title": "Event 767",
+                        "timezone": "America/New_York",
+                        "start_at": "2026-09-26T14:59:50",
+                        "end_at": "2026-09-26T19:59:50",
+                        "location_name": "Concert Hall",
+                        "street_address": "Munkedamsveien 14",
+                        "event_type": "SubscriptionEvent",
+                        "item_type_id": 1946,
+                        "item_type_title": "Ticket type 1116",
+                        "item_type_type": "SubscriptionType",
+                        "section": null,
+                        "section_id": null,
+                        "row": null,
+                        "seat": null,
+                        "ref_number": "q0762",
+                        "entrance": null,
+                        "upgradable": false,
+                        "deactivated": false,
+                        "is_couponized": false,
+                        "balance": "0.0",
+                        "balance_used": "0.0",
+                        "used": false,
+                        "price": null,
+                        "currency": null
+                      },
+                      "links": {
+                        "receipts_pdf_url": [],
+                        "pass_url": null,
+                        "pdf_url": null,
+                        "group_pdf_url": null
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 1
+                  },
+                  "links": {
+                    "self": "/subscriptions/v1/98c7f661-b0c1-4ff4-991b-b690e7abcce5/5576d2d3-fad2-4c72-8037-117a9ba0d088/items",
+                    "next": "/subscriptions/v1/98c7f661-b0c1-4ff4-991b-b690e7abcce5/5576d2d3-fad2-4c72-8037-117a9ba0d088/items?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/items"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SUBSCRIPTION_1001",
+                      "title": "Subscription Not Found",
+                      "detail": "Subscription does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update subscription items",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "2b685dac-b117-4f42-8eac-40ff1641be32",
+                    "type": "subscription",
+                    "attributes": {
+                      "state": "green",
+                      "next_process_at": "2026-09-26",
+                      "items": [
+                        {
+                          "uuid": "q000000000000770",
+                          "ref_number": "q0770",
+                          "product_id": 1955,
+                          "product_title": "Ticket type 1125",
+                          "section_id": 282,
+                          "row": "1",
+                          "seat": "1",
+                          "area_uuid": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_update"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SUBSCRIPTION_1001",
+                      "title": "Subscription Not Found",
+                      "detail": "Subscription does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "SUBSCRIPTION_1019",
+                      "title": "No changes were made",
+                      "detail": "No changes were passed. Adjustment request cancelled."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "item_changes": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "item_id": {
+                              "type": "integer",
+                              "description": "Item ID"
+                            },
+                            "changes": {
+                              "type": "object",
+                              "properties": {
+                                "product_id": {
+                                  "type": "integer",
+                                  "description": "New product ID"
+                                },
+                                "section_id": {
+                                  "type": "integer",
+                                  "description": "New section ID"
+                                },
+                                "row": {
+                                  "type": "integer",
+                                  "description": "New row"
+                                },
+                                "seat": {
+                                  "type": "integer",
+                                  "description": "New seat"
+                                },
+                                "area_uuid": {
+                                  "type": "string",
+                                  "description": "New area UUID"
+                                }
+                              }
+                            }
+                          },
+                          "required": [
+                            "item_id",
+                            "changes"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "item_changes"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update subscription items",
+                  "value": {
+                    "data": {
+                      "item_changes": [
+                        {
+                          "item_id": 1087,
+                          "changes": {
+                            "product_id": 1955
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/{subscription_id}": {
+      "put": {
+        "summary": "update a subscription",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "15",
+                    "type": "event",
+                    "attributes": {
+                      "action_type": "update",
+                      "note": "Subscription 99 is updated by test@test.com\nLock in months period changed to: 12",
+                      "amount": null,
+                      "payment_id": null,
+                      "created_at": "2026-09-25T14:59:50+00:00"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_event"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "subscription not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SUBSCRIPTION_1001",
+                      "title": "Subscription Not Found",
+                      "detail": "Subscription does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "update failed",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "SUBSCRIPTION_1012",
+                      "title": "Update Failed",
+                      "detail": "Lock period must be less than or equal to 12"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "lock_in_months": {
+                            "type": "integer",
+                            "description": "Lock in period in months"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "update a subscription",
+                  "value": {
+                    "data": {
+                      "type": "subscription_update",
+                      "attributes": {
+                        "lock_in_months": 12
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/subscriptions/v1/{account_id}/tiles": {
+      "get": {
+        "summary": "Show grouped tiles",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stubbed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "nullable": true,
+              "enum": [
+                true
+              ]
+            },
+            "description": "Stub data"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "9f3e70ec-222f-4064-b57d-883d1f3afe4e",
+                      "type": "subscription_tiles",
+                      "attributes": {
+                        "subscription_ids": [
+                          2,
+                          3,
+                          4
+                        ],
+                        "intensityLevel": 1,
+                        "stateOverview": {
+                          "state": "3 Subscription to retry",
+                          "title": "Temporary Insufficient funds or Payment was declined",
+                          "subtitle": "Opt for the Retry option to attempt processing once more."
+                        },
+                        "actions": [
+                          {
+                            "action": "notify",
+                            "title": "Notify",
+                            "type": "normal",
+                            "request": {
+                              "url": "http://www.example.com/jsonapi/v1/de6ceab0-8e78-4d4f-a765-725f21c6beb2/subscriptions/notify?account_uuid=de6ceab0-8e78-4d4f-a765-725f21c6beb2",
+                              "method": "POST"
+                            },
+                            "default": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "beb734da-68d7-4a65-987c-cb46e2f6cf86",
+                      "type": "subscription_tiles",
+                      "attributes": {
+                        "subscription_ids": [
+                          5,
+                          6,
+                          7
+                        ],
+                        "intensityLevel": 2,
+                        "stateOverview": {
+                          "state": "4 Subscription to Renew Payment Method",
+                          "title": "Request to Update Payment Credentials",
+                          "subtitle": "We recommend to ask users to renew their credit card details"
+                        },
+                        "actions": [
+                          {
+                            "action": "notify",
+                            "title": "Notify",
+                            "type": "normal",
+                            "request": {
+                              "url": "http://www.example.com/jsonapi/v1/de6ceab0-8e78-4d4f-a765-725f21c6beb2/subscriptions/notify?account_uuid=de6ceab0-8e78-4d4f-a765-725f21c6beb2",
+                              "method": "POST"
+                            },
+                            "default": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "8afdcaf9-7914-4d6f-bc83-f768a2923610",
+                      "type": "subscription_tiles",
+                      "attributes": {
+                        "subscription_ids": [
+                          1
+                        ],
+                        "intensityLevel": 0,
+                        "stateOverview": {
+                          "state": "1 Subscription overdue",
+                          "title": "Overdue Subscriptions Due to Transaction Failure",
+                          "subtitle": "Overdue subscriptions require immediate attention for resolution."
+                        },
+                        "actions": [
+                          {
+                            "action": "notify",
+                            "title": "Notify",
+                            "type": "normal",
+                            "request": {
+                              "url": "http://www.example.com/jsonapi/v1/de6ceab0-8e78-4d4f-a765-725f21c6beb2/subscriptions/notify?account_uuid=de6ceab0-8e78-4d4f-a765-725f21c6beb2",
+                              "method": "POST"
+                            },
+                            "default": true
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscriptions_tiles"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "subscriptions_stats": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "subscriber": {
+                    "type": "object",
+                    "properties": {
+                      "current": {
+                        "type": "integer"
+                      },
+                      "prior": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "overdue": {
+                    "type": "object",
+                    "properties": {
+                      "current": {
+                        "type": "integer"
+                      },
+                      "prior": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        }
+      },
+      "subscriptions_tiles": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "subscription_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "intensityLevel": {
+                      "type": "integer"
+                    },
+                    "stateOverview": {
+                      "type": "object",
+                      "properties": {
+                        "state": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "subtitle": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "actions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "request": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": "string"
+                              },
+                              "method": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "default": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "subscription_ids",
+                    "intensityLevel",
+                    "stateOverview",
+                    "actions"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          }
+        }
+      },
+      "subscription_notify": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "success": {
+                    "type": "boolean"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "success",
+                  "count"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "subscription_items": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "ref_number": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ref_number",
+                    "title"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "subscription_action": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "success": {
+                    "type": "boolean"
+                  },
+                  "error": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "success"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "subscription_adjustment": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "will_apply_at": {
+                "type": "string"
+              },
+              "changes": {
+                "type": "object",
+                "properties": {
+                  "product_id": {
+                    "type": "object",
+                    "properties": {
+                      "old": {
+                        "type": "string"
+                      },
+                      "new": {
+                        "type": "string"
+                      },
+                      "changed": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "product_title": {
+                    "type": "object",
+                    "properties": {
+                      "old": {
+                        "type": "string"
+                      },
+                      "new": {
+                        "type": "string"
+                      },
+                      "changed": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "retail_price": {
+                    "type": "object",
+                    "properties": {
+                      "old": {
+                        "type": "string"
+                      },
+                      "new": {
+                        "type": "string"
+                      },
+                      "changed": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "section_id": {
+                    "type": "object",
+                    "properties": {
+                      "old": {
+                        "type": "string"
+                      },
+                      "new": {
+                        "type": "string"
+                      },
+                      "changed": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "entrance": {
+                    "type": "object",
+                    "properties": {
+                      "old": {
+                        "type": "string"
+                      },
+                      "new": {
+                        "type": "string"
+                      },
+                      "changed": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "section_name": {
+                    "type": "object",
+                    "properties": {
+                      "old": {
+                        "type": "string"
+                      },
+                      "new": {
+                        "type": "string"
+                      },
+                      "changed": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "seat": {
+                    "type": "object",
+                    "properties": {
+                      "old": {
+                        "type": "string"
+                      },
+                      "new": {
+                        "type": "string"
+                      },
+                      "changed": {
+                        "type": "boolean"
+                      }
+                    }
+                  },
+                  "row": {
+                    "type": "object",
+                    "properties": {
+                      "old": {
+                        "type": "string"
+                      },
+                      "new": {
+                        "type": "string"
+                      },
+                      "changed": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "items": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "example": "ticket"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "event_uuid": {
+                      "type": "string"
+                    },
+                    "order_id": {
+                      "type": "integer"
+                    },
+                    "validated_at": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "ordered_at": {
+                      "type": "string"
+                    },
+                    "event_id": {
+                      "type": "integer"
+                    },
+                    "event_parent_id": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "event_title": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "start_at": {
+                      "type": "string"
+                    },
+                    "end_at": {
+                      "type": "string"
+                    },
+                    "location_name": {
+                      "type": "string"
+                    },
+                    "street_address": {
+                      "type": "string"
+                    },
+                    "event_type": {
+                      "type": "string",
+                      "example": "Event"
+                    },
+                    "item_type_id": {
+                      "type": "integer"
+                    },
+                    "item_type_title": {
+                      "type": "string"
+                    },
+                    "item_type_type": {
+                      "type": "string"
+                    },
+                    "section": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "section_id": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "row": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "seat": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "ref_number": {
+                      "type": "string"
+                    },
+                    "entrance": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "upgradable": {
+                      "type": "boolean"
+                    },
+                    "deactivated": {
+                      "type": "boolean"
+                    },
+                    "is_couponized": {
+                      "type": "boolean"
+                    },
+                    "balance": {
+                      "type": "string"
+                    },
+                    "balance_used": {
+                      "type": "string"
+                    },
+                    "used": {
+                      "type": "boolean"
+                    },
+                    "price": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "currency": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "event_uuid",
+                    "order_id",
+                    "ordered_at",
+                    "event_id",
+                    "event_title",
+                    "timezone",
+                    "start_at",
+                    "end_at",
+                    "event_type",
+                    "item_type_id",
+                    "item_type_title",
+                    "item_type_type",
+                    "ref_number",
+                    "upgradable",
+                    "deactivated",
+                    "is_couponized",
+                    "balance",
+                    "balance_used",
+                    "used",
+                    "price",
+                    "currency"
+                  ]
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "receipts_pdf_url": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "pass_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "pdf_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "group_pdf_url": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "total"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "self"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "subscription_events": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "action_name": {
+                      "type": "string",
+                      "nullable": false
+                    },
+                    "note": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "amount": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "payment_id": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "created_at",
+                    "action_type"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "linkgs"
+            ]
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "integer"
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "properties": {
+            "self": {
+              "type": "string",
+              "format": "uri"
+            },
+            "next": {
+              "type": "string",
+              "format": "uri"
+            },
+            "prev": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      },
+      "subscription_event": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "action_name": {
+                    "type": "string",
+                    "nullable": false
+                  },
+                  "note": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "amount": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "payment_id": {
+                    "type": "integer",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "created_at",
+                  "action_type"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "meta": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "integer"
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "properties": {
+            "self": {
+              "type": "string",
+              "format": "uri"
+            },
+            "next": {
+              "type": "string",
+              "format": "uri"
+            },
+            "prev": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      },
+      "subscription_payments": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "number"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "payment_type": {
+                      "type": "string"
+                    },
+                    "months_count": {
+                      "type": "integer"
+                    },
+                    "recurrent": {
+                      "type": "boolean"
+                    },
+                    "refund_id": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "created_at",
+                    "status",
+                    "amount",
+                    "currency",
+                    "payment_type",
+                    "months_count",
+                    "recurrent"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        }
+      },
+      "subscription_products": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "remaining_amount": {
+                      "type": "integer"
+                    },
+                    "internal_id": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "price",
+                    "currency",
+                    "remaining_amount",
+                    "internal_id"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "total"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "self"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "subscription_update": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "subscription"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "type": "string"
+                  },
+                  "next_process_at": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "uuid": {
+                          "type": "string"
+                        },
+                        "ref_number": {
+                          "type": "string"
+                        },
+                        "product_id": {
+                          "type": "integer"
+                        },
+                        "product_title": {
+                          "type": "string"
+                        },
+                        "section_id": {
+                          "type": "integer",
+                          "nullable": true
+                        },
+                        "row": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "seat": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "area_uuid": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

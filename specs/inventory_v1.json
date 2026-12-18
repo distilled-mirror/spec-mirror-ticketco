@@ -1,0 +1,4305 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Inventory",
+    "version": "v1",
+    "description": ""
+  },
+  "tags": [
+    {
+      "name": "Inventory",
+      "description": "Inventory management"
+    },
+    {
+      "name": "Categories",
+      "description": "Categories management"
+    },
+    {
+      "name": "Products",
+      "description": "Products management"
+    },
+    {
+      "name": "Inventory Categories",
+      "description": "Categories for Inventory"
+    }
+  ],
+  "paths": {
+    "/inventory/v1/{account_id}/categories": {
+      "get": {
+        "summary": "Get all categories",
+        "tags": [
+          "Categories"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account ID (Account UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Per page amount",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "6015eb39-88f2-4e8c-a265-b0c2c39b93e1",
+                      "type": "category",
+                      "attributes": {
+                        "name": "Category1",
+                        "description": "Some Description",
+                        "active": true,
+                        "sort_order": 0,
+                        "image_url": "",
+                        "standing": false
+                      }
+                    },
+                    {
+                      "id": "8a5e36d8-7db6-4fe1-9231-2677d444a3c5",
+                      "type": "category",
+                      "attributes": {
+                        "name": "Category2",
+                        "description": "Some Other Description",
+                        "active": true,
+                        "sort_order": 1,
+                        "image_url": "",
+                        "standing": true
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/inventory/v1/9b5aba56-b05b-4940-be0b-f674ed1b77ab/categories",
+                    "next": "/inventory/v1/9b5aba56-b05b-4940-be0b-f674ed1b77ab/categories?page=2&per_page=10"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_categories"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Creates a category",
+        "tags": [
+          "Categories"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "86cd55e9-3b64-49c2-84a9-e8a604697157",
+                    "type": "category",
+                    "attributes": {
+                      "name": "Fan Sector",
+                      "description": "All types for fans",
+                      "active": true,
+                      "sort_order": 2,
+                      "image_url": "/test/uploads/category/image/86cd55e9-3b64-49c2-84a9-e8a604697157/file-1790622889.png",
+                      "standing": false
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_category"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Payload invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "INVALID_400",
+                      "title": "Invalid payload",
+                      "detail": "param is missing or the value is empty: attributes"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "INVENTORY_1002",
+                      "title": "Unprocessable Entity",
+                      "detail": "Validation failed: Name has already been taken"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "category"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "example": "Best fans"
+                          },
+                          "description": {
+                            "type": "string",
+                            "example": "Only top 100 fans"
+                          },
+                          "active": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "standing": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "image": {
+                            "type": "string",
+                            "format": "byte",
+                            "nullable": true,
+                            "description": "Base64 encoded image.",
+                            "example": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/..."
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "active"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Creates a category",
+                  "value": {
+                    "data": {
+                      "type": "category",
+                      "attributes": {
+                        "name": "Fan Sector",
+                        "description": "All types for fans",
+                        "active": true,
+                        "standing": false,
+                        "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAApgAAAKYB3X3/OAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANCSURBVEiJtZZPbBtFFMZ/M7ubXdtdb1xSFyeilBapySVU8h8OoFaooFSqiihIVIpQBKci6KEg9Q6H9kovIHoCIVQJJCKE1ENFjnAgcaSGC6rEnxBwA04Tx43t2FnvDAfjkNibxgHxnWb2e/u992bee7tCa00YFsffekFY+nUzFtjW0LrvjRXrCDIAaPLlW0nHL0SsZtVoaF98mLrx3pdhOqLtYPHChahZcYYO7KvPFxvRl5XPp1sN3adWiD1ZAqD6XYK1b/dvE5IWryTt2udLFedwc1+9kLp+vbbpoDh+6TklxBeAi9TL0taeWpdmZzQDry0AcO+jQ12RyohqqoYoo8RDwJrU+qXkjWtfi8Xxt58BdQuwQs9qC/afLwCw8tnQbqYAPsgxE1S6F3EAIXux2oQFKm0ihMsOF71dHYx+f3NND68ghCu1YIoePPQN1pGRABkJ6Bus96CutRZMydTl+TvuiRW1m3n0eDl0vRPcEysqdXn+jsQPsrHMquGeXEaY4Yk4wxWcY5V/9scqOMOVUFthatyTy8QyqwZ+kDURKoMWxNKr2EeqVKcTNOajqKoBgOE28U4tdQl5p5bwCw7BWquaZSzAPlwjlithJtp3pTImSqQRrb2Z8PHGigD4RZuNX6JYj6wj7O4TFLbCO/Mn/m8R+h6rYSUb3ekokRY6f/YukArN979jcW+V/S8g0eT/N3VN3kTqWbQ428m9/8k0P/1aIhF36PccEl6EhOcAUCrXKZXXWS3XKd2vc/TRBG9O5ELC17MmWubD2nKhUKZa26Ba2+D3P+4/MNCFwg59oWVeYhkzgN/JDR8deKBoD7Y+ljEjGZ0sosXVTvbc6RHirr2reNy1OXd6pJsQ+gqjk8VWFYmHrwBzW/n+uMPFiRwHB2I7ih8ciHFxIkd/3Omk5tCDV1t+2nNu5sxxpDFNx+huNhVT3/zMDz8usXC3ddaHBj1GHj/As08fwTS7Kt1HBTmyN29vdwAw+/wbwLVOJ3uAD1wi/dUH7Qei66PfyuRj4Ik9is+hglfbkbfR3cnZm7chlUWLdwmprtCohX4HUtlOcQjLYCu+fzGJH2QRKvP3UNz8bWk1qMxjGTOMThZ3kvgLI5AzFfo379UAAAAASUVORK5CYII="
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/inventory/v1/{account_id}/categories/{category_id}": {
+      "put": {
+        "summary": "Update a category",
+        "tags": [
+          "Categories"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Category ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "d3a56ae8-77b5-4900-8342-90db2621fbf5",
+                    "type": "category",
+                    "attributes": {
+                      "name": "Fan Sector",
+                      "description": "All types for fans",
+                      "active": true,
+                      "sort_order": 2,
+                      "image_url": "/test/uploads/category/image/d3a56ae8-77b5-4900-8342-90db2621fbf5/file-1790622890.png",
+                      "standing": false
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_category"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Payload invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "INVALID_400",
+                      "title": "Invalid payload",
+                      "detail": "param is missing or the value is empty: attributes"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1001",
+                      "title": "Inventory Item Not Found",
+                      "detail": "The specific inventory item could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "INVENTORY_1002",
+                      "title": "Unprocessable Entity",
+                      "detail": "Validation failed: Name has already been taken"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "category"
+                      },
+                      "id": {
+                        "type": "string",
+                        "example": "f599ecb2-04dd-4cfc-8992-cd95c5ae18f8"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "example": "Best fans"
+                          },
+                          "description": {
+                            "type": "string",
+                            "example": "Only top 100 fans"
+                          },
+                          "active": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "standing": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "sort_order": {
+                            "type": "integer",
+                            "example": 4
+                          },
+                          "image": {
+                            "type": "string",
+                            "format": "byte",
+                            "nullable": true,
+                            "description": "Base64 encoded image.",
+                            "example": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/..."
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "active"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update a category",
+                  "value": {
+                    "data": {
+                      "type": "category",
+                      "id": "d3a56ae8-77b5-4900-8342-90db2621fbf5",
+                      "attributes": {
+                        "name": "Fan Sector",
+                        "description": "All types for fans",
+                        "active": true,
+                        "sort_order": 2,
+                        "standing": false,
+                        "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAApgAAAKYB3X3/OAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANCSURBVEiJtZZPbBtFFMZ/M7ubXdtdb1xSFyeilBapySVU8h8OoFaooFSqiihIVIpQBKci6KEg9Q6H9kovIHoCIVQJJCKE1ENFjnAgcaSGC6rEnxBwA04Tx43t2FnvDAfjkNibxgHxnWb2e/u992bee7tCa00YFsffekFY+nUzFtjW0LrvjRXrCDIAaPLlW0nHL0SsZtVoaF98mLrx3pdhOqLtYPHChahZcYYO7KvPFxvRl5XPp1sN3adWiD1ZAqD6XYK1b/dvE5IWryTt2udLFedwc1+9kLp+vbbpoDh+6TklxBeAi9TL0taeWpdmZzQDry0AcO+jQ12RyohqqoYoo8RDwJrU+qXkjWtfi8Xxt58BdQuwQs9qC/afLwCw8tnQbqYAPsgxE1S6F3EAIXux2oQFKm0ihMsOF71dHYx+f3NND68ghCu1YIoePPQN1pGRABkJ6Bus96CutRZMydTl+TvuiRW1m3n0eDl0vRPcEysqdXn+jsQPsrHMquGeXEaY4Yk4wxWcY5V/9scqOMOVUFthatyTy8QyqwZ+kDURKoMWxNKr2EeqVKcTNOajqKoBgOE28U4tdQl5p5bwCw7BWquaZSzAPlwjlithJtp3pTImSqQRrb2Z8PHGigD4RZuNX6JYj6wj7O4TFLbCO/Mn/m8R+h6rYSUb3ekokRY6f/YukArN979jcW+V/S8g0eT/N3VN3kTqWbQ428m9/8k0P/1aIhF36PccEl6EhOcAUCrXKZXXWS3XKd2vc/TRBG9O5ELC17MmWubD2nKhUKZa26Ba2+D3P+4/MNCFwg59oWVeYhkzgN/JDR8deKBoD7Y+ljEjGZ0sosXVTvbc6RHirr2reNy1OXd6pJsQ+gqjk8VWFYmHrwBzW/n+uMPFiRwHB2I7ih8ciHFxIkd/3Omk5tCDV1t+2nNu5sxxpDFNx+huNhVT3/zMDz8usXC3ddaHBj1GHj/As08fwTS7Kt1HBTmyN29vdwAw+/wbwLVOJ3uAD1wi/dUH7Qei66PfyuRj4Ik9is+hglfbkbfR3cnZm7chlUWLdwmprtCohX4HUtlOcQjLYCu+fzGJH2QRKvP3UNz8bWk1qMxjGTOMThZ3kvgLI5AzFfo379UAAAAASUVORK5CYII="
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "patch": {
+        "summary": "Update a category (partial)",
+        "tags": [
+          "Categories"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Category ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "893aa41a-e9eb-4aa0-b0b8-d4ef0a2933e8",
+                    "type": "category",
+                    "attributes": {
+                      "name": "Fan Sector",
+                      "description": "All types for fans",
+                      "active": true,
+                      "sort_order": 2,
+                      "image_url": "/test/uploads/category/image/893aa41a-e9eb-4aa0-b0b8-d4ef0a2933e8/file-1790622890.png",
+                      "standing": false
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_category"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Payload invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "INVALID_400",
+                      "title": "Invalid payload",
+                      "detail": "param is missing or the value is empty: attributes"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1001",
+                      "title": "Inventory Item Not Found",
+                      "detail": "The specific inventory item could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "INVENTORY_1002",
+                      "title": "Unprocessable Entity",
+                      "detail": "Validation failed: Name has already been taken"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "category"
+                      },
+                      "id": {
+                        "type": "string",
+                        "example": "f599ecb2-04dd-4cfc-8992-cd95c5ae18f8"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "example": "Best fans"
+                          },
+                          "description": {
+                            "type": "string",
+                            "example": "Only top 100 fans"
+                          },
+                          "active": {
+                            "type": "boolean",
+                            "example": true
+                          },
+                          "standing": {
+                            "type": "boolean",
+                            "example": false
+                          },
+                          "sort_order": {
+                            "type": "integer",
+                            "example": 4
+                          },
+                          "image": {
+                            "type": "string",
+                            "format": "byte",
+                            "nullable": true,
+                            "description": "Base64 encoded image.",
+                            "example": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/..."
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "active"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update a category (partial)",
+                  "value": {
+                    "data": {
+                      "type": "category",
+                      "id": "893aa41a-e9eb-4aa0-b0b8-d4ef0a2933e8",
+                      "attributes": {
+                        "name": "Fan Sector",
+                        "description": "All types for fans",
+                        "active": true,
+                        "sort_order": 2,
+                        "standing": false,
+                        "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAApgAAAKYB3X3/OAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAANCSURBVEiJtZZPbBtFFMZ/M7ubXdtdb1xSFyeilBapySVU8h8OoFaooFSqiihIVIpQBKci6KEg9Q6H9kovIHoCIVQJJCKE1ENFjnAgcaSGC6rEnxBwA04Tx43t2FnvDAfjkNibxgHxnWb2e/u992bee7tCa00YFsffekFY+nUzFtjW0LrvjRXrCDIAaPLlW0nHL0SsZtVoaF98mLrx3pdhOqLtYPHChahZcYYO7KvPFxvRl5XPp1sN3adWiD1ZAqD6XYK1b/dvE5IWryTt2udLFedwc1+9kLp+vbbpoDh+6TklxBeAi9TL0taeWpdmZzQDry0AcO+jQ12RyohqqoYoo8RDwJrU+qXkjWtfi8Xxt58BdQuwQs9qC/afLwCw8tnQbqYAPsgxE1S6F3EAIXux2oQFKm0ihMsOF71dHYx+f3NND68ghCu1YIoePPQN1pGRABkJ6Bus96CutRZMydTl+TvuiRW1m3n0eDl0vRPcEysqdXn+jsQPsrHMquGeXEaY4Yk4wxWcY5V/9scqOMOVUFthatyTy8QyqwZ+kDURKoMWxNKr2EeqVKcTNOajqKoBgOE28U4tdQl5p5bwCw7BWquaZSzAPlwjlithJtp3pTImSqQRrb2Z8PHGigD4RZuNX6JYj6wj7O4TFLbCO/Mn/m8R+h6rYSUb3ekokRY6f/YukArN979jcW+V/S8g0eT/N3VN3kTqWbQ428m9/8k0P/1aIhF36PccEl6EhOcAUCrXKZXXWS3XKd2vc/TRBG9O5ELC17MmWubD2nKhUKZa26Ba2+D3P+4/MNCFwg59oWVeYhkzgN/JDR8deKBoD7Y+ljEjGZ0sosXVTvbc6RHirr2reNy1OXd6pJsQ+gqjk8VWFYmHrwBzW/n+uMPFiRwHB2I7ih8ciHFxIkd/3Omk5tCDV1t+2nNu5sxxpDFNx+huNhVT3/zMDz8usXC3ddaHBj1GHj/As08fwTS7Kt1HBTmyN29vdwAw+/wbwLVOJ3uAD1wi/dUH7Qei66PfyuRj4Ik9is+hglfbkbfR3cnZm7chlUWLdwmprtCohX4HUtlOcQjLYCu+fzGJH2QRKvP3UNz8bWk1qMxjGTOMThZ3kvgLI5AzFfo379UAAAAASUVORK5CYII="
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "get": {
+        "summary": "Get a category",
+        "tags": [
+          "Categories"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Category ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "7ae38856-6804-4b04-b988-7ec764e4fa82",
+                    "type": "category",
+                    "attributes": {
+                      "name": "Category1",
+                      "description": "Some Description",
+                      "active": true,
+                      "sort_order": 0,
+                      "image_url": "",
+                      "standing": false
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_category"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1001",
+                      "title": "Inventory Item Not Found",
+                      "detail": "Couldn't find Inventory::Category with 'uuid'=non-existing [WHERE \"inventory_categories\".\"account_id\" = $1]"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a category",
+        "tags": [
+          "Categories"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Category ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successfully deleted"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1001",
+                      "title": "Inventory Item Not Found",
+                      "detail": "Couldn't find Inventory::Category with 'uuid'=non-existing [WHERE \"inventory_categories\".\"account_id\" = $1]"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/v1/{account_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "description": "Account ID",
+          "require": true,
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filter[type][]",
+          "in": "query",
+          "schema": {
+            "style": "form",
+            "explode": true,
+            "type": "array",
+            "enum": [
+              "Event",
+              "SeasonPassEvent"
+            ],
+            "example": [
+              "Event",
+              "SeasonPassEvent"
+            ]
+          },
+          "description": "Filter by type. Example: ?filter[type][]=Event&filter[type][]=SeasonPassEvent",
+          "required": false
+        },
+        {
+          "name": "filter[tags][]",
+          "in": "query",
+          "schema": {
+            "style": "form",
+            "explode": true,
+            "type": "array",
+            "enum": [
+              "vip",
+              "child"
+            ],
+            "example": [
+              "vip",
+              "child"
+            ]
+          },
+          "description": "Filter by tags. Example: ?filter[tags][]=vip&filter[tags][]=child",
+          "required": false
+        },
+        {
+          "name": "filter[availability]",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "onsale",
+              "upcoming"
+            ],
+            "example": "upcoming"
+          },
+          "description": "Filter by availability. Example: ?filter[availability]=onsale",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "description": "Sort by field",
+          "example": "promoted",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Default: 1",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "description": "Default: 10",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "List of available inventories",
+        "tags": [
+          "Inventory"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "77941d9d-db2f-40d9-8e10-2c4addae1bd4",
+                      "type": "inventory",
+                      "attributes": {
+                        "type": "Event",
+                        "name": "Winter dance",
+                        "location_name": "Concert Hall",
+                        "ingress": "_Et_ beatae deleniti. Vel quaerat quae. Soluta nostrum ducimus.",
+                        "available_items": 200,
+                        "timezone": "America/New_York",
+                        "promoted": true,
+                        "currency": "NOK",
+                        "available_from": "2026-09-28T17:14:00.000Z",
+                        "tmp_ticketco_flow": false,
+                        "price_from": 20000,
+                        "start_time": "2026-09-27T17:00:00.000-04:00"
+                      },
+                      "links": {
+                        "self": "/inventory/v1/6cf6c773-3968-4919-af81-ca72ef3bb271/77941d9d-db2f-40d9-8e10-2c4addae1bd4/tmp",
+                        "thumbnail_image_url": null,
+                        "background_image_url": null,
+                        "video_url": null,
+                        "public_url": "http://rbk.localhost:3000/no/nb/e/event-94",
+                        "purchase_url": null
+                      }
+                    },
+                    {
+                      "id": "987d339d-3aaf-4ddd-97d5-e91544ef2ba1",
+                      "type": "inventory",
+                      "attributes": {
+                        "type": "Event",
+                        "name": "Summer party",
+                        "location_name": "Concert Hall",
+                        "ingress": "Qui eaque _numquam._ Ipsum numquam sunt. Fugit corporis unde.",
+                        "available_items": 400,
+                        "timezone": "America/New_York",
+                        "promoted": false,
+                        "currency": "NOK",
+                        "available_from": "2026-09-28T17:14:00.000Z",
+                        "tmp_ticketco_flow": false,
+                        "price_from": 50,
+                        "start_time": "2026-09-27T17:00:00.000-04:00"
+                      },
+                      "links": {
+                        "self": "/inventory/v1/6cf6c773-3968-4919-af81-ca72ef3bb271/987d339d-3aaf-4ddd-97d5-e91544ef2ba1/tmp",
+                        "thumbnail_image_url": null,
+                        "background_image_url": null,
+                        "video_url": null,
+                        "public_url": "http://rbk.localhost:3000/no/nb/e/event-93",
+                        "purchase_url": null
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/inventory/v1/6cf6c773-3968-4919-af81-ca72ef3bb271?filter%5Btype%5D%5B%5D=Event&filter%5Btags%5D%5B%5D=vip&sort=promoted",
+                    "next": "/inventory/v1/6cf6c773-3968-4919-af81-ca72ef3bb271?filter[tags][]=vip&filter[type][]=Event&page=2&per_page=20&sort=promoted"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/events_inventories"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/v1/{account_id}/{inventory_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "description": "Account ID",
+          "require": true,
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inventory_id",
+          "in": "path",
+          "description": "Inventory ID",
+          "require": true,
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get Inventory details",
+        "tags": [
+          "Inventory"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful internal_id",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "9f0582d8-9277-4e96-8b34-f4626a546ac9",
+                    "type": "inventory",
+                    "attributes": {
+                      "type": "Event",
+                      "name": "Summer party",
+                      "ingress": "Molestiae eveniet iste. Delectus *pariatur* doloribus. Mollitia placeat voluptatibus.",
+                      "description": "Description",
+                      "location": {
+                        "name": "Concert Hall",
+                        "street_address": "Munkedamsveien 14",
+                        "latitude": "25.705079",
+                        "longitude": "-80.261733"
+                      },
+                      "territory": "no",
+                      "image_urls": {
+                        "thumbnail_image_url": null,
+                        "background_image_url": "http://localhost:3000/images/defaults/default_event_image.png"
+                      },
+                      "sale_status": "on_sale",
+                      "starts_at": "2026-09-27T17:00:00-04:00"
+                    },
+                    "links": {
+                      "self": "/inventory/v1/1352a724-7470-45be-b4a6-5a484825747a/9f0582d8-9277-4e96-8b34-f4626a546ac9/tmp",
+                      "public_url": "http://rbk.localhost:3000/no/nb/e/event-113"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/events_inventory"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1001",
+                      "title": "Inventory Item Not Found",
+                      "detail": "The specific inventory item could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/v1/{account_id}/{inventory_id}/tmp": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "description": "Account ID",
+          "require": true,
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inventory_id",
+          "in": "path",
+          "description": "Inventory ID",
+          "require": true,
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get Inventory details",
+        "tags": [
+          "Inventory"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful internal_id",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "009197d1-7186-4201-95eb-013e52b938a8",
+                    "type": "inventory",
+                    "attributes": {
+                      "type": "Event",
+                      "name": "Summer party",
+                      "ingress": "Placeat nemo corrupti. ~Sint~ ipsam ut. Quae veniam dolores.",
+                      "description": "Description",
+                      "location": {
+                        "name": "Concert Hall",
+                        "street_address": "Munkedamsveien 14",
+                        "latitude": "25.705079",
+                        "longitude": "-80.261733"
+                      },
+                      "territory": "no",
+                      "image_urls": {
+                        "thumbnail_image_url": null,
+                        "background_image_url": "http://localhost:3000/images/defaults/default_event_image.png"
+                      },
+                      "sale_status": "on_sale",
+                      "starts_at": "2026-09-27T17:00:00-04:00"
+                    },
+                    "links": {
+                      "self": "/inventory/v1/34d9fd43-3042-4760-bdb8-1a13daceab89/009197d1-7186-4201-95eb-013e52b938a8/tmp",
+                      "public_url": "http://rbk.localhost:3000/no/nb/e/event-143"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/events_inventory"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1001",
+                      "title": "Inventory Item Not Found",
+                      "detail": "The specific inventory item could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/api/v1/{account_uuid}/{event_id}": {
+      "get": {
+        "summary": "get all inventories with products",
+        "deprecated": true,
+        "tags": [
+          "Inventory"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "description": "Event ID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start_after",
+            "in": "query",
+            "required": false,
+            "description": "Filter group by date/time",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_before",
+            "in": "query",
+            "required": false,
+            "description": "Filter group by date/time",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "private",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Extend list with private events"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number, default 1",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Groups per page, default 10",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful for basic event",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "454",
+                      "type": "inventory_group",
+                      "attributes": {
+                        "entity_id": "c4f30892-9a6d-4c38-90e9-033ec6003fbb",
+                        "title": "Ev1",
+                        "sub_title": "Main capasity",
+                        "datetime": "2024-11-10 23:50-05:00",
+                        "remaining_amount": 10,
+                        "products": [
+                          {
+                            "id": 392,
+                            "name": "Ticket type 264",
+                            "description": "Ticket description",
+                            "remaining_amount": 10,
+                            "price": 20000,
+                            "unit_retail_price": 20000,
+                            "unit_price_with_vat": 20000,
+                            "unit_price": 20000,
+                            "unit_fee_with_vat": 0,
+                            "unit_fee": 0,
+                            "unit_price_vat_percent": 0,
+                            "unit_fee_vat_percent": 0
+                          },
+                          {
+                            "id": 393,
+                            "name": "Ticket type 265",
+                            "description": "Ticket description",
+                            "remaining_amount": 10,
+                            "price": 20000,
+                            "unit_retail_price": 20000,
+                            "unit_price_with_vat": 20000,
+                            "unit_price": 20000,
+                            "unit_fee_with_vat": 0,
+                            "unit_fee": 0,
+                            "unit_price_vat_percent": 0,
+                            "unit_fee_vat_percent": 0
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 1
+                  },
+                  "links": {
+                    "self": "/inventory/api/v1/3f640873-27f0-4de4-a6a5-e66684b6a848/185",
+                    "next": "/inventory/api/v1/3f640873-27f0-4de4-a6a5-e66684b6a848/185?page=2&per_page=10"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/dep_inventory_groups"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/v1/{account_id}/{inventory_id}/products": {
+      "get": {
+        "summary": "Get all products",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account ID (Account UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inventory_id",
+            "in": "path",
+            "required": true,
+            "description": "Inventory ID (Inventory UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Per page amount",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "filter[sales_channels][]",
+            "in": "query",
+            "schema": {
+              "style": "form",
+              "explode": true,
+              "type": "array",
+              "enum": [
+                "desktop_web",
+                "mobile_web",
+                "backend",
+                "pos"
+              ],
+              "example": [
+                "mobile_web"
+              ]
+            },
+            "description": "Narrow results to the given sales channels. When omitted, products from all sales channels are returned. Example: ?filter[sales_channels][]=mobile_web",
+            "required": false
+          },
+          {
+            "name": "filter[product_type][]",
+            "in": "query",
+            "schema": {
+              "style": "form",
+              "explode": true,
+              "type": "array",
+              "enum": [
+                "cash_free",
+                "click_card",
+                "closed_bundle",
+                "donation",
+                "food_beverage",
+                "gift_card",
+                "lodging",
+                "membership",
+                "merchandise",
+                "open_bundle",
+                "product",
+                "season_pass_ticket",
+                "sms_distribution",
+                "stream",
+                "subscription_ticket",
+                "ticket",
+                "transportation",
+                "video_on_demand"
+              ],
+              "example": [
+                "ticket",
+                "merchandise"
+              ]
+            },
+            "description": "Narrow results to the given product types (public kinds, see the enum). Unknown values are ignored; when omitted, products of every type are returned. Example: ?filter[product_type][]=ticket&filter[product_type][]=merchandise",
+            "required": false
+          },
+          {
+            "name": "access_code",
+            "in": "query",
+            "required": false,
+            "description": "Reveals a presale product when the value is its shared code, an unused unique code issued for it, or the reference number of a paid ticket that qualifies for its previous-purchase rule. Products locked by a non-matching (or absent) code stay hidden, same as when no code is given.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[up_selling]",
+            "in": "query",
+            "required": false,
+            "description": "Narrow results to upsell add-on products (true) or regular products (false).",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "filter[requires_code]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false",
+                "any"
+              ]
+            },
+            "description": "Narrow results to products that require a promo code (true) or that do not (false), or list both regardless of any access_code (any). Combine true with ?access_code= to see exactly what a given code unlocks."
+          },
+          {
+            "name": "profile_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The signed-in fan the rows are evaluated for. Omitted means an anonymous evaluation, whose rows are identical for every visitor. A response evaluated for a profile_id is returned private, no-store and must not be shared-cached."
+          },
+          {
+            "name": "filter[purchasable]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "example": true
+            },
+            "description": "When true, products the evaluated fan cannot buy are removed instead of marked. Works without profile_id, on the anonymous basis. Example: ?filter[purchasable]=true"
+          },
+          {
+            "name": "offer_link",
+            "in": "query",
+            "required": false,
+            "description": "An invitee's Sales Window offer link token, judged together with profile_id. A matching pair adds the offer object to each product. The list itself stays as it is. A response to a request with offer_link is returned private, no-store.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "access_code combined with filter[requires_code] returns exactly what the code unlocks",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "880f6175-f88f-4031-83cd-35de2dc99a53",
+                      "type": "product",
+                      "attributes": {
+                        "title": "Ticket type 355",
+                        "capacity_name": "A Section",
+                        "description": "Ticket description",
+                        "category_id": null,
+                        "currency": "NOK",
+                        "up_selling": false,
+                        "requires_code": true,
+                        "product_type": "ticket",
+                        "seating_type": "none",
+                        "pricing": {
+                          "presentation": "as_separate_element",
+                          "total_price": "20000.0",
+                          "retail_price": "20000.0",
+                          "product_price": {
+                            "net": "20000.0",
+                            "vat_rate": 0,
+                            "vat_amount": "0.0",
+                            "gross": "20000.0"
+                          },
+                          "booking_fee": {
+                            "net": "0.0",
+                            "vat_rate": 0,
+                            "vat_amount": "0.0",
+                            "gross": "0.0"
+                          }
+                        },
+                        "availability": {
+                          "remaining": 200,
+                          "max_per_order": 10,
+                          "min_per_order": 1,
+                          "publish_at": "2026-09-28T13:15:00-04:00",
+                          "unpublish_at": "2026-09-28T17:15:00-04:00"
+                        }
+                      },
+                      "relationships": {
+                        "price_zones": {
+                          "data": []
+                        },
+                        "primary_products": {
+                          "data": []
+                        }
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 1
+                  },
+                  "links": {
+                    "self": "/inventory/v1/b183b1a6-ce18-4040-9ac3-50a036093f28/f6941024-88dc-4bb9-b140-f9a852225457/products?access_code=SUMMER24&filter[requires_code]=true",
+                    "next": "/inventory/v1/b183b1a6-ce18-4040-9ac3-50a036093f28/f6941024-88dc-4bb9-b140-f9a852225457/products?access_code=SUMMER24&filter[requires_code]=true&page=2&per_page=10"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_products"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed profile_id",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "ELIGIBILITY_1006",
+                      "title": "Invalid Profile Id",
+                      "detail": "profile_id must be a profile UUID."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/v1/{account_id}/{inventory_id}/products/{product_id}": {
+      "put": {
+        "summary": "Update a product",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inventory_id",
+            "in": "path",
+            "required": true,
+            "description": "Inventory UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "description": "Product ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Omitted fields are preserved",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "2ff938f1-161f-453d-93f3-640a7c3845dd",
+                    "type": "product",
+                    "attributes": {
+                      "title": "Ticket type 368",
+                      "capacity_name": "Main capasity",
+                      "category_id": null,
+                      "seating_type": "none",
+                      "product_type": "ticket"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_product"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Payload invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "INVALID_400",
+                      "title": "Invalid payload",
+                      "detail": "param is missing or the value is empty: attributes"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1001",
+                      "title": "Inventory Item Not Found",
+                      "detail": "The specific inventory item could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "unpublish_at before publish_at",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "INVENTORY_1002",
+                      "title": "Unprocessable Entity",
+                      "detail": "must be after 01.04.2026 09:00",
+                      "source": {
+                        "pointer": "unpublish_at"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "product"
+                      },
+                      "id": {
+                        "type": "string",
+                        "example": "f599ecb2-04dd-4cfc-8992-cd95c5ae18f8"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "category_id": {
+                            "type": "string",
+                            "nullable": "true",
+                            "example": "f599ecb2-04dd-4cfc-8992-cd95c5ae18f8"
+                          },
+                          "publish_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2023-01-01T12:00:00Z"
+                          },
+                          "unpublish_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2023-01-01T12:00:00Z"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update a product",
+                  "value": {
+                    "data": {
+                      "type": "product",
+                      "id": "f0c503be-af43-4167-ae9a-91c18188f92b",
+                      "attributes": {
+                        "title": "sample title",
+                        "description": "sample description",
+                        "publish_at": "2026-04-01T12:00:00Z",
+                        "unpublish_at": "2026-04-01T13:00:00Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "patch": {
+        "summary": "Update a product (partial)",
+        "tags": [
+          "Products"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inventory_id",
+            "in": "path",
+            "required": true,
+            "description": "Inventory UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "product_id",
+            "in": "path",
+            "required": true,
+            "description": "Product ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Omitted fields are preserved",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "ba69caa9-ba6d-47cd-bbbe-201e59c9e309",
+                    "type": "product",
+                    "attributes": {
+                      "title": "Ticket type 413",
+                      "capacity_name": "Main capasity",
+                      "category_id": null,
+                      "seating_type": "none",
+                      "product_type": "ticket"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_product"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Payload invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "INVALID_400",
+                      "title": "Invalid payload",
+                      "detail": "param is missing or the value is empty: attributes"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1001",
+                      "title": "Inventory Item Not Found",
+                      "detail": "The specific inventory item could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "unpublish_at before publish_at",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "INVENTORY_1002",
+                      "title": "Unprocessable Entity",
+                      "detail": "must be after 01.04.2026 09:00",
+                      "source": {
+                        "pointer": "unpublish_at"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "product"
+                      },
+                      "id": {
+                        "type": "string",
+                        "example": "f599ecb2-04dd-4cfc-8992-cd95c5ae18f8"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "category_id": {
+                            "type": "string",
+                            "nullable": "true",
+                            "example": "f599ecb2-04dd-4cfc-8992-cd95c5ae18f8"
+                          },
+                          "publish_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2023-01-01T12:00:00Z"
+                          },
+                          "unpublish_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "example": "2023-01-01T12:00:00Z"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "id",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update a product (partial)",
+                  "value": {
+                    "data": {
+                      "type": "product",
+                      "id": "69c07c76-79bd-40ca-a8be-3a88648a6a70",
+                      "attributes": {
+                        "title": "sample title",
+                        "description": "sample description",
+                        "publish_at": "2026-04-01T12:00:00Z",
+                        "unpublish_at": "2026-04-01T13:00:00Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/inventory/v1/{account_id}/{inventory_id}/categories": {
+      "get": {
+        "summary": "Get all categories",
+        "tags": [
+          "Inventory Categories"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account ID (Account UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inventory_id",
+            "in": "path",
+            "required": true,
+            "description": "Inventory ID (Inventory UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Per page amount",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "access_code",
+            "in": "query",
+            "required": false,
+            "description": "Access code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "profile_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The signed-in fan the rows are evaluated for. Omitted means an anonymous evaluation, whose rows are identical for every visitor. A response evaluated for a profile_id is returned private, no-store and must not be shared-cached."
+          },
+          {
+            "name": "filter[purchasable]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "example": true
+            },
+            "description": "When true, categories whose every product blocks purchase for the evaluated fan are removed instead of summarised. Works without profile_id, on the anonymous basis. Example: ?filter[purchasable]=true"
+          },
+          {
+            "name": "offer_link",
+            "in": "query",
+            "required": false,
+            "description": "An invitee's Sales Window offer link token, judged together with profile_id. A matching pair opens the offer's ticket types that are not on sale yet, counts them for the eligibility summary and adds the offer object. Anything else gives today's read. A response to a request with offer_link is returned private, no-store.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[on_sale]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "example": true
+            },
+            "description": "When true, lists a category only when one of its ticket types is on sale now, or opens early for the matching invitee. Example: ?filter[on_sale]=true"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "adds no field when the organizer lacks the sales_windows permission",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "9dab8bce-c76a-40a4-a722-a9c36051dcdd",
+                      "type": "inventory_category",
+                      "attributes": {
+                        "name": "Category1",
+                        "description": "Some Description",
+                        "min_amount": 3,
+                        "max_amount": 7,
+                        "image_url": "",
+                        "unlocked_by_access_code": "open"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 1,
+                    "warnings": []
+                  },
+                  "links": {
+                    "self": "/inventory/v1/039495d8-296d-4b97-b5e7-380330c1cc22/80a7eda1-7fd4-4ad3-bd1b-e5e4f777e064/categories?profile_id=bb3faa0b-ae0d-453b-8424-2db316576580",
+                    "next": "/inventory/v1/039495d8-296d-4b97-b5e7-380330c1cc22/80a7eda1-7fd4-4ad3-bd1b-e5e4f777e064/categories?page=2&per_page=10&profile_id=bb3faa0b-ae0d-453b-8424-2db316576580"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_events_categories"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "malformed profile_id",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "ELIGIBILITY_1006",
+                      "title": "Invalid Profile Id",
+                      "detail": "profile_id must be a profile UUID."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1001",
+                      "title": "Inventory Item Not Found",
+                      "detail": "Inventory is not found"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/v1/{account_id}/{inventory_id}/groups": {
+      "get": {
+        "summary": "get all inventories with products",
+        "tags": [
+          "Inventory"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account ID (Account UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inventory_id",
+            "in": "path",
+            "required": true,
+            "description": "Inventory ID (Event ID/UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start_after",
+            "in": "query",
+            "required": false,
+            "description": "Filter group by date/time, example: 18:00 / 2024-08-03 18:00",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_before",
+            "in": "query",
+            "required": false,
+            "description": "Filter group by date/time, example: 18:00 / 2024-08-03 18:00",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "private",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Extend list with private events",
+            "required": false
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number, default 1",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Groups per page, default 10",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful for basic event with uuid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "905",
+                      "type": "inventory_group",
+                      "attributes": {
+                        "inventory_id": "6392ab28-d6f3-4e53-869d-cdd221d6342c",
+                        "title": "Ev1",
+                        "sub_title": "Main capasity",
+                        "datetime": "2024-11-10 02:26-05:00",
+                        "remaining_amount": 10,
+                        "products": [
+                          {
+                            "id": 893,
+                            "name": "Ticket type 541",
+                            "description": "Ticket description",
+                            "remaining_amount": 10,
+                            "price": 20000,
+                            "unit_retail_price": 20000,
+                            "unit_price_with_vat": 20000,
+                            "unit_price": 20000,
+                            "unit_fee_with_vat": 0,
+                            "unit_fee": 0,
+                            "unit_price_vat_percent": 0,
+                            "unit_fee_vat_percent": 0
+                          },
+                          {
+                            "id": 894,
+                            "name": "Ticket type 542",
+                            "description": "Ticket description",
+                            "remaining_amount": 10,
+                            "price": 20000,
+                            "unit_retail_price": 20000,
+                            "unit_price_with_vat": 20000,
+                            "unit_price": 20000,
+                            "unit_fee_with_vat": 0,
+                            "unit_fee": 0,
+                            "unit_price_vat_percent": 0,
+                            "unit_fee_vat_percent": 0
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 1
+                  },
+                  "links": {
+                    "self": "/inventory/v1/c4b58a2c-64b6-4e25-9698-6ffc50150143/6392ab28-d6f3-4e53-869d-cdd221d6342c/groups",
+                    "next": "/inventory/v1/c4b58a2c-64b6-4e25-9698-6ffc50150143/6392ab28-d6f3-4e53-869d-cdd221d6342c/groups?page=2&per_page=10"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/inventory_groups"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "events_inventory": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "ingress": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "object"
+                  },
+                  "territory": {
+                    "type": "string"
+                  },
+                  "image_urls": {
+                    "type": "object"
+                  },
+                  "sale_status": {
+                    "type": "string"
+                  },
+                  "starts_at": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "name",
+                  "description",
+                  "ingress",
+                  "location",
+                  "territory",
+                  "image_urls",
+                  "sale_status",
+                  "starts_at"
+                ]
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "public_url": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "links"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "events_inventories": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "location_name": {
+                      "type": "string"
+                    },
+                    "ingress": {
+                      "type": "string"
+                    },
+                    "start_time": {
+                      "type": "string"
+                    },
+                    "available_items": {
+                      "type": "integer"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "price_from": {
+                      "type": "number",
+                      "format": "float"
+                    },
+                    "available_from": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "promoted": {
+                      "type": "bool"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "name",
+                    "location_name",
+                    "ingress",
+                    "available_items",
+                    "promoted"
+                  ]
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "self": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "background_image_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "video_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "thumbnail_image_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "purchase_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "public_url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "links"
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total_count": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              },
+              "prev": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "inventory_groups": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "inventory_id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "sub_title": {
+                      "type": "string"
+                    },
+                    "datetime": {
+                      "type": "string"
+                    },
+                    "remaining_amount": {
+                      "type": "integer"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "remaining_amount": {
+                            "type": "integer"
+                          },
+                          "price": {
+                            "type": "number"
+                          },
+                          "unit_retail_price": {
+                            "type": "number"
+                          },
+                          "unit_price_with_vat": {
+                            "type": "number"
+                          },
+                          "unit_price": {
+                            "type": "number"
+                          },
+                          "unit_fee_with_vat": {
+                            "type": "number"
+                          },
+                          "unit_fee": {
+                            "type": "number"
+                          },
+                          "unit_price_vat_percent": {
+                            "type": "number"
+                          },
+                          "unit_fee_vat_percent": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "price",
+                          "unit_retail_price",
+                          "unit_price_with_vat",
+                          "unit_price",
+                          "unit_fee_with_vat",
+                          "unit_fee",
+                          "unit_price_vat_percent",
+                          "unit_fee_vat_percent"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total_count": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              },
+              "prev": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "inventory_events_categories": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "example": "category"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "min_amount": {
+                      "type": "integer"
+                    },
+                    "max_amount": {
+                      "type": "integer"
+                    },
+                    "image_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "unlocked_by_access_code": {
+                      "type": "string"
+                    },
+                    "offer": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "Present only when offer_link and profile_id match an invitee of an active Sales Window offer. Null for a category no included row touches. Absent on every other response.",
+                      "properties": {
+                        "offer_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "offer_price_from": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": "350.0",
+                          "description": "Lowest offer price among the category's included, priced rows, in major units. When no included row has an offer price, the lowest price among the category's products the invitee can buy. Null when the category has none left."
+                        },
+                        "public_price": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": "450.0",
+                          "description": "Public price of the row that gives offer_price_from. Null when no included row has an offer price."
+                        },
+                        "open_early": {
+                          "type": "boolean",
+                          "description": "True when it opens before its public sale for the invitee"
+                        }
+                      }
+                    },
+                    "eligibility": {
+                      "type": "object",
+                      "description": "Present only when every product of this category blocks purchase for the evaluated fan. Absent means at least one product is purchasable.",
+                      "properties": {
+                        "all_products_blocked": {
+                          "type": "boolean",
+                          "example": true
+                        }
+                      },
+                      "required": [
+                        "all_products_blocked"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "description",
+                    "min_amount",
+                    "max_amount",
+                    "image_url",
+                    "unlocked_by_access_code"
+                  ]
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string",
+                "nullable": true
+              },
+              "prev": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "inventory_categories": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "example": "category"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "standing": {
+                      "type": "boolean"
+                    },
+                    "sort_order": {
+                      "type": "integer"
+                    },
+                    "image_url": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "description",
+                    "active",
+                    "standing",
+                    "sort_order",
+                    "image_url"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string",
+                "nullable": true
+              },
+              "prev": {
+                "type": "string",
+                "nullable": true
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "inventory_category": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "example": "category"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "standing": {
+                    "type": "boolean"
+                  },
+                  "sort_order": {
+                    "type": "integer"
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "name",
+                  "description",
+                  "active"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "inventory_products": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "example": "4f266007-5d1e-4e7b-b42e-6d3565b59c18"
+                },
+                "type": {
+                  "type": "string",
+                  "example": "product"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "example": "Adult"
+                    },
+                    "capacity_name": {
+                      "type": "string",
+                      "example": "Tickets HOME"
+                    },
+                    "description": {
+                      "type": "string",
+                      "nullable": true,
+                      "example": "Description example"
+                    },
+                    "category_id": {
+                      "type": "string",
+                      "nullable": true,
+                      "example": "a37c8450-e927-427c-a734-58244c15b36c"
+                    },
+                    "currency": {
+                      "type": "string",
+                      "example": "EUR"
+                    },
+                    "up_selling": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "requires_code": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "seating_type": {
+                      "type": "string",
+                      "enum": [
+                        "seated",
+                        "standing",
+                        "mixed",
+                        "none"
+                      ],
+                      "example": "seated"
+                    },
+                    "product_type": {
+                      "type": "string",
+                      "enum": [
+                        "cash_free",
+                        "click_card",
+                        "closed_bundle",
+                        "donation",
+                        "food_beverage",
+                        "gift_card",
+                        "lodging",
+                        "membership",
+                        "merchandise",
+                        "open_bundle",
+                        "product",
+                        "season_pass_ticket",
+                        "sms_distribution",
+                        "stream",
+                        "subscription_ticket",
+                        "ticket",
+                        "transportation",
+                        "video_on_demand"
+                      ],
+                      "example": "ticket"
+                    },
+                    "pricing": {
+                      "type": "object",
+                      "properties": {
+                        "retail_price": {
+                          "type": "string",
+                          "example": "100.0"
+                        },
+                        "total_price": {
+                          "type": "string",
+                          "example": "100.0"
+                        },
+                        "presentation": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": "as_separate_element"
+                        },
+                        "product_price": {
+                          "type": "object",
+                          "properties": {
+                            "net": {
+                              "type": "string",
+                              "example": "100.0"
+                            },
+                            "vat_rate": {
+                              "type": "number",
+                              "example": 0,
+                              "description": "The VAT rate of the product. A closed bundle has no single rate: this is the bundle's own rate, while its parts are counted at theirs. Take the VAT from vat_amount, not from gross and this rate."
+                            },
+                            "vat_amount": {
+                              "type": "string",
+                              "example": "0.0",
+                              "description": "The VAT included in gross. For a closed bundle, the sum of its parts' VAT at their own rates, so not gross × vat_rate."
+                            },
+                            "gross": {
+                              "type": "string",
+                              "example": "100.0"
+                            }
+                          },
+                          "required": [
+                            "net",
+                            "vat_rate",
+                            "vat_amount",
+                            "gross"
+                          ],
+                          "description": "The product price. For a closed bundle, the bundle price is shared over its parts by their normal prices and each share is counted at the part's own VAT rate, so net and vat_amount are what CORE books."
+                        },
+                        "booking_fee": {
+                          "type": "object",
+                          "nullable": true,
+                          "properties": {
+                            "net": {
+                              "type": "string",
+                              "example": "0.0"
+                            },
+                            "vat_rate": {
+                              "type": "number",
+                              "example": 0,
+                              "description": "The VAT rate of the product. A closed bundle has no single rate: this is the bundle's own rate, while its parts are counted at theirs. Take the VAT from vat_amount, not from gross and this rate."
+                            },
+                            "vat_amount": {
+                              "type": "string",
+                              "example": "0.0",
+                              "description": "The VAT included in gross. For a closed bundle, the sum of its parts' VAT at their own rates, so not gross × vat_rate."
+                            },
+                            "gross": {
+                              "type": "string",
+                              "example": "0.0"
+                            }
+                          },
+                          "description": "The booking fee. For a closed bundle, counted from its parts the same way as product_price."
+                        }
+                      },
+                      "required": [
+                        "retail_price",
+                        "total_price",
+                        "product_price"
+                      ]
+                    },
+                    "availability": {
+                      "type": "object",
+                      "properties": {
+                        "remaining": {
+                          "type": "integer",
+                          "nullable": true,
+                          "example": 190
+                        },
+                        "max_per_order": {
+                          "type": "integer",
+                          "nullable": true,
+                          "example": 5
+                        },
+                        "min_per_order": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "publish_at": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true,
+                          "example": "2026-01-01T10:00:00Z"
+                        },
+                        "unpublish_at": {
+                          "type": "string",
+                          "format": "date-time",
+                          "nullable": true,
+                          "example": "2026-12-31T23:59:59Z"
+                        }
+                      },
+                      "required": [
+                        "min_per_order"
+                      ]
+                    },
+                    "offer": {
+                      "type": "object",
+                      "nullable": true,
+                      "description": "Present only when offer_link and profile_id match an invitee of an active Sales Window offer. Null for a product with no included row. Absent on every other response.",
+                      "properties": {
+                        "offer_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "offer_price_from": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": "350.0",
+                          "description": "Lowest offer price among the product's included, priced rows, in major units"
+                        },
+                        "public_price": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": "450.0",
+                          "description": "Public price of the row that gives offer_price_from"
+                        },
+                        "open_early": {
+                          "type": "boolean",
+                          "description": "True when it opens before its public sale for the invitee"
+                        }
+                      }
+                    },
+                    "eligibility": {
+                      "type": "object",
+                      "description": "Present only when the evaluated fan does not pass this product's rules. Absent means eligible. blocks_purchase is false for a holder-only failure, which warns without stopping the purchase.",
+                      "properties": {
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "ineligible",
+                            "indeterminate"
+                          ],
+                          "example": "ineligible"
+                        },
+                        "blocks_purchase": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "failed_rules": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "nullable": true,
+                                "enum": [
+                                  "min_loyalty_points",
+                                  "age",
+                                  "total_tickets",
+                                  null
+                                ],
+                                "example": "min_loyalty_points",
+                                "description": "Null when the failure belongs to no single rule — the profile could not be read at all (eligibility.sign_in_required)."
+                              },
+                              "code": {
+                                "type": "string",
+                                "enum": [
+                                  "eligibility.sign_in_required",
+                                  "eligibility.min_loyalty_points_not_met",
+                                  "eligibility.age_not_met",
+                                  "eligibility.profile_birth_missing",
+                                  "eligibility.profile_unavailable",
+                                  "eligibility.ticket_limit_reached"
+                                ],
+                                "example": "eligibility.min_loyalty_points_not_met"
+                              },
+                              "values": {
+                                "type": "object",
+                                "description": "Keys depend on the rule kind. min_loyalty_points sends `required` (the rule configuration) and `held` (the evaluated profile own balance); age sends the configured bounds `min` and/or `max`, never a birth date or a computed age; total_tickets sends `max`, the configured ceiling, never how many the fan already holds.",
+                                "properties": {
+                                  "required": {
+                                    "type": "integer",
+                                    "example": 1000
+                                  },
+                                  "held": {
+                                    "type": "integer",
+                                    "example": 40
+                                  },
+                                  "min": {
+                                    "type": "integer",
+                                    "example": 18
+                                  },
+                                  "max": {
+                                    "type": "integer",
+                                    "example": 25
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "code",
+                              "values"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "blocks_purchase",
+                        "failed_rules"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "capacity_name",
+                    "category_id",
+                    "currency",
+                    "up_selling",
+                    "requires_code",
+                    "seating_type",
+                    "product_type",
+                    "pricing",
+                    "availability"
+                  ]
+                },
+                "relationships": {
+                  "type": "object",
+                  "properties": {
+                    "price_zones": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "1"
+                              },
+                              "type": {
+                                "type": "string",
+                                "example": "price_zone"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "type"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "data"
+                      ]
+                    },
+                    "primary_products": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "4f266007-5d1e-4e7b-b42e-6d3565b59c18"
+                              },
+                              "type": {
+                                "type": "string",
+                                "example": "product"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "type"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "data"
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "example": 1
+              }
+            },
+            "required": [
+              "total"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "example": "/inventory/products?page=1"
+              },
+              "next": {
+                "type": "string",
+                "nullable": true,
+                "example": "/inventory/products?page=2"
+              },
+              "prev": {
+                "type": "string",
+                "nullable": true,
+                "example": null
+              }
+            },
+            "required": [
+              "self"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "inventory_product": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "4f266007-5d1e-4e7b-b42e-6d3565b59c18"
+              },
+              "type": {
+                "type": "string",
+                "example": "product"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Adult"
+                  },
+                  "capacity_name": {
+                    "type": "string",
+                    "example": "Tickets HOME"
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "Description example"
+                  },
+                  "category_id": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "a37c8450-e927-427c-a734-58244c15b36c"
+                  },
+                  "seating_type": {
+                    "type": "string",
+                    "enum": [
+                      "seated",
+                      "standing",
+                      "mixed",
+                      "none"
+                    ],
+                    "example": "seated"
+                  },
+                  "product_type": {
+                    "type": "string",
+                    "enum": [
+                      "cash_free",
+                      "click_card",
+                      "closed_bundle",
+                      "donation",
+                      "food_beverage",
+                      "gift_card",
+                      "lodging",
+                      "membership",
+                      "merchandise",
+                      "open_bundle",
+                      "product",
+                      "season_pass_ticket",
+                      "sms_distribution",
+                      "stream",
+                      "subscription_ticket",
+                      "ticket",
+                      "transportation",
+                      "video_on_demand"
+                    ],
+                    "example": "ticket"
+                  }
+                },
+                "required": [
+                  "title",
+                  "capacity_name",
+                  "category_id",
+                  "seating_type",
+                  "product_type"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "dep_inventory_groups": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "event_id": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "sub_title": {
+                      "type": "string"
+                    },
+                    "datetime": {
+                      "type": "string"
+                    },
+                    "remaining_amount": {
+                      "type": "integer"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "remaining_amount": {
+                            "type": "integer"
+                          },
+                          "price": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total_count": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              },
+              "prev": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      }
+    }
+  }
+}

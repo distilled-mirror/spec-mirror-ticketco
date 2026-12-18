@@ -1,0 +1,680 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Token",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/token/v1/accounts": {
+      "get": {
+        "summary": "Accounts list",
+        "tags": [
+          "Public Accounts"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "description": "Bearer [public_api_token*]",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "0000000000000589",
+                      "type": "account",
+                      "attributes": {
+                        "account_number": 589,
+                        "name": "Organizer 589",
+                        "public_name": "Organizer 586",
+                        "created_at": "2026-09-25T14:58:55.670Z",
+                        "subdomain": "sub-219",
+                        "street": "some street",
+                        "city": "some city",
+                        "country": "some county",
+                        "territory": "no",
+                        "email": "organizer589@example.com",
+                        "support_email": null
+                      },
+                      "relationships": {
+                        "events": {
+                          "links": {
+                            "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000589/events"
+                          }
+                        },
+                        "users": {
+                          "links": {
+                            "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000589/users"
+                          }
+                        }
+                      },
+                      "links": {
+                        "self": "http://localhost:3000/jsonapi/v1/accounts/0000000000000589"
+                      }
+                    },
+                    {
+                      "id": "0000000000000590",
+                      "type": "account",
+                      "attributes": {
+                        "account_number": 590,
+                        "name": "Organizer 590",
+                        "public_name": "Organizer 587",
+                        "created_at": "2026-09-25T14:58:55.678Z",
+                        "subdomain": "sub-220",
+                        "street": "some street",
+                        "city": "some city",
+                        "country": "some county",
+                        "territory": "no",
+                        "email": "organizer590@example.com",
+                        "support_email": null
+                      },
+                      "relationships": {
+                        "events": {
+                          "links": {
+                            "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000590/events"
+                          }
+                        },
+                        "users": {
+                          "links": {
+                            "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000590/users"
+                          }
+                        }
+                      },
+                      "links": {
+                        "self": "http://localhost:3000/jsonapi/v1/accounts/0000000000000590"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/token/v1/accounts",
+                    "next": "/token/v1/accounts?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/public_accounts"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/token/v1/accounts/{account_uuid}": {
+      "get": {
+        "summary": "Account",
+        "tags": [
+          "Public Accounts"
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "description": "Bearer [public_api_token*]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Public Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "0000000000000593",
+                    "type": "account",
+                    "attributes": {
+                      "account_number": 593,
+                      "name": "Organizer 593",
+                      "public_name": "Organizer 590",
+                      "created_at": "2026-09-25T14:58:55.825Z",
+                      "subdomain": "sub-223",
+                      "street": "some street",
+                      "city": "some city",
+                      "country": "some county",
+                      "territory": "no",
+                      "email": "organizer593@example.com",
+                      "support_email": null
+                    },
+                    "relationships": {
+                      "events": {
+                        "links": {
+                          "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000593/events"
+                        }
+                      },
+                      "users": {
+                        "links": {
+                          "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000593/users"
+                        }
+                      }
+                    },
+                    "links": {
+                      "self": "http://localhost:3000/jsonapi/v1/accounts/0000000000000593"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/public_account"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "public_account": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "account_number": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "public_name": {
+                    "type": "string"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "subdomain": {
+                    "type": "string"
+                  },
+                  "street": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "territory": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "support_email": {
+                    "type": "string",
+                    "format": "email",
+                    "nullable": true
+                  },
+                  "payment_type": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "payment_notes": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "name",
+                  "public_name",
+                  "created_at",
+                  "subdomain",
+                  "street",
+                  "city",
+                  "territory",
+                  "email"
+                ]
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "events": {
+                    "type": "object",
+                    "properties": {
+                      "links": {
+                        "type": "object",
+                        "properties": {
+                          "related": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "users": {
+                    "type": "object",
+                    "properties": {
+                      "links": {
+                        "type": "object",
+                        "properties": {
+                          "related": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "relationships",
+              "links"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "public_accounts": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "account_number": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "public_name": {
+                      "type": "string"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "subdomain": {
+                      "type": "string"
+                    },
+                    "street": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "territory": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email"
+                    },
+                    "support_email": {
+                      "type": "string",
+                      "format": "email",
+                      "nullable": true
+                    },
+                    "payment_type": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "payment_notes": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "public_name",
+                    "created_at",
+                    "subdomain",
+                    "street",
+                    "city",
+                    "territory",
+                    "email"
+                  ]
+                },
+                "relationships": {
+                  "type": "object",
+                  "properties": {
+                    "events": {
+                      "type": "object",
+                      "properties": {
+                        "links": {
+                          "type": "object",
+                          "properties": {
+                            "related": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "users": {
+                      "type": "object",
+                      "properties": {
+                        "links": {
+                          "type": "object",
+                          "properties": {
+                            "related": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "self": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes",
+                "relationships",
+                "links"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "pointer": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "title",
+                "detail"
+              ]
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,2441 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Eligibility API V1",
+    "version": "v1",
+    "description": "Purchase rules and eligibility. Verdicts answer whether a profile may buy (context buyer) or receive (context holder) products right now. The rules and sales_windows resources configure what those verdicts are computed from, at three levels on one event: the event itself, its sales windows, and its products. Precedence is per kind and replaces rather than stacks: a product rule beats the active window rule, which beats the event rule, and only the winning rule of each kind is evaluated. Composing those layers is the consumer own job; no endpoint returns the merged set. Every write requires the organizer sales_windows permission; reads do not, so a disabled organizer is distinguishable from an unconfigured one."
+  },
+  "paths": {
+    "/eligibility/v1/{account_id}/{inventory_id}/products/{product_id}/rules": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account ID (Account UUID)",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inventory_id",
+          "in": "path",
+          "required": true,
+          "description": "Inventory ID (Event UUID). UUID only: unlike verdicts, these endpoints do not accept the legacy integer event id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "product_id",
+          "in": "path",
+          "required": true,
+          "description": "Product UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Rules attached to one product",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "The product layer only, in the same row shape as every other level. A product rule replaces the event rule and the active window rule of the same kind for this product; kinds the product does not carry still come from the layers below it.",
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Product rules": {
+                    "value": {
+                      "data": [
+                        {
+                          "rule_id": "7c2d1e4f-5a6b-4c8d-9e0f-1a2b3c4d5e6f",
+                          "kind": "min_loyalty_points",
+                          "min": 500,
+                          "applies_to": "buyer",
+                          "enabled": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_rules"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1002",
+                      "title": "Product Not Found",
+                      "detail": "One or more of the requested products do not exist on this event.",
+                      "source": {
+                        "pointer": "product_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Attach a rule to a product",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Same contract as the event-level rules resource. Requires the organizer sales_windows permission.",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Product rule created": {
+                    "value": {
+                      "data": {
+                        "rule_id": "7c2d1e4f-5a6b-4c8d-9e0f-1a2b3c4d5e6f",
+                        "kind": "min_loyalty_points",
+                        "min": 100,
+                        "applies_to": "buyer",
+                        "enabled": true
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_rule_document"
+                },
+                "example": {
+                  "data": {
+                    "rule_id": "898dbb31-3f88-47a7-9a89-bd9bde1ca1cd",
+                    "kind": "min_loyalty_points",
+                    "min": 100,
+                    "applies_to": "buyer",
+                    "enabled": true
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "ELIGIBILITY_1015",
+                      "title": "Sales Windows Not Enabled",
+                      "detail": "The sales_windows permission is not enabled for this organizer."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Duplicate Rule Kind": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "422",
+                          "code": "ELIGIBILITY_1010",
+                          "title": "Duplicate Rule Kind",
+                          "detail": "This subject already carries a rule of that kind. Update it instead of adding a second one.",
+                          "source": {
+                            "pointer": "kind"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/eligibility_rule_request"
+              },
+              "examples": {
+                "example": {
+                  "summary": "Attach a rule to a product",
+                  "value": {
+                    "rule": {
+                      "kind": "min_loyalty_points",
+                      "min": 100
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/eligibility/v1/{account_id}/{inventory_id}/products/{product_id}/rules/{rule_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account ID (Account UUID)",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inventory_id",
+          "in": "path",
+          "required": true,
+          "description": "Inventory ID (Event UUID). UUID only: unlike verdicts, these endpoints do not accept the legacy integer event id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "product_id",
+          "in": "path",
+          "required": true,
+          "description": "Product UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "rule_id",
+          "in": "path",
+          "required": true,
+          "description": "Rule UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "put": {
+        "summary": "Change a product rule",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Changes min, applies_to and enabled; the kind is immutable. Requires the organizer sales_windows permission.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Product rule updated": {
+                    "value": {
+                      "data": {
+                        "rule_id": "7c2d1e4f-5a6b-4c8d-9e0f-1a2b3c4d5e6f",
+                        "kind": "age",
+                        "min": 21,
+                        "applies_to": "holder",
+                        "enabled": true
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_rule_document"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1008",
+                      "title": "Rule Not Found",
+                      "detail": "The requested rule does not exist on this subject.",
+                      "source": {
+                        "pointer": "rule_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/eligibility_rule_request"
+              },
+              "examples": {
+                "example": {
+                  "summary": "Change a product rule",
+                  "value": {
+                    "rule": {
+                      "min": 21
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "delete": {
+        "summary": "Remove a product rule",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Requires the organizer sales_windows permission. Removing a product rule lets the event or active window rule of that kind apply again.",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "ELIGIBILITY_1015",
+                      "title": "Sales Windows Not Enabled",
+                      "detail": "The sales_windows permission is not enabled for this organizer."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/eligibility/v1/{account_id}/{inventory_id}/sales_windows": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account ID (Account UUID)",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inventory_id",
+          "in": "path",
+          "required": true,
+          "description": "Inventory ID (Event UUID). UUID only: unlike verdicts, these endpoints do not accept the legacy integer event id.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Sales windows on an event",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "A window is a rule carrier, not the sale schedule: a window ending removes rules, it never puts a product on sale. Windows on one event may not overlap, so at most one is active at a time, and its rules replace the event rules of the same kind while it runs. Rules ride the window payload — they are authored and validated with it in one transaction — and are not a sub-resource.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "upcoming",
+                "ended"
+              ]
+            },
+            "description": "upcoming lists windows that have not ended, oldest start first; ended lists finished windows, most recent first. Omitted lists every window by start time."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sales windows": {
+                    "value": {
+                      "data": [
+                        {
+                          "window_id": "3f6a91c2-8b4d-4e5f-9a0b-1c2d3e4f5a6b",
+                          "name": "Members presale",
+                          "starts_at": "2026-10-01T08:00:00.000Z",
+                          "ends_at": "2026-10-08T08:00:00.000Z",
+                          "active": true,
+                          "rules": [
+                            {
+                              "rule_id": "9a1b2c3d-4e5f-4a7b-8c9d-0e1f2a3b4c5d",
+                              "kind": "min_loyalty_points",
+                              "min": 500,
+                              "applies_to": "buyer",
+                              "enabled": true
+                            }
+                          ]
+                        }
+                      ],
+                      "meta": {
+                        "current_page": 1,
+                        "per_page": 25,
+                        "total_count": 1,
+                        "total_pages": 1
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_sales_windows"
+                },
+                "example": {
+                  "data": [],
+                  "meta": {
+                    "current_page": 1,
+                    "per_page": 25,
+                    "total_count": 0,
+                    "total_pages": 0
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Invalid Sales Window Status": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "400",
+                          "code": "ELIGIBILITY_1017",
+                          "title": "Invalid Sales Window Status",
+                          "detail": "status must be either upcoming or ended.",
+                          "source": {
+                            "pointer": "status"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1001",
+                      "title": "Event Not Found",
+                      "detail": "The requested event does not exist.",
+                      "source": {
+                        "pointer": "inventory_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a sales window with its rules",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "The window and its rule rows are written in one transaction: an invalid row rolls the window back with it. The period is half-open [starts_at, ends_at), so back-to-back windows are legal but overlapping ones are refused. Requires the organizer sales_windows permission.",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sales window created": {
+                    "value": {
+                      "data": {
+                        "window_id": "3f6a91c2-8b4d-4e5f-9a0b-1c2d3e4f5a6b",
+                        "name": "Members presale",
+                        "starts_at": "2026-10-01T08:00:00.000Z",
+                        "ends_at": "2026-10-08T08:00:00.000Z",
+                        "active": false,
+                        "rules": [
+                          {
+                            "rule_id": "9a1b2c3d-4e5f-4a7b-8c9d-0e1f2a3b4c5d",
+                            "kind": "min_loyalty_points",
+                            "min": 500,
+                            "applies_to": "buyer",
+                            "enabled": true
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_sales_window_document"
+                },
+                "example": {
+                  "data": {
+                    "window_id": "b10f3373-ae76-43cc-bde8-34e32ae5e3d0",
+                    "name": "Second",
+                    "starts_at": "2026-09-29T19:41:31.000Z",
+                    "ends_at": "2026-09-30T19:41:31.000Z",
+                    "active": false,
+                    "rules": []
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "ELIGIBILITY_1015",
+                      "title": "Sales Windows Not Enabled",
+                      "detail": "The sales_windows permission is not enabled for this organizer."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sales Window Overlap": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "422",
+                          "code": "ELIGIBILITY_1014",
+                          "title": "Sales Window Overlap",
+                          "detail": "overlaps existing window 'Members presale' (2026-10-01 08:00:00 - 2026-10-08 08:00:00)"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                },
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "ELIGIBILITY_1012",
+                      "title": "Invalid Rule",
+                      "detail": "min is invalid for age"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/eligibility_sales_window_request"
+              },
+              "examples": {
+                "example": {
+                  "summary": "Create a sales window with its rules",
+                  "value": {
+                    "sales_window": {
+                      "name": "Members presale",
+                      "starts_at": "2026-09-29T19:41:30Z",
+                      "ends_at": "2026-10-06T19:41:30Z",
+                      "rules": [
+                        {
+                          "kind": "min_loyalty_points",
+                          "min": 500,
+                          "applies_to": "buyer"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/eligibility/v1/{account_id}/{inventory_id}/sales_windows/{window_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account ID (Account UUID)",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inventory_id",
+          "in": "path",
+          "required": true,
+          "description": "Inventory ID (Event UUID). UUID only: unlike verdicts, these endpoints do not accept the legacy integer event id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "window_id",
+          "in": "path",
+          "required": true,
+          "description": "Sales window UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "One sales window and its rules",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sales window": {
+                    "value": {
+                      "data": {
+                        "window_id": "3f6a91c2-8b4d-4e5f-9a0b-1c2d3e4f5a6b",
+                        "name": "Members presale",
+                        "starts_at": "2026-10-01T08:00:00.000Z",
+                        "ends_at": "2026-10-08T08:00:00.000Z",
+                        "active": false,
+                        "rules": [
+                          {
+                            "rule_id": "9a1b2c3d-4e5f-4a7b-8c9d-0e1f2a3b4c5d",
+                            "kind": "min_loyalty_points",
+                            "min": 500,
+                            "applies_to": "buyer",
+                            "enabled": true
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_sales_window_document"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1009",
+                      "title": "Sales Window Not Found",
+                      "detail": "The requested sales window does not exist on this event.",
+                      "source": {
+                        "pointer": "window_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a sales window and its rules",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Window attributes and rule rows are written in one transaction. Omit the rules key to leave the current rows untouched; send it and the array becomes the complete rule set — a row carrying rule_id updates it, a row without one creates a rule of that kind, and any row missing from the array is deleted. Requires the organizer sales_windows permission.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sales window updated": {
+                    "value": {
+                      "data": {
+                        "window_id": "3f6a91c2-8b4d-4e5f-9a0b-1c2d3e4f5a6b",
+                        "name": "Renamed",
+                        "starts_at": "2026-10-01T08:00:00.000Z",
+                        "ends_at": "2026-10-08T08:00:00.000Z",
+                        "active": false,
+                        "rules": [
+                          {
+                            "rule_id": "9a1b2c3d-4e5f-4a7b-8c9d-0e1f2a3b4c5d",
+                            "kind": "min_loyalty_points",
+                            "min": 1000,
+                            "applies_to": "buyer",
+                            "enabled": true
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_sales_window_document"
+                },
+                "example": {
+                  "data": {
+                    "window_id": "c141f5fb-905b-4f43-847a-6dc2f2bb5c2d",
+                    "name": "Members presale",
+                    "starts_at": "2026-09-29T19:41:32.273Z",
+                    "ends_at": "2026-10-06T19:41:32.273Z",
+                    "active": false,
+                    "rules": []
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "ELIGIBILITY_1015",
+                      "title": "Sales Windows Not Enabled",
+                      "detail": "The sales_windows permission is not enabled for this organizer."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1008",
+                      "title": "Rule Not Found",
+                      "detail": "The requested rule does not exist on this subject.",
+                      "source": {
+                        "pointer": "rule_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sales Window Overlap": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "422",
+                          "code": "ELIGIBILITY_1014",
+                          "title": "Sales Window Overlap",
+                          "detail": "overlaps existing window 'Later' (2026-10-11 08:00:00 - 2026-10-14 08:00:00)"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                },
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "ELIGIBILITY_1011",
+                      "title": "Rule Kind Immutable",
+                      "detail": "A rule kind cannot be changed after creation. Delete the rule and create the new kind.",
+                      "source": {
+                        "pointer": "kind"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/eligibility_sales_window_request"
+              },
+              "examples": {
+                "example": {
+                  "summary": "Update a sales window and its rules",
+                  "value": {
+                    "sales_window": {
+                      "name": "Renamed",
+                      "rules": [
+                        {
+                          "rule_id": "b9ef9967-753a-4fe4-87f1-09adac671109",
+                          "min": 1000
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "delete": {
+        "summary": "Remove a sales window",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "The window rules go with it. Requires the organizer sales_windows permission.",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "ELIGIBILITY_1015",
+                      "title": "Sales Windows Not Enabled",
+                      "detail": "The sales_windows permission is not enabled for this organizer."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1009",
+                      "title": "Sales Window Not Found",
+                      "detail": "The requested sales window does not exist on this event.",
+                      "source": {
+                        "pointer": "window_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/eligibility/v1/{account_id}/{inventory_id}/verdicts": {
+      "get": {
+        "summary": "May this profile buy or receive these products",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account ID (Account UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inventory_id",
+            "in": "path",
+            "required": true,
+            "description": "Inventory ID (Event UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "product_ids[]",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "style": "form",
+              "explode": true,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "description": "Products to answer for, array form: ?product_ids[]=<uuid>&product_ids[]=<uuid>. At most 200 after duplicates are collapsed — read rows by `product_id`, not by request position. Send this or the comma-separated `product_ids` below; a request carrying neither is refused."
+          },
+          {
+            "name": "product_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The same products in comma-separated form: ?product_ids=<uuid>,<uuid>. An alternative encoding of `product_ids[]`, not a second parameter — send one form or the other."
+          },
+          {
+            "name": "profile_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The fan the question is about. Omitted means an anonymous fan."
+          },
+          {
+            "name": "context",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "buyer",
+                "holder"
+              ],
+              "default": "buyer"
+            },
+            "description": "buyer checks every rule against the profile as payer and presumed holder; holder checks holder-directed rules only."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "product_id": "6fb42478-f368-4674-9308-e9e3a9bae062",
+                      "status": "eligible",
+                      "blocks_purchase": false,
+                      "failed_rules": []
+                    },
+                    {
+                      "product_id": "4759f13e-3a25-45d7-bc45-0eae2aec3052",
+                      "status": "eligible",
+                      "blocks_purchase": false,
+                      "failed_rules": []
+                    },
+                    {
+                      "product_id": "8a3dd1d1-358b-4228-a64b-de8f68a3da12",
+                      "status": "eligible",
+                      "blocks_purchase": false,
+                      "failed_rules": []
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_verdicts"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "ELIGIBILITY_1005",
+                      "title": "Invalid Context",
+                      "detail": "context must be either buyer or holder."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1001",
+                      "title": "Event Not Found",
+                      "detail": "The requested event does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/eligibility/v1/{account_id}/{inventory_id}/rules": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account ID (Account UUID)",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inventory_id",
+          "in": "path",
+          "required": true,
+          "description": "Inventory ID (Event UUID). UUID only: unlike verdicts, these endpoints do not accept the legacy integer event id.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Rules attached to the event itself",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "The event layer only. A product rule of the same kind replaces this one for that product, and an active sales window rule replaces it for every product while the window runs — compose the three layers yourself, per kind, replacing rather than stacking.",
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Event rules": {
+                    "value": {
+                      "data": [
+                        {
+                          "rule_id": "9a1b2c3d-4e5f-4a7b-8c9d-0e1f2a3b4c5d",
+                          "kind": "min_loyalty_points",
+                          "min": 500,
+                          "applies_to": "buyer",
+                          "enabled": true
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_rules"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "rule_id": "c04938b7-57e8-4b2d-8340-6f906a84d885",
+                      "kind": "age",
+                      "min": 18,
+                      "applies_to": "holder",
+                      "enabled": true
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Invalid Inventory Id": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "400",
+                          "code": "ELIGIBILITY_1016",
+                          "title": "Invalid Inventory Id",
+                          "detail": "inventory_id must be an event UUID.",
+                          "source": {
+                            "pointer": "inventory_id"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1001",
+                      "title": "Event Not Found",
+                      "detail": "The requested event does not exist.",
+                      "source": {
+                        "pointer": "inventory_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Attach a rule to the event",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Kind is the identity: one rule per kind per subject, and the kind cannot be changed afterwards. Requires the organizer sales_windows permission.",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Rule created": {
+                    "value": {
+                      "data": {
+                        "rule_id": "9a1b2c3d-4e5f-4a7b-8c9d-0e1f2a3b4c5d",
+                        "kind": "min_loyalty_points",
+                        "min": 500,
+                        "applies_to": "buyer",
+                        "enabled": true
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_rule_document"
+                },
+                "example": {
+                  "data": {
+                    "rule_id": "d131054b-efb0-45df-9da1-8bbe81148862",
+                    "kind": "age",
+                    "min": 18,
+                    "applies_to": "holder",
+                    "enabled": false,
+                    "max": 12
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "INVALID_400",
+                      "title": "Invalid payload",
+                      "detail": "param is missing or the value is empty: rule"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Sales Windows Not Enabled": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "403",
+                          "code": "ELIGIBILITY_1015",
+                          "title": "Sales Windows Not Enabled",
+                          "detail": "The sales_windows permission is not enabled for this organizer."
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Duplicate Rule Kind": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "422",
+                          "code": "ELIGIBILITY_1010",
+                          "title": "Duplicate Rule Kind",
+                          "detail": "This subject already carries a rule of that kind. Update it instead of adding a second one.",
+                          "source": {
+                            "pointer": "kind"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "Rules Excluded By Legacy Personalization": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "422",
+                          "code": "ELIGIBILITY_1019",
+                          "title": "Rules Excluded By Legacy Personalization",
+                          "detail": "Purchase rules cannot be enabled while \"Requires tickets personalization\" is on for the event."
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                },
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "ELIGIBILITY_1012",
+                      "title": "Invalid Rule",
+                      "detail": "min is invalid for age"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/eligibility_rule_request"
+              },
+              "examples": {
+                "example": {
+                  "summary": "Attach a rule to the event",
+                  "value": {
+                    "rule": {
+                      "kind": "min_loyalty_points",
+                      "min": 500,
+                      "applies_to": "buyer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/eligibility/v1/{account_id}/{inventory_id}/rules/{rule_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account ID (Account UUID)",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inventory_id",
+          "in": "path",
+          "required": true,
+          "description": "Inventory ID (Event UUID). UUID only: unlike verdicts, these endpoints do not accept the legacy integer event id.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "rule_id",
+          "in": "path",
+          "required": true,
+          "description": "Rule UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "put": {
+        "summary": "Change a rule threshold or direction",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Changes min, applies_to and enabled. The kind is immutable — to swap kinds, delete the rule and create the new one. Omitted keys keep their current value. Requires the organizer sales_windows permission.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Rule updated": {
+                    "value": {
+                      "data": {
+                        "rule_id": "9a1b2c3d-4e5f-4a7b-8c9d-0e1f2a3b4c5d",
+                        "kind": "min_loyalty_points",
+                        "min": 1000,
+                        "applies_to": "both",
+                        "enabled": true
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_rule_document"
+                },
+                "example": {
+                  "data": {
+                    "rule_id": "f01b61a8-df7b-4ac4-8b49-8019f9af5ddf",
+                    "kind": "min_loyalty_points",
+                    "min": 500,
+                    "max": 12,
+                    "applies_to": "buyer",
+                    "enabled": false
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "ELIGIBILITY_1015",
+                      "title": "Sales Windows Not Enabled",
+                      "detail": "The sales_windows permission is not enabled for this organizer."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1008",
+                      "title": "Rule Not Found",
+                      "detail": "The requested rule does not exist on this subject.",
+                      "source": {
+                        "pointer": "rule_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Rule Kind Immutable": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "422",
+                          "code": "ELIGIBILITY_1011",
+                          "title": "Rule Kind Immutable",
+                          "detail": "A rule kind cannot be changed after creation. Delete the rule and create the new kind.",
+                          "source": {
+                            "pointer": "kind"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                },
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "ELIGIBILITY_1012",
+                      "title": "Invalid Rule",
+                      "detail": "min is invalid for min_loyalty_points"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/eligibility_rule_request"
+              },
+              "examples": {
+                "example": {
+                  "summary": "Change a rule threshold or direction",
+                  "value": {
+                    "rule": {
+                      "min": 1000,
+                      "applies_to": "both"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "delete": {
+        "summary": "Remove a rule",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Requires the organizer sales_windows permission.",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "ELIGIBILITY_1015",
+                      "title": "Sales Windows Not Enabled",
+                      "detail": "The sales_windows permission is not enabled for this organizer."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1008",
+                      "title": "Rule Not Found",
+                      "detail": "The requested rule does not exist on this subject.",
+                      "source": {
+                        "pointer": "rule_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/eligibility/v1/{account_id}/{inventory_id}/allowances": {
+      "get": {
+        "summary": "How many tickets may this fan still hold for this event",
+        "tags": [
+          "Eligibility"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account ID (Account UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inventory_id",
+            "in": "path",
+            "required": true,
+            "description": "Inventory ID (Event UUID)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "profile_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The buying fan. Required: an allowance belongs to a named fan, so there is no anonymous answer to give."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "nulls when the event carries no limit",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "max": null,
+                    "assignable": null,
+                    "candidates": []
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/eligibility_allowance"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "profile_id missing",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "ELIGIBILITY_1018",
+                      "title": "Profile Id Required",
+                      "detail": "profile_id is required: an allowance belongs to a named fan."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "unknown event",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ELIGIBILITY_1001",
+                      "title": "Event Not Found",
+                      "detail": "The requested event does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "eligibility_verdicts": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/eligibility_verdict"
+            }
+          }
+        }
+      },
+      "eligibility_allowance": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "max",
+              "assignable",
+              "candidates"
+            ],
+            "properties": {
+              "max": {
+                "type": "integer",
+                "nullable": true,
+                "example": 2,
+                "description": "The ceiling one profile may hold for this event, from the `total_tickets` rule in force right now — the active sales window if one covers this moment, otherwise the event. Null when no limit applies, which is also what an organizer without the feature or an event with the switch off returns."
+              },
+              "assignable": {
+                "type": "integer",
+                "nullable": true,
+                "example": 4,
+                "description": "How many tickets this basket may still contain: the sum of every candidate remaining allowance, or under strict ticket personalization the number of candidates who have any allowance left, since strict mode allows one ticket per holder per order. Null exactly when max is null."
+              },
+              "candidates": {
+                "type": "array",
+                "description": "The buyer first, then everyone they may assign to (connections and sub-profiles) when ticket personalization is on. Empty when no limit applies.",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "profile_id",
+                    "held",
+                    "remaining"
+                  ],
+                  "properties": {
+                    "profile_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "held": {
+                      "type": "integer",
+                      "example": 1,
+                      "description": "Tickets already held for this event, counted across every paid order and every live reservation of the profile rather than per basket, and attributed to whoever holds the ticket rather than whoever paid."
+                    },
+                    "remaining": {
+                      "type": "integer",
+                      "example": 1,
+                      "description": "max minus held, floored at zero so a lowered ceiling never reads negative."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "eligibility_verdict": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "status",
+          "blocks_purchase",
+          "failed_rules"
+        ],
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "eligible",
+              "ineligible",
+              "indeterminate"
+            ],
+            "example": "ineligible"
+          },
+          "blocks_purchase": {
+            "type": "boolean",
+            "example": true,
+            "description": "Whether this verdict stops the transaction. In buyer context a buyer-directed or identity failure stops the purchase while a holder-only failure only warns; in holder context it means assigning this person would be refused at booking."
+          },
+          "failed_rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/eligibility_failed_rule"
+            }
+          }
+        }
+      },
+      "eligibility_failed_rule": {
+        "type": "object",
+        "required": [
+          "kind",
+          "code",
+          "message",
+          "values"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "min_loyalty_points",
+              "age",
+              "total_tickets",
+              null
+            ],
+            "example": "min_loyalty_points",
+            "description": "Null when the failure belongs to no single rule — the profile could not be read at all (eligibility.sign_in_required, eligibility.profile_unavailable). Such an entry appears once, however many rules were waiting on that profile."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "eligibility.sign_in_required",
+              "eligibility.min_loyalty_points_not_met",
+              "eligibility.age_not_met",
+              "eligibility.profile_birth_missing",
+              "eligibility.profile_unavailable",
+              "eligibility.ticket_limit_reached"
+            ],
+            "example": "eligibility.min_loyalty_points_not_met"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true,
+            "example": "Pass profile_id to verify eligibility",
+            "description": "Integrator guidance, present only on the two profile-read failures above and null on every other entry. It explains what the CALLER should do, so do not render it to fans — fan wording stays owned by the BFF and keys off `code`."
+          },
+          "values": {
+            "type": "object",
+            "description": "Message values, the keys depending on the rule kind. min_loyalty_points sends `required` (the rule configuration) and `held` (the requested profile own balance); age sends the configured bounds `min` and/or `max`, never a birth date or a computed age; total_tickets sends `max`, the configured ceiling, never how many the fan already holds.",
+            "properties": {
+              "required": {
+                "type": "integer",
+                "example": 1000
+              },
+              "held": {
+                "type": "integer",
+                "example": 40
+              },
+              "min": {
+                "type": "integer",
+                "example": 18
+              },
+              "max": {
+                "type": "integer",
+                "example": 25
+              }
+            }
+          }
+        }
+      },
+      "eligibility_rule": {
+        "type": "object",
+        "required": [
+          "rule_id",
+          "kind",
+          "applies_to",
+          "enabled"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Stable public identifier of this rule row."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "min_loyalty_points",
+              "age",
+              "total_tickets"
+            ],
+            "example": "min_loyalty_points",
+            "description": "The rule identity. One rule per kind per subject; immutable after create. Each kind declares which bounds it stores, and only those are returned. total_tickets attaches to an event or a sales window only — sending it on a product sub-resource is ELIGIBILITY_1012."
+          },
+          "min": {
+            "type": "integer",
+            "example": 500,
+            "description": "min_loyalty_points requires min (>= 0). age accepts min (>= 1) as its inclusive lower bound. Omitted when the rule does not set it."
+          },
+          "max": {
+            "type": "integer",
+            "example": 12,
+            "description": "age: the inclusive upper bound (>= 1, and >= min when both are set); at least one of min or max is required for age. total_tickets: the required ceiling (1..9) on how many tickets one profile may hold for this event, counted across every paid order and live reservation rather than per basket. Omitted when the rule does not set it."
+          },
+          "applies_to": {
+            "type": "string",
+            "enum": [
+              "buyer",
+              "holder",
+              "both"
+            ],
+            "example": "buyer",
+            "description": "Direction. buyer rules gate the purchase, holder rules follow the ticket and are checked per assignee. Defaults per kind: min_loyalty_points buyer, age holder. total_tickets is fixed to holder — the allowance belongs to whoever receives the ticket, so a sent value is ignored rather than rejected."
+          },
+          "enabled": {
+            "type": "boolean",
+            "example": true,
+            "description": "A disabled row is kept but never evaluated."
+          }
+        }
+      },
+      "eligibility_rules": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/eligibility_rule"
+            }
+          }
+        }
+      },
+      "eligibility_rule_document": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/eligibility_rule"
+          }
+        }
+      },
+      "eligibility_rule_request": {
+        "type": "object",
+        "required": [
+          "rule"
+        ],
+        "properties": {
+          "rule": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "min_loyalty_points",
+                  "age",
+                  "total_tickets"
+                ],
+                "example": "min_loyalty_points"
+              },
+              "min": {
+                "type": "integer",
+                "example": 500
+              },
+              "max": {
+                "type": "integer",
+                "example": 12
+              },
+              "applies_to": {
+                "type": "string",
+                "enum": [
+                  "buyer",
+                  "holder",
+                  "both"
+                ],
+                "example": "buyer"
+              },
+              "enabled": {
+                "type": "boolean",
+                "example": true
+              }
+            }
+          }
+        }
+      },
+      "eligibility_sales_window": {
+        "type": "object",
+        "required": [
+          "window_id",
+          "name",
+          "starts_at",
+          "ends_at",
+          "active",
+          "rules"
+        ],
+        "properties": {
+          "window_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "Members presale"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Exclusive. The period is half-open [starts_at, ends_at), so back-to-back windows are legal and windows on one event may never overlap."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether this window is the one in force right now."
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/eligibility_rule"
+            }
+          }
+        }
+      },
+      "eligibility_sales_windows": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/eligibility_sales_window"
+            }
+          },
+          "meta": {
+            "type": "object",
+            "required": [
+              "current_page",
+              "per_page",
+              "total_count",
+              "total_pages"
+            ],
+            "properties": {
+              "current_page": {
+                "type": "integer",
+                "example": 1
+              },
+              "per_page": {
+                "type": "integer",
+                "example": 25
+              },
+              "total_count": {
+                "type": "integer",
+                "example": 2
+              },
+              "total_pages": {
+                "type": "integer",
+                "example": 1
+              }
+            }
+          }
+        }
+      },
+      "eligibility_sales_window_document": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/eligibility_sales_window"
+          }
+        }
+      },
+      "eligibility_sales_window_request": {
+        "type": "object",
+        "required": [
+          "sales_window"
+        ],
+        "properties": {
+          "sales_window": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "example": "Members presale"
+              },
+              "starts_at": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-10-01T08:00:00Z"
+              },
+              "ends_at": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2026-10-08T08:00:00Z"
+              },
+              "rules": {
+                "type": "array",
+                "description": "The complete rule set for this window. Omit the key to leave the current rows untouched; send the array and any row missing from it is deleted. A row carrying rule_id updates that row, a row without one creates a rule of that kind.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "rule_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "min_loyalty_points",
+                        "age",
+                        "total_tickets"
+                      ]
+                    },
+                    "min": {
+                      "type": "integer",
+                      "example": 500
+                    },
+                    "max": {
+                      "type": "integer",
+                      "example": 12
+                    },
+                    "applies_to": {
+                      "type": "string",
+                      "enum": [
+                        "buyer",
+                        "holder",
+                        "both"
+                      ]
+                    },
+                    "enabled": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "status",
+                "code",
+                "title",
+                "detail"
+              ],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "example": "400"
+                },
+                "code": {
+                  "type": "string",
+                  "example": "ELIGIBILITY_1003"
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Invalid Product Ids"
+                },
+                "detail": {
+                  "type": "string",
+                  "example": "product_ids must be a non-empty list of product UUIDs."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

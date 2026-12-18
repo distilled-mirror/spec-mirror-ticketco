@@ -1,0 +1,1814 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Public",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/couponization/v1/{account_id}/{order_uuid}": {
+      "get": {
+        "summary": "General couponization details",
+        "tags": [
+          "Couponization"
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Order UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "0000000000000035",
+                    "type": "couponization",
+                    "attributes": {
+                      "account_name": "Organizer 153",
+                      "event_title": "Event 64",
+                      "subdomain": "sub-87",
+                      "company_name": "Yaro corp",
+                      "group_ref_code": "g0001"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/couponization"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/couponization/{order_uuid}": {
+      "get": {
+        "summary": "General couponization details",
+        "tags": [
+          "Couponization"
+        ],
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Order UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "0000000000000037",
+                    "type": "couponization",
+                    "attributes": {
+                      "account_name": "Organizer 159",
+                      "event_title": "Event 70",
+                      "subdomain": "sub-93",
+                      "company_name": "Yaro corp",
+                      "group_ref_code": "g0003"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/couponization"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/couponization/v1/{account_id}/{order_uuid}/match_tickets": {
+      "get": {
+        "summary": "Match tickets details",
+        "tags": [
+          "Couponization"
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Order UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "4dd75242-b4f5-4ad3-bc62-ab2070302af0",
+                      "type": "match_ticket",
+                      "attributes": {
+                        "title": "Event1",
+                        "logo_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "date": "2026-09-26 10:57"
+                      },
+                      "links": {
+                        "preview_pdf_url": "http://localhost:3000/jsonapi/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/couponization/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets/download?items_uuids%5B%5D=2509090907607852&items_uuids%5B%5D=2509878321473597",
+                        "download_pdf_url": "http://localhost:3000/jsonapi/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/couponization/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets/download?disposition=attachment&items_uuids%5B%5D=2509090907607852&items_uuids%5B%5D=2509878321473597",
+                        "download_zip_url": "http://localhost:3000/jsonapi/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/couponization/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets/download_zip?items_uuids%5B%5D=2509090907607852&items_uuids%5B%5D=2509878321473597"
+                      }
+                    },
+                    {
+                      "id": "55112e2b-3dc4-4c40-8432-2409bef13620",
+                      "type": "match_ticket",
+                      "attributes": {
+                        "title": "Event2",
+                        "logo_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "date": "2026-09-26 10:57"
+                      },
+                      "links": {
+                        "preview_pdf_url": "http://localhost:3000/jsonapi/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/couponization/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets/download?items_uuids%5B%5D=2509026982590770&items_uuids%5B%5D=2509577278235407",
+                        "download_pdf_url": "http://localhost:3000/jsonapi/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/couponization/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets/download?disposition=attachment&items_uuids%5B%5D=2509026982590770&items_uuids%5B%5D=2509577278235407",
+                        "download_zip_url": "http://localhost:3000/jsonapi/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/couponization/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets/download_zip?items_uuids%5B%5D=2509026982590770&items_uuids%5B%5D=2509577278235407"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/couponization/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets",
+                    "next": "/couponization/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets?page=2&per_page=20",
+                    "preview_pdf_url": "http://localhost:3000/jsonapi/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/couponization/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets/download?items_uuids%5B%5D=2509090907607852&items_uuids%5B%5D=2509878321473597&items_uuids%5B%5D=2509026982590770&items_uuids%5B%5D=2509577278235407",
+                    "download_pdf_url": "http://localhost:3000/jsonapi/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/couponization/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets/download?disposition=attachment&items_uuids%5B%5D=2509090907607852&items_uuids%5B%5D=2509878321473597&items_uuids%5B%5D=2509026982590770&items_uuids%5B%5D=2509577278235407",
+                    "download_zip_url": "http://localhost:3000/jsonapi/v1/5fb66be5-2fcf-4b97-a0b0-af5be223e1d7/couponization/2509L8Q_PPrzXAWRiFVxTHu8_w/match_tickets/download_zip?items_uuids%5B%5D=2509090907607852&items_uuids%5B%5D=2509878321473597&items_uuids%5B%5D=2509026982590770&items_uuids%5B%5D=2509577278235407"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/match_tickets"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/couponization/v1/{account_id}/{order_uuid}/match_tickets/download": {
+      "get": {
+        "summary": "Download match tickets pdf",
+        "tags": [
+          "Couponization"
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Order UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "items_uuids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "style": "form",
+            "explode": true,
+            "description": "List of items UUIDs"
+          },
+          {
+            "name": "disposition",
+            "in": "query",
+            "required": false,
+            "description": "Disposition",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/couponization/{order_uuid}/match_tickets": {
+      "get": {
+        "summary": "Match tickets details",
+        "tags": [
+          "Couponization"
+        ],
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Order UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "6696724f-644b-48b7-b756-7932f166669e",
+                      "type": "match_ticket",
+                      "attributes": {
+                        "title": "Event1",
+                        "logo_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "date": "2026-09-26 10:57"
+                      },
+                      "links": {
+                        "preview_pdf_url": "http://localhost:3000/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets/download?items_uuids%5B%5D=2509033761709375&items_uuids%5B%5D=2509771352609095",
+                        "download_pdf_url": "http://localhost:3000/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets/download?disposition=attachment&items_uuids%5B%5D=2509033761709375&items_uuids%5B%5D=2509771352609095",
+                        "download_zip_url": "http://localhost:3000/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets/download_zip?items_uuids%5B%5D=2509033761709375&items_uuids%5B%5D=2509771352609095"
+                      }
+                    },
+                    {
+                      "id": "539b17f2-5f6b-4f0a-b316-c6fc15ad9e49",
+                      "type": "match_ticket",
+                      "attributes": {
+                        "title": "Event2",
+                        "logo_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                        "date": "2026-09-26 10:57"
+                      },
+                      "links": {
+                        "preview_pdf_url": "http://localhost:3000/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets/download?items_uuids%5B%5D=2509404334137301&items_uuids%5B%5D=2509576877813585",
+                        "download_pdf_url": "http://localhost:3000/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets/download?disposition=attachment&items_uuids%5B%5D=2509404334137301&items_uuids%5B%5D=2509576877813585",
+                        "download_zip_url": "http://localhost:3000/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets/download_zip?items_uuids%5B%5D=2509404334137301&items_uuids%5B%5D=2509576877813585"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets",
+                    "next": "/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets?page=2&per_page=20",
+                    "preview_pdf_url": "http://localhost:3000/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets/download?items_uuids%5B%5D=2509033761709375&items_uuids%5B%5D=2509771352609095&items_uuids%5B%5D=2509404334137301&items_uuids%5B%5D=2509576877813585",
+                    "download_pdf_url": "http://localhost:3000/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets/download?disposition=attachment&items_uuids%5B%5D=2509033761709375&items_uuids%5B%5D=2509771352609095&items_uuids%5B%5D=2509404334137301&items_uuids%5B%5D=2509576877813585",
+                    "download_zip_url": "http://localhost:3000/jsonapi/v1/8d23d334-3ddc-49c4-bda3-a3b0bb0f8b7b/couponization/2509HVjyCo9zaSAQkwMrG8luMw/match_tickets/download_zip?items_uuids%5B%5D=2509033761709375&items_uuids%5B%5D=2509771352609095&items_uuids%5B%5D=2509404334137301&items_uuids%5B%5D=2509576877813585"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/match_tickets"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/couponization/{order_uuid}/match_tickets/download": {
+      "get": {
+        "summary": "Download match tickets pdf - [moved to Public component]",
+        "tags": [
+          "Couponization"
+        ],
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Order UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "items_uuids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "style": "form",
+            "explode": true,
+            "description": "List of items UUIDs"
+          },
+          {
+            "name": "disposition",
+            "in": "query",
+            "required": false,
+            "description": "Disposition",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/couponization/v1/{account_id}/{order_uuid}/season_tickets": {
+      "get": {
+        "summary": "Season tickets details - [moved to Public component]",
+        "tags": [
+          "Couponization"
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Order UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "e2290f9c-40c6-4ae1-af40-619d9d31dff4",
+                      "type": "season_ticket",
+                      "attributes": {
+                        "first_name": "Eric",
+                        "last_name": "Gerhold",
+                        "ticket_type": "Ticket type 86",
+                        "section": null,
+                        "seat": null,
+                        "row": null
+                      },
+                      "links": {
+                        "preview_pdf_url": "http://localhost:3000/jsonapi/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/couponization/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets/download?items_uuids%5B%5D=2509254924313931&items_uuids%5B%5D=2509560750184647",
+                        "download_pdf_url": "http://localhost:3000/jsonapi/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/couponization/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets/download?disposition=attachment&items_uuids%5B%5D=2509254924313931&items_uuids%5B%5D=2509560750184647",
+                        "download_zip_url": "http://localhost:3000/jsonapi/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/couponization/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets/download_zip?items_uuids%5B%5D=2509254924313931&items_uuids%5B%5D=2509560750184647"
+                      }
+                    },
+                    {
+                      "id": "2744a0c6-510a-45e4-8f87-707e6ec20b3d",
+                      "type": "season_ticket",
+                      "attributes": {
+                        "first_name": "Gonzalo",
+                        "last_name": "Jacobson",
+                        "ticket_type": "Ticket type 88",
+                        "section": null,
+                        "seat": null,
+                        "row": null
+                      },
+                      "links": {
+                        "preview_pdf_url": "http://localhost:3000/jsonapi/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/couponization/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets/download?items_uuids%5B%5D=2509953133163347&items_uuids%5B%5D=2509749817682914",
+                        "download_pdf_url": "http://localhost:3000/jsonapi/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/couponization/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets/download?disposition=attachment&items_uuids%5B%5D=2509953133163347&items_uuids%5B%5D=2509749817682914",
+                        "download_zip_url": "http://localhost:3000/jsonapi/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/couponization/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets/download_zip?items_uuids%5B%5D=2509953133163347&items_uuids%5B%5D=2509749817682914"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/couponization/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets",
+                    "next": "/couponization/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets?page=2&per_page=20",
+                    "preview_pdf_url": "http://localhost:3000/jsonapi/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/couponization/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets/download?items_uuids%5B%5D=2509254924313931&items_uuids%5B%5D=2509560750184647&items_uuids%5B%5D=2509953133163347&items_uuids%5B%5D=2509749817682914",
+                    "download_pdf_url": "http://localhost:3000/jsonapi/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/couponization/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets/download?disposition=attachment&items_uuids%5B%5D=2509254924313931&items_uuids%5B%5D=2509560750184647&items_uuids%5B%5D=2509953133163347&items_uuids%5B%5D=2509749817682914",
+                    "download_zip_url": "http://localhost:3000/jsonapi/v1/7d5ef593-cfc8-4df9-b96c-95c9473a3628/couponization/2509OfXsuGVuyBoKIhPLOawGTQ/season_tickets/download_zip?items_uuids%5B%5D=2509254924313931&items_uuids%5B%5D=2509560750184647&items_uuids%5B%5D=2509953133163347&items_uuids%5B%5D=2509749817682914"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/season_tickets"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/couponization/v1/{account_id}/{order_uuid}/season_tickets/download": {
+      "get": {
+        "summary": "Download season tickets pdf",
+        "tags": [
+          "Couponization"
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Order UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "items_uuids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "style": "form",
+            "explode": true,
+            "description": "List of items UUIDs"
+          },
+          {
+            "name": "disposition",
+            "in": "query",
+            "required": false,
+            "description": "Disposition",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/couponization/{order_uuid}/season_tickets": {
+      "get": {
+        "summary": "Season tickets details",
+        "tags": [
+          "Couponization"
+        ],
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Order UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "02227d92-94fc-45fc-ad29-27473a1e92c6",
+                      "type": "season_ticket",
+                      "attributes": {
+                        "first_name": "Roman",
+                        "last_name": "Kris",
+                        "ticket_type": "Ticket type 128",
+                        "section": null,
+                        "seat": null,
+                        "row": null
+                      },
+                      "links": {
+                        "preview_pdf_url": "http://localhost:3000/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets/download?items_uuids%5B%5D=2509940579482901&items_uuids%5B%5D=2509457375404930",
+                        "download_pdf_url": "http://localhost:3000/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets/download?disposition=attachment&items_uuids%5B%5D=2509940579482901&items_uuids%5B%5D=2509457375404930",
+                        "download_zip_url": "http://localhost:3000/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets/download_zip?items_uuids%5B%5D=2509940579482901&items_uuids%5B%5D=2509457375404930"
+                      }
+                    },
+                    {
+                      "id": "b7570cb3-fecd-4306-ac4e-05bf0f06dd29",
+                      "type": "season_ticket",
+                      "attributes": {
+                        "first_name": "Aleen",
+                        "last_name": "Yost",
+                        "ticket_type": "Ticket type 130",
+                        "section": null,
+                        "seat": null,
+                        "row": null
+                      },
+                      "links": {
+                        "preview_pdf_url": "http://localhost:3000/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets/download?items_uuids%5B%5D=2509504079338255&items_uuids%5B%5D=2509303341008103",
+                        "download_pdf_url": "http://localhost:3000/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets/download?disposition=attachment&items_uuids%5B%5D=2509504079338255&items_uuids%5B%5D=2509303341008103",
+                        "download_zip_url": "http://localhost:3000/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets/download_zip?items_uuids%5B%5D=2509504079338255&items_uuids%5B%5D=2509303341008103"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets",
+                    "next": "/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets?page=2&per_page=20",
+                    "preview_pdf_url": "http://localhost:3000/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets/download?items_uuids%5B%5D=2509940579482901&items_uuids%5B%5D=2509457375404930&items_uuids%5B%5D=2509504079338255&items_uuids%5B%5D=2509303341008103",
+                    "download_pdf_url": "http://localhost:3000/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets/download?disposition=attachment&items_uuids%5B%5D=2509940579482901&items_uuids%5B%5D=2509457375404930&items_uuids%5B%5D=2509504079338255&items_uuids%5B%5D=2509303341008103",
+                    "download_zip_url": "http://localhost:3000/jsonapi/v1/31b48a8a-963b-4c3c-8a2c-d487a5807e9b/couponization/2509GJV8PAFtL1ER6BzdEp1quQ/season_tickets/download_zip?items_uuids%5B%5D=2509940579482901&items_uuids%5B%5D=2509457375404930&items_uuids%5B%5D=2509504079338255&items_uuids%5B%5D=2509303341008103"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/season_tickets"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/couponization/{order_uuid}/season_tickets/download": {
+      "get": {
+        "summary": "Download season tickets pdf",
+        "tags": [
+          "Couponization"
+        ],
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Order UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "items_uuids",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "style": "form",
+            "explode": true,
+            "description": "List of items UUIDs"
+          },
+          {
+            "name": "disposition",
+            "in": "query",
+            "required": false,
+            "description": "Disposition",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/public/accounts": {
+      "get": {
+        "summary": "Accounts list - [moved to Token component]",
+        "tags": [
+          "Public Accounts"
+        ],
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "description": "Bearer [public_api_token*]",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "0000000000000597",
+                      "type": "account",
+                      "attributes": {
+                        "account_number": 597,
+                        "name": "Organizer 597",
+                        "public_name": "Organizer 594",
+                        "created_at": "2026-09-25T14:58:55.949Z",
+                        "subdomain": "sub-227",
+                        "street": "some street",
+                        "city": "some city",
+                        "country": "some county",
+                        "territory": "no",
+                        "email": "organizer597@example.com",
+                        "support_email": null
+                      },
+                      "relationships": {
+                        "events": {
+                          "links": {
+                            "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000597/events"
+                          }
+                        },
+                        "users": {
+                          "links": {
+                            "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000597/users"
+                          }
+                        }
+                      },
+                      "links": {
+                        "self": "http://localhost:3000/jsonapi/v1/accounts/0000000000000597"
+                      }
+                    },
+                    {
+                      "id": "0000000000000598",
+                      "type": "account",
+                      "attributes": {
+                        "account_number": 598,
+                        "name": "Organizer 598",
+                        "public_name": "Organizer 595",
+                        "created_at": "2026-09-25T14:58:55.956Z",
+                        "subdomain": "sub-228",
+                        "street": "some street",
+                        "city": "some city",
+                        "country": "some county",
+                        "territory": "no",
+                        "email": "organizer598@example.com",
+                        "support_email": null
+                      },
+                      "relationships": {
+                        "events": {
+                          "links": {
+                            "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000598/events"
+                          }
+                        },
+                        "users": {
+                          "links": {
+                            "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000598/users"
+                          }
+                        }
+                      },
+                      "links": {
+                        "self": "http://localhost:3000/jsonapi/v1/accounts/0000000000000598"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/jsonapi/v1/public/accounts",
+                    "next": "/jsonapi/v1/public/accounts?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/public_accounts"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/public/accounts/{account_uuid}": {
+      "get": {
+        "summary": "Account - [moved to Token component]",
+        "tags": [
+          "Public Accounts"
+        ],
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "description": "Bearer [public_api_token*]",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Public Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "0000000000000601",
+                    "type": "account",
+                    "attributes": {
+                      "account_number": 601,
+                      "name": "Organizer 601",
+                      "public_name": "Organizer 598",
+                      "created_at": "2026-09-25T14:58:56.072Z",
+                      "subdomain": "sub-231",
+                      "street": "some street",
+                      "city": "some city",
+                      "country": "some county",
+                      "territory": "no",
+                      "email": "organizer601@example.com",
+                      "support_email": null
+                    },
+                    "relationships": {
+                      "events": {
+                        "links": {
+                          "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000601/events"
+                        }
+                      },
+                      "users": {
+                        "links": {
+                          "related": "http://localhost:3000/jsonapi/v1/accounts/0000000000000601/users"
+                        }
+                      }
+                    },
+                    "links": {
+                      "self": "http://localhost:3000/jsonapi/v1/accounts/0000000000000601"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/public_account"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "public_account": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "account_number": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "public_name": {
+                    "type": "string"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "subdomain": {
+                    "type": "string"
+                  },
+                  "street": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "territory": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "support_email": {
+                    "type": "string",
+                    "format": "email",
+                    "nullable": true
+                  },
+                  "payment_type": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "payment_notes": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "name",
+                  "public_name",
+                  "created_at",
+                  "subdomain",
+                  "street",
+                  "city",
+                  "territory",
+                  "email"
+                ]
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "events": {
+                    "type": "object",
+                    "properties": {
+                      "links": {
+                        "type": "object",
+                        "properties": {
+                          "related": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "users": {
+                    "type": "object",
+                    "properties": {
+                      "links": {
+                        "type": "object",
+                        "properties": {
+                          "related": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "relationships",
+              "links"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "public_accounts": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "account_number": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "public_name": {
+                      "type": "string"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "subdomain": {
+                      "type": "string"
+                    },
+                    "street": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "territory": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email"
+                    },
+                    "support_email": {
+                      "type": "string",
+                      "format": "email",
+                      "nullable": true
+                    },
+                    "payment_type": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "payment_notes": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "public_name",
+                    "created_at",
+                    "subdomain",
+                    "street",
+                    "city",
+                    "territory",
+                    "email"
+                  ]
+                },
+                "relationships": {
+                  "type": "object",
+                  "properties": {
+                    "events": {
+                      "type": "object",
+                      "properties": {
+                        "links": {
+                          "type": "object",
+                          "properties": {
+                            "related": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "users": {
+                      "type": "object",
+                      "properties": {
+                        "links": {
+                          "type": "object",
+                          "properties": {
+                            "related": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "self": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes",
+                "relationships",
+                "links"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "couponization": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "couponization"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "account_name": {
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "type": "string"
+                  },
+                  "subdomain": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account_name",
+                  "event_title",
+                  "subdomain"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "season_tickets": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "first_name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "last_name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "ticket_type": {
+                      "type": "string"
+                    },
+                    "section": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "seat": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "row": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ticket_type",
+                    "section",
+                    "seat",
+                    "row"
+                  ]
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "preview_pdf_url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "download_pdf_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "preview_pdf_url",
+                    "download_pdf_url"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              },
+              "preview_pdf_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "download_pdf_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "match_tickets": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "logo_url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "date": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "logo_url",
+                    "date"
+                  ]
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "preview_pdf_url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "download_pdf_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "preview_pdf_url",
+                    "download_pdf_url"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes",
+                "links"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              },
+              "preview_pdf_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "download_pdf_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "pointer": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "title",
+                "detail"
+              ]
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,399 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Validators",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/validators/v1/{device_id}": {
+      "parameters": [
+        {
+          "name": "device_id",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "required": true
+        }
+      ],
+      "get": {
+        "summary": "Get device configuration",
+        "tags": [
+          "Device"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "d22dc1dd-73aa-4933-9afe-424d9a7ad259",
+                    "type": "scanner",
+                    "attributes": {
+                      "account_id": "55521e3f-5e16-4021-bfa5-82c52243e2a3",
+                      "account_logo_url": null,
+                      "title": "Validator 274",
+                      "subtitle": "03 Aug 2025, Match No 15, Norway Stadium",
+                      "expires_at": "2027-09-25T15:00:18",
+                      "device_occupied": false,
+                      "event_ids": [],
+                      "item_type_ids": [],
+                      "gate_ids": []
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/device"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "DEVICE_1001",
+                      "title": "Not Fount",
+                      "detail": "Device not found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/validators/v1/{device_id}/unlink": {
+      "parameters": [
+        {
+          "name": "device_id",
+          "in": "path",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "required": true
+        }
+      ],
+      "put": {
+        "summary": "Unregister device",
+        "tags": [
+          "Device"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "DEVICE_1001",
+                      "title": "Not Fount",
+                      "detail": "Device not found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [],
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status code of the error.",
+            "example": "400"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code. Consumers should rely on this.",
+            "example": "ERROR_CODE"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Bad Request"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The request could not be processed due to invalid input."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "description": "References to the source of the error (optional).",
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "JSON Pointer [RFC6901] to the value in the request document that caused the error.",
+                "example": "/data/attributes/field_name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "The URI query parameter that caused the error.",
+                "example": "filter[field_name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "The request header that caused the error.",
+                "example": "X-Request-ID"
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "Optional meta-information about the error.",
+            "example": {
+              "timestamp": "2025-01-01T12:00:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            },
+            "example": [
+              {
+                "status": "400",
+                "code": "INVALID_INPUT",
+                "title": "Bad Request",
+                "detail": "One or more fields are invalid.",
+                "source": {
+                  "pointer": "/data/attributes/field_name",
+                  "parameter": "filter[field_name]",
+                  "header": "X-Request-ID"
+                },
+                "meta": {
+                  "timestamp": "2025-01-01T12:00:00Z"
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "device": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "scanner"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "account_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "account_logo_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "nullable": true
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "subtitle": {
+                    "type": "string"
+                  },
+                  "expires_at": {
+                    "type": "string",
+                    "example": "2025-05-20T12:30:00Z",
+                    "nullable": true
+                  },
+                  "device_occupied": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "event_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "item_type_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "gate_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                },
+                "required": [
+                  "account_id",
+                  "title",
+                  "subtitle",
+                  "expires_at",
+                  "event_ids",
+                  "item_type_ids",
+                  "gate_ids"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  }
+}

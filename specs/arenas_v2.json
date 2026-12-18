@@ -1,0 +1,1241 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Arenas",
+    "version": "v2",
+    "description": ""
+  },
+  "paths": {
+    "/arenas/v2/{account_id}/{arena_id}/sections": {
+      "get": {
+        "summary": "Get Sections",
+        "tags": [
+          "Sections"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "description": "Account UUID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "arena_id",
+            "in": "path",
+            "description": "Arena UUID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[category_ids][]",
+            "in": "query",
+            "description": "Category UUID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[product_ids][]",
+            "in": "query",
+            "description": "Product UUID",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offer_link",
+            "in": "query",
+            "required": false,
+            "description": "An invitee's Sales Window offer link token, judged together with profile_id. For a matching pair, a category or product filter matches only the sections where the offer includes one of its products, on sale or not yet. Anything else gives today's read. A response to a request with offer_link is returned private, no-store.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "profile_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The signed-in fan, checked against the offer link"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "0d5a0afd-49ce-46ac-bf11-59bd97ebf139",
+                      "type": "section",
+                      "attributes": {
+                        "internal_id": "165",
+                        "name": "South B",
+                        "seated": true,
+                        "entrance": null,
+                        "amount": 4,
+                        "locked": 0,
+                        "available": 4
+                      },
+                      "relationships": {
+                        "arena": {
+                          "data": {
+                            "id": "edfd5089-1f35-4ba7-ab0c-ab453f5de035",
+                            "type": "arena"
+                          },
+                          "links": {
+                            "related": "/arenas/v1/24801b43-a750-471a-b217-5823d35fb2f1/edfd5089-1f35-4ba7-ab0c-ab453f5de035"
+                          }
+                        }
+                      },
+                      "links": {
+                        "image_url": null,
+                        "video_url": null
+                      }
+                    },
+                    {
+                      "id": "acb7fbb8-3146-472f-ae5f-4a18f1ea4e48",
+                      "type": "section",
+                      "attributes": {
+                        "internal_id": "167",
+                        "name": "North A",
+                        "seated": true,
+                        "entrance": null,
+                        "amount": 4,
+                        "locked": 0,
+                        "available": 4
+                      },
+                      "relationships": {
+                        "arena": {
+                          "data": {
+                            "id": "edfd5089-1f35-4ba7-ab0c-ab453f5de035",
+                            "type": "arena"
+                          },
+                          "links": {
+                            "related": "/arenas/v1/24801b43-a750-471a-b217-5823d35fb2f1/edfd5089-1f35-4ba7-ab0c-ab453f5de035"
+                          }
+                        }
+                      },
+                      "links": {
+                        "image_url": null,
+                        "video_url": null
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/arenas/v2/24801b43-a750-471a-b217-5823d35fb2f1/edfd5089-1f35-4ba7-ab0c-ab453f5de035/sections?filter[category_ids][]=055c8f58-851e-4d20-820e-638b89632aea&offer_link=presale-link&profile_id=39d87739-ebd2-40b0-b94a-c74fef62db8d",
+                    "next": "/arenas/v2/24801b43-a750-471a-b217-5823d35fb2f1/edfd5089-1f35-4ba7-ab0c-ab453f5de035/sections?filter[category_ids][]=055c8f58-851e-4d20-820e-638b89632aea&offer_link=presale-link&page=2&per_page=20&profile_id=39d87739-ebd2-40b0-b94a-c74fef62db8d"
+                  }
+                },
+                "examples": {
+                  "Arena example": {
+                    "value": {
+                      "data": [
+                        {
+                          "id": "dlfbd8b4-9593-4607-be12-68c52dfkrbc8",
+                          "type": "section",
+                          "attributes": {
+                            "internal_id": 1,
+                            "name": "A",
+                            "seated": false,
+                            "entrance": null,
+                            "amount": 200,
+                            "locked": 50,
+                            "available": 150
+                          },
+                          "relationships": {
+                            "arena": {
+                              "data": {
+                                "id": "f769f8b4-9593-4607-be12-68c525990bc8",
+                                "type": "arena"
+                              },
+                              "links": {
+                                "related": "/arenas/v1/2ac84aea-aaef-45b0-a96b-97310b308605/f769f8b4-9593-4607-be12-68c525990bc8"
+                              }
+                            }
+                          },
+                          "links": {
+                            "image_url": null,
+                            "video_url": null
+                          }
+                        },
+                        {
+                          "id": "dkdkd8b4-9593-4607-be12-dmdl25990bc8",
+                          "type": "section",
+                          "attributes": {
+                            "internal_id": 2,
+                            "name": "B",
+                            "seated": true,
+                            "entrance": "Gate 3",
+                            "amount": 100,
+                            "locked": 20,
+                            "available": 80
+                          },
+                          "relationships": {
+                            "arena": {
+                              "data": {
+                                "id": "f769f8b4-9593-4607-be12-68c525990bc8",
+                                "type": "arena"
+                              },
+                              "links": {
+                                "related": "/arenas/v1/2ac84aea-aaef-45b0-a96b-97310b308605/f769f8b4-9593-4607-be12-68c525990bc8"
+                              }
+                            }
+                          },
+                          "links": {
+                            "image_url": null,
+                            "video_url": null
+                          }
+                        }
+                      ],
+                      "meta": {
+                        "total": 2
+                      },
+                      "links": {
+                        "self": "/arenas/v2/2ac84aea-aaef-45b0-a96b-97310b308605/f769f8b4-9593-4607-be12-68c525990bc8/sections",
+                        "next": "/arenas/v2/2ac84aea-aaef-45b0-a96b-97310b308605/f769f8b4-9593-4607-be12-68c525990bc8/sections?page=2&per_page=20"
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/sections"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ARENA_1001",
+                      "title": "Arena not found",
+                      "detail": "Arena does not exist"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/arenas/v2/{account_id}/{arena_id}/sections/{section_id}/details": {
+      "get": {
+        "summary": "Get Section Details",
+        "tags": [
+          "Sections"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "description": "Account UUID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "arena_id",
+            "in": "path",
+            "description": "Arena UUID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "section_id",
+            "in": "path",
+            "description": "Section UUID or integer ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Arena example": {
+                    "value": {
+                      "data": {
+                        "id": "bcc5e608-d320-4134-afb9-0dc26b6061e1",
+                        "type": "section",
+                        "attributes": {
+                          "internal_id": 84034,
+                          "name": "Chadwick Stand - Block 11",
+                          "parameterized_name": "chadwick-stand-block-11",
+                          "seated": true,
+                          "seats_json": [
+                            {
+                              "type": "default",
+                              "status": "available",
+                              "row": "A",
+                              "seat": "126",
+                              "x": "14",
+                              "y": "1",
+                              "price_zone_id": 81434,
+                              "item_type_ids": [
+                                4957
+                              ]
+                            },
+                            {
+                              "type": "default",
+                              "status": "available",
+                              "row": "A",
+                              "seat": "127",
+                              "x": "13",
+                              "y": "1",
+                              "price_zone_id": 81434,
+                              "item_type_ids": [
+                                4957
+                              ]
+                            }
+                          ],
+                          "shape_json": {},
+                          "areas_json": [],
+                          "decorations_json": [],
+                          "entrance": "Chadwick Gate",
+                          "amount": 224,
+                          "locked": 0,
+                          "available": 224,
+                          "arena_id": "bcc5e608-d320-4134-afb9-0dc26b6061e1",
+                          "priority": 0,
+                          "arena_name": "Rugby Park 2019-06-24 19:13",
+                          "type": "soccer",
+                          "territory": "uk",
+                          "price_zones": [
+                            {
+                              "id": 81380,
+                              "name": "Frank Beattie Stand - Block 8",
+                              "color": null,
+                              "always_visible": false,
+                              "products": [
+                                "10671e6c-2fd3-461a-8c51-2fed8078bb95"
+                              ]
+                            },
+                            {
+                              "id": 81381,
+                              "name": "Moffat Stand - Block 4",
+                              "color": null,
+                              "always_visible": false,
+                              "products": [
+                                "10671e6c-2fd3-461a-8c51-2fed8078bb95"
+                              ]
+                            }
+                          ]
+                        },
+                        "links": {
+                          "image_url": null,
+                          "video_url": null,
+                          "self": "/arenas/v2/c886a761-bd50-4296-8252-1efdf2fe6b1e/f45cbd93-36de-42db-9f30-ffb67a6fe901/sections/bcc5e608-d320-4134-afb9-0dc26b6061e1/details"
+                        }
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/section_details"
+                },
+                "example": {
+                  "data": {
+                    "id": "1082e908-a874-431c-82d9-d475147131f0",
+                    "type": "section",
+                    "attributes": {
+                      "name": "A",
+                      "internal_id": "126",
+                      "parameterized_name": "a",
+                      "seated": true,
+                      "seats_json": [
+                        {
+                          "x": "1",
+                          "y": "1",
+                          "row": "1",
+                          "seat": "2",
+                          "type": "default",
+                          "item_type_ids": [],
+                          "price_zone_id": 73,
+                          "status": "sold"
+                        },
+                        {
+                          "x": "2",
+                          "y": "2",
+                          "row": "2",
+                          "seat": "3",
+                          "type": "default",
+                          "item_type_ids": [],
+                          "price_zone_id": 73,
+                          "status": "available"
+                        },
+                        {
+                          "x": "3",
+                          "y": "3",
+                          "row": "4",
+                          "seat": "4",
+                          "type": "default",
+                          "item_type_ids": [],
+                          "price_zone_id": 73,
+                          "status": "available"
+                        }
+                      ],
+                      "shape_json": {},
+                      "areas_json": [],
+                      "decorations_json": [],
+                      "entrance": null,
+                      "amount": 0,
+                      "locked": 0,
+                      "available": 0,
+                      "arena_id": "60dbb1e7-d67c-4a63-a167-75d2443162d6",
+                      "priority": 0,
+                      "arena_name": "Best Arena",
+                      "type": "stage",
+                      "territory": "no",
+                      "price_zones": [
+                        {
+                          "id": 75,
+                          "name": "Zone",
+                          "color": null,
+                          "always_visible": false,
+                          "products": []
+                        }
+                      ]
+                    },
+                    "links": {
+                      "image_url": null,
+                      "video_url": null,
+                      "self": "/arenas/v2/2b77bf2d-4b06-44bb-848a-a4eb08e5138f/60dbb1e7-d67c-4a63-a167-75d2443162d6/sections/1082e908-a874-431c-82d9-d475147131f0/details"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "SECTION_1001",
+                      "title": "Section not found",
+                      "detail": "Section does not exist"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [],
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "arena": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "relationships"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "example": "3c1a0e05-c6d2-40e0-a3f9-e81c9f0a374d"
+              },
+              "type": {
+                "type": "string",
+                "example": "arena"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "svg"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "Brann stadion"
+                  },
+                  "svg": {
+                    "type": "string",
+                    "example": "<?xml version=\"1.0\" ... </svg>"
+                  }
+                }
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "nullable": true
+                  }
+                }
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "type": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "links": {
+                        "type": "object",
+                        "properties": {
+                          "related": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "sections": {
+                    "type": "object",
+                    "properties": {
+                      "links": {
+                        "type": "object",
+                        "properties": {
+                          "related": {
+                            "type": "string",
+                            "format": "uri"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "sections": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "example": "dlfbd8b4-9593-4607-be12-68c52dfkrbc8"
+                },
+                "type": {
+                  "type": "string",
+                  "example": "section"
+                },
+                "attributes": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "internal_id",
+                    "seated",
+                    "amount",
+                    "locked",
+                    "available"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "example": "Section A"
+                    },
+                    "internal_id": {
+                      "type": "string",
+                      "example": "8203"
+                    },
+                    "seated": {
+                      "type": "boolean"
+                    },
+                    "entrance": {
+                      "type": "string",
+                      "nullable": true,
+                      "example": "Gate 4"
+                    },
+                    "amount": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "locked": {
+                      "type": "integer",
+                      "example": 50
+                    },
+                    "available": {
+                      "type": "integer",
+                      "example": 150
+                    }
+                  }
+                },
+                "relationships": {
+                  "type": "object",
+                  "properties": {
+                    "arena": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "links": {
+                          "type": "object",
+                          "properties": {
+                            "related": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "image_url": {
+                      "type": "string",
+                      "format": "uri",
+                      "nullable": true
+                    },
+                    "video_url": {
+                      "type": "string",
+                      "format": "uri",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "required": [
+              "self"
+            ],
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri",
+                "nullable": true
+              },
+              "next": {
+                "type": "string",
+                "format": "uri",
+                "nullable": true
+              }
+            }
+          }
+        }
+      },
+      "section_details": {
+        "type": "object",
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "bcc5e608-d320-4134-afb9-0dc26b6061e1"
+              },
+              "type": {
+                "type": "string",
+                "example": "section"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "internal_id",
+                  "parameterized_name",
+                  "seated",
+                  "seats_json",
+                  "areas_json",
+                  "decorations_json",
+                  "amount",
+                  "locked",
+                  "available",
+                  "arena_id",
+                  "type",
+                  "price_zones"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "Chadwick Stand - Block 11"
+                  },
+                  "internal_id": {
+                    "type": "string",
+                    "example": "8203"
+                  },
+                  "parameterized_name": {
+                    "type": "string",
+                    "example": "chadwick-stand-block-11"
+                  },
+                  "seated": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "seats_json": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "default",
+                            "handicap",
+                            "technical"
+                          ],
+                          "example": "default"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "available",
+                            "sold",
+                            "reserved"
+                          ],
+                          "example": "available"
+                        },
+                        "row": {
+                          "type": "string",
+                          "example": "A"
+                        },
+                        "seat": {
+                          "type": "string",
+                          "example": "126"
+                        },
+                        "x": {
+                          "type": "string",
+                          "example": "14"
+                        },
+                        "y": {
+                          "type": "string",
+                          "example": "1"
+                        },
+                        "price_zone_id": {
+                          "type": "integer",
+                          "example": 81434
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "row",
+                        "seat",
+                        "type",
+                        "status",
+                        "price_zone_id"
+                      ]
+                    }
+                  },
+                  "shape_json": {
+                    "type": "object",
+                    "example": {}
+                  },
+                  "areas_json": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "seating",
+                            "standing",
+                            "area",
+                            "others",
+                            "default"
+                          ],
+                          "example": "seating"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "available",
+                            "reserved"
+                          ],
+                          "example": "available"
+                        },
+                        "area_uuid": {
+                          "type": "string",
+                          "example": "section_a"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "status",
+                        "area_uuid"
+                      ]
+                    },
+                    "example": []
+                  },
+                  "decorations_json": {
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "rectangle"
+                              ]
+                            },
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "example": 5
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "example": 10
+                            },
+                            "width": {
+                              "type": "number",
+                              "minimum": 0,
+                              "example": 10
+                            },
+                            "height": {
+                              "type": "number",
+                              "minimum": 0,
+                              "example": 10
+                            },
+                            "color": {
+                              "type": "string",
+                              "example": "rgb(139, 199, 80)",
+                              "description": "CSS color value"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "x",
+                            "y",
+                            "width",
+                            "height",
+                            "color"
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "text"
+                              ]
+                            },
+                            "x": {
+                              "type": "number",
+                              "minimum": 0,
+                              "example": 5
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": 0,
+                              "example": 10
+                            },
+                            "value": {
+                              "type": "string",
+                              "example": "Scene"
+                            },
+                            "size": {
+                              "type": "string",
+                              "example": "20px",
+                              "description": "CSS font-size value"
+                            },
+                            "color": {
+                              "type": "string",
+                              "example": "#ffffff",
+                              "description": "CSS color value"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "x",
+                            "y",
+                            "value",
+                            "size",
+                            "color"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "entrance": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "Chadwick Gate"
+                  },
+                  "amount": {
+                    "type": "integer",
+                    "example": 224
+                  },
+                  "locked": {
+                    "type": "integer",
+                    "example": 0
+                  },
+                  "available": {
+                    "type": "integer",
+                    "example": 224
+                  },
+                  "arena_id": {
+                    "type": "string",
+                    "example": "bcc5e608-d320-4134-afb9-0dc26b6061e1"
+                  },
+                  "priority": {
+                    "type": "number",
+                    "format": "float",
+                    "example": 0
+                  },
+                  "arena_name": {
+                    "type": "string",
+                    "example": "Rugby Park 2019-06-24 19:13"
+                  },
+                  "type": {
+                    "type": "string",
+                    "example": "soccer"
+                  },
+                  "territory": {
+                    "type": "string",
+                    "example": "uk"
+                  },
+                  "price_zones": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 81380
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Frank Beattie Stand - Block 8"
+                        },
+                        "color": {
+                          "type": "string",
+                          "nullable": true,
+                          "example": null
+                        },
+                        "always_visible": {
+                          "type": "boolean",
+                          "example": false
+                        },
+                        "products": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "color",
+                        "always_visible"
+                      ]
+                    }
+                  }
+                }
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "image_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "nullable": true,
+                    "example": null
+                  },
+                  "video_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "nullable": true,
+                    "example": null
+                  },
+                  "self": {
+                    "type": "string",
+                    "format": "uri",
+                    "nullable": false,
+                    "example": "/arenas/v2/c886a761-bd50-4296-8252-1efdf2fe6b1e/f45cbd93-36de-42db-9f30-ffb67a6fe901/sections/bcc5e608-d320-4134-afb9-0dc26b6061e1/details"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

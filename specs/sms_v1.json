@@ -1,0 +1,980 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "SMS",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/communications/v1/accounts": {
+      "post": {
+        "summary": "create account",
+        "tags": [
+          "communications"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "e98b1d11-88db-49ab-8fa9-9f1f886b9f1b",
+                    "type": "account",
+                    "attributes": {
+                      "identifier": "brann",
+                      "settings": {
+                        "free_messages": 200
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "properties": {
+                            "identifier": {
+                              "type": "string"
+                            },
+                            "settings": {
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "identifier",
+                            "settings"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type",
+                        "attributes"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "identifier": {
+                            "type": "string"
+                          },
+                          "settings": {
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "identifier",
+                          "settings"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "create account",
+                  "value": {
+                    "data": {
+                      "id": "614050ef-5d41-4324-8035-41fddb34df8d",
+                      "type": "account",
+                      "attributes": {
+                        "identifier": "brann",
+                        "settings": {
+                          "free_messages": 200
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/communications/v1/{account_uuid}": {
+      "get": {
+        "summary": "get account",
+        "tags": [
+          "communications"
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "c87847ac-f8d3-48c5-b46e-d711170e4a7d",
+                    "type": "account",
+                    "attributes": {
+                      "identifier": "brann",
+                      "settings": {
+                        "free_messages": 200
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "properties": {
+                            "identifier": {
+                              "type": "string"
+                            },
+                            "settings": {
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "identifier",
+                            "settings"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type",
+                        "attributes"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "wrong account",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "update account",
+        "tags": [
+          "communications"
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "029fb687-04f3-4d60-8520-6e70ca65cd93",
+                    "type": "account",
+                    "attributes": {
+                      "identifier": "brann",
+                      "settings": {
+                        "free_messages": 300
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "properties": {
+                            "identifier": {
+                              "type": "string"
+                            },
+                            "settings": {
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "identifier",
+                            "settings"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type",
+                        "attributes"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "wrong account",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "identifier": {
+                            "type": "string"
+                          },
+                          "settings": {
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "identifier",
+                          "settings"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "update account",
+                  "value": {
+                    "data": {
+                      "id": "029fb687-04f3-4d60-8520-6e70ca65cd93",
+                      "type": "account",
+                      "attributes": {
+                        "identifier": "ticketco",
+                        "settings": {
+                          "free_messages": 300
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/communications/v1/{account_uuid}/messages": {
+      "parameters": [
+        {
+          "name": "account_uuid",
+          "in": "path",
+          "description": "uuid",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "Authorization",
+          "in": "header",
+          "description": "Authentication token",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Send message",
+        "tags": [
+          "communications"
+        ],
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "57f59424-04e9-484e-9442-c807824e17f2",
+                    "type": "message_id",
+                    "attributes": {
+                      "message_id": "57f59424-04e9-484e-9442-c807824e17f2"
+                    }
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string"
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "properties": {
+                            "message_id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "message_id"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type",
+                        "attributes"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/communication_message"
+              },
+              "examples": {
+                "example": {
+                  "summary": "Send message",
+                  "value": {
+                    "data": {
+                      "id": "a70be2a9-61dd-4c73-85e6-24a0a062ec09",
+                      "type": "communication_message",
+                      "attributes": {
+                        "channels": [
+                          "sms"
+                        ],
+                        "message": "Quia repellendus placeat. Qui qui est. _Iste_ aliquid commodi.",
+                        "user_id": "380669974553",
+                        "message_type": "TICKET",
+                        "cost_type": "SENDER",
+                        "cost": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/communications/v1/phone-validations": {
+      "post": {
+        "summary": "Validate phone number",
+        "tags": [
+          "communications"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "validation result",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Valid and SMS-deliverable": {
+                    "value": {
+                      "data": {
+                        "type": "phone_validations",
+                        "attributes": {
+                          "valid": true,
+                          "normalized": "+4741234567"
+                        }
+                      },
+                      "meta": {
+                        "parseable": true,
+                        "bookable": true,
+                        "sms_deliverable": true
+                      }
+                    }
+                  },
+                  "Bookable but SMS-unsupported country": {
+                    "value": {
+                      "data": {
+                        "type": "phone_validations",
+                        "attributes": {
+                          "valid": false,
+                          "normalized": "+12025550175"
+                        }
+                      },
+                      "meta": {
+                        "parseable": true,
+                        "bookable": true,
+                        "sms_deliverable": false
+                      }
+                    }
+                  },
+                  "Unparseable input": {
+                    "value": {
+                      "data": {
+                        "type": "phone_validations",
+                        "attributes": {
+                          "valid": false,
+                          "normalized": null
+                        }
+                      },
+                      "meta": {
+                        "parseable": false,
+                        "bookable": false,
+                        "sms_deliverable": false
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/phone_validation"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "missing bearer token",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Missing bearer token": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "401",
+                          "code": "AUTHENTICATION_1001",
+                          "title": "Unauthorized",
+                          "detail": "Valid authentication credentials are required to access this resource."
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "phone number missing or not a string",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Blank phone number": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "422",
+                          "code": "COMMUNICATION_1001",
+                          "title": "Phone Number Required",
+                          "detail": "A phone number must be provided."
+                        }
+                      ]
+                    }
+                  },
+                  "Phone is not a string": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "422",
+                          "code": "COMMUNICATION_1002",
+                          "title": "Phone Number Invalid",
+                          "detail": "The phone number must be provided as a string."
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "phone": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "phone"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "attributes"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "Validate phone number",
+                  "value": {
+                    "data": {
+                      "type": "phone_validations",
+                      "attributes": {
+                        "phone": "+47 412 34 567"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "pdf": {
+        "type": "string",
+        "format": "binary"
+      },
+      "communication_message": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "channels": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "user_id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "cost": {
+                    "type": "string"
+                  },
+                  "cost_type": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "channels",
+                  "message",
+                  "user_id",
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "phone_validation": {
+        "type": "object",
+        "required": [
+          "data",
+          "meta"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "required": [
+              "type",
+              "attributes"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "phone_validations"
+              },
+              "attributes": {
+                "type": "object",
+                "required": [
+                  "valid",
+                  "normalized"
+                ],
+                "properties": {
+                  "valid": {
+                    "type": "boolean",
+                    "example": true,
+                    "description": "True only when the number is safe for BOTH /book and /sms (bookable AND sms_deliverable)."
+                  },
+                  "normalized": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "+4741234567",
+                    "description": "Normalized value; present when meta.parseable is true. Forward this, not the raw input, and only when valid."
+                  }
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "required": [
+              "parseable",
+              "bookable",
+              "sms_deliverable"
+            ],
+            "properties": {
+              "parseable": {
+                "type": "boolean",
+                "example": true,
+                "description": "Plausible phone number (Phony)."
+              },
+              "bookable": {
+                "type": "boolean",
+                "example": true,
+                "description": "Passes /book buyer and holder validation."
+              },
+              "sms_deliverable": {
+                "type": "boolean",
+                "example": true,
+                "description": "Routes to an SMS provider (does not guarantee delivery)."
+              }
+            }
+          }
+        }
+      },
+      "errors": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "pointer": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "status",
+                "title",
+                "detail"
+              ]
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

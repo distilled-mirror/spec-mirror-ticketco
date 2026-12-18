@@ -1,0 +1,1095 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Inventory",
+    "version": "v2",
+    "description": ""
+  },
+  "tags": [
+    {
+      "name": "Inventory",
+      "description": "Inventory management"
+    }
+  ],
+  "paths": {
+    "/inventory/v2/{account_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "description": "Account ID",
+          "require": true,
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "filter[type][]",
+          "in": "query",
+          "schema": {
+            "style": "form",
+            "explode": true,
+            "type": "array",
+            "enum": [
+              "Event",
+              "SeasonPassEvent"
+            ],
+            "example": [
+              "Event",
+              "SeasonPassEvent"
+            ]
+          },
+          "description": "Filter by type. Example: ?filter[type][]=Event&filter[type][]=SeasonPassEvent",
+          "required": false
+        },
+        {
+          "name": "filter[tags][]",
+          "in": "query",
+          "schema": {
+            "style": "form",
+            "explode": true,
+            "type": "array",
+            "enum": [
+              "vip",
+              "child"
+            ],
+            "example": [
+              "vip",
+              "child"
+            ]
+          },
+          "description": "Filter by tags. Example: ?filter[tags][]=vip&filter[tags][]=child",
+          "required": false
+        },
+        {
+          "name": "filter[availability]",
+          "in": "query",
+          "deprecated": true,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "onsale",
+              "upcoming"
+            ],
+            "example": "upcoming"
+          },
+          "description": "Deprecated, removal on 2027-01-15 at the earliest: use filter[sale_status][] instead (onsale -> on_sale,sold_out; upcoming -> upcoming). Requests that send it get an X-Deprecation-Warning response header. Example: ?filter[availability]=onsale",
+          "required": false
+        },
+        {
+          "name": "filter[sale_status][]",
+          "in": "query",
+          "schema": {
+            "style": "form",
+            "explode": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "upcoming",
+                "on_sale",
+                "sold_out",
+                "off_sale"
+              ]
+            },
+            "example": [
+              "on_sale",
+              "sold_out"
+            ]
+          },
+          "description": "Filter by sale status. Array form or comma-separated; unknown values are ignored. With this filter the status decides which inventories are listed: sold_out and off_sale return inventories the unfiltered list leaves out (the unfiltered list only returns inventories with a product that can be bought now). Inventories without any public product stay out of every status. Example: ?filter[sale_status][]=on_sale&filter[sale_status][]=sold_out",
+          "required": false
+        },
+        {
+          "name": "filter[privacy]",
+          "in": "query",
+          "schema": {
+            "type": "string",
+            "enum": [
+              "all",
+              "private",
+              "public"
+            ],
+            "example": "public"
+          },
+          "description": "Filter by privacy. Defaults to public when omitted. Example: ?filter[privacy]=private",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "description": "Sort by field",
+          "example": "promoted",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "description": "Default: 1",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "description": "Default: 20",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "List of available inventories",
+        "tags": [
+          "Inventory"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "list of inventories": {
+                    "value": {
+                      "data": [
+                        {
+                          "id": "7b899b17-9100-4f10-9535-df666ffb8d7a",
+                          "type": "event_inventories",
+                          "attributes": {
+                            "internal_id": 2,
+                            "name": "Winter dance",
+                            "location_name": "Concert Hall",
+                            "ingress": "Error nesciunt *soluta.* Molestiae laboriosam est. Vero et velit.",
+                            "timezone": "America/New_York",
+                            "promoted": true,
+                            "tmp_ticketco_flow": false,
+                            "start_time": "2026-02-15T17:00:00.000-05:00",
+                            "remaining_amount": 1362,
+                            "sale_status": "on_sale",
+                            "affected_by_access_code": false
+                          },
+                          "links": {
+                            "self": "/inventory/v2/34167bad-37df-44f7-9044-97a1434e3b72/7b899b17-9100-4f10-9535-df666ffb8d7a",
+                            "thumbnail_image_url": "https://thumbnail_image.url.example",
+                            "background_image_url": "https://backgroiund_image.url.example",
+                            "video_url": "https://video.url.example",
+                            "public_url": "http://rbk.localhost:3000/no/nb/e/event-2",
+                            "purchase_url": "https://purchase.url.example"
+                          }
+                        },
+                        {
+                          "id": "426c117b-ab77-467b-9c33-95381ebf0a61",
+                          "type": "event_inventories",
+                          "attributes": {
+                            "internal_id": 1,
+                            "name": "Summer party",
+                            "location_name": "Concert Hall",
+                            "ingress": "Et odio *debitis.* Odit exercitationem aut. Aliquid nemo incidunt.",
+                            "timezone": "America/New_York",
+                            "promoted": false,
+                            "tmp_ticketco_flow": false,
+                            "start_time": "2026-02-15T17:00:00.000-05:00",
+                            "remaining_amount": 1362,
+                            "sale_status": "on_sale",
+                            "affected_by_access_code": false
+                          },
+                          "links": {
+                            "self": "/inventory/v2/34167bad-37df-44f7-9044-97a1434e3b72/426c117b-ab77-467b-9c33-95381ebf0a61",
+                            "thumbnail_image_url": "https://thumbnail_image.url.example",
+                            "background_image_url": "https://backgroiund_image.url.example",
+                            "video_url": "https://video.url.example",
+                            "public_url": "http://rbk.localhost:3000/no/nb/e/event-1",
+                            "purchase_url": "https://purchase.url.example"
+                          }
+                        }
+                      ],
+                      "meta": {
+                        "total": 2
+                      },
+                      "links": {
+                        "self": "/inventory/v2/34167bad-37df-44f7-9044-97a1434e3b72?filter%5Btype%5D%5B%5D=Event&filter%5Btags%5D%5B%5D=vip&sort=promoted",
+                        "next": "/inventory/v2/34167bad-37df-44f7-9044-97a1434e3b72?page=2&per_page=20&filter[tags][]=vip&filter[type][]=Event&sort=promoted"
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/events_inventories"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "9b53ad95-02c9-4a64-8b5f-aa1205e02ff1",
+                      "type": "event_inventories",
+                      "attributes": {
+                        "internal_id": 440,
+                        "name": "Summer party",
+                        "location_name": "Concert Hall",
+                        "ingress": "Laboriosam dolor sint. Veritatis accusantium repellat. ~Et~ molestiae harum.",
+                        "timezone": "America/New_York",
+                        "promoted": false,
+                        "tmp_ticketco_flow": false,
+                        "start_time": "2026-10-04T17:00:00.000-04:00",
+                        "remaining_amount": 400,
+                        "sale_status": "on_sale",
+                        "affected_by_access_code": true
+                      },
+                      "links": {
+                        "self": "/inventory/v2/fec2ba0c-a718-4380-8d03-19c62f14da10/9b53ad95-02c9-4a64-8b5f-aa1205e02ff1",
+                        "thumbnail_image_url": null,
+                        "background_image_url": null,
+                        "video_url": null,
+                        "public_url": "http://rbk.localhost:3000/no/nb/e/event-412",
+                        "purchase_url": null
+                      }
+                    },
+                    {
+                      "id": "6d79d9a1-51f6-4b71-9c8b-db5b90b099c5",
+                      "type": "event_inventories",
+                      "attributes": {
+                        "internal_id": 441,
+                        "name": "Winter dance",
+                        "location_name": "Concert Hall",
+                        "ingress": "_Error_ consequuntur reiciendis. Aut aut voluptatum. Quos quia voluptas.",
+                        "timezone": "America/New_York",
+                        "promoted": true,
+                        "tmp_ticketco_flow": false,
+                        "start_time": "2026-10-04T17:00:00.000-04:00",
+                        "remaining_amount": 400,
+                        "sale_status": "on_sale",
+                        "affected_by_access_code": false
+                      },
+                      "links": {
+                        "self": "/inventory/v2/fec2ba0c-a718-4380-8d03-19c62f14da10/6d79d9a1-51f6-4b71-9c8b-db5b90b099c5",
+                        "thumbnail_image_url": null,
+                        "background_image_url": null,
+                        "video_url": null,
+                        "public_url": "http://rbk.localhost:3000/no/nb/e/event-413",
+                        "purchase_url": null
+                      }
+                    },
+                    {
+                      "id": "29a1c976-a92e-47be-877f-50358edd86a4",
+                      "type": "event_inventories",
+                      "attributes": {
+                        "internal_id": 444,
+                        "name": "Event 273",
+                        "location_name": "Concert Hall",
+                        "ingress": "*Animi* voluptas dignissimos. Perspiciatis aspernatur vel. Enim ad amet.",
+                        "timezone": "America/New_York",
+                        "promoted": false,
+                        "tmp_ticketco_flow": false,
+                        "start_time": "2026-10-04T17:00:00.000-04:00",
+                        "remaining_amount": 400,
+                        "sale_status": "on_sale",
+                        "affected_by_access_code": false
+                      },
+                      "links": {
+                        "self": "/inventory/v2/fec2ba0c-a718-4380-8d03-19c62f14da10/29a1c976-a92e-47be-877f-50358edd86a4",
+                        "thumbnail_image_url": null,
+                        "background_image_url": null,
+                        "video_url": null,
+                        "public_url": "http://rbk.localhost:3000/no/nb/e/event-416",
+                        "purchase_url": null
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 3,
+                    "page": 1,
+                    "per_page": 20,
+                    "total_pages": 1
+                  },
+                  "links": {
+                    "self": "/inventory/v2/fec2ba0c-a718-4380-8d03-19c62f14da10?filter%5Btype%5D%5B%5D=Event&filter[availability]=onsale",
+                    "next": "/inventory/v2/fec2ba0c-a718-4380-8d03-19c62f14da10?filter[availability]=onsale&filter[type][]=Event&page=2&per_page=20"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inventory/v2/{account_id}/{inventory_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "description": "Account ID",
+          "require": true,
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "inventory_id",
+          "in": "path",
+          "description": "Inventory ID",
+          "require": true,
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "include",
+          "in": "query",
+          "required": false,
+          "description": "Comma-separated list of relationships to embed in the `included` section. Supported: `arena`, `arena.sections`.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Get Inventory details",
+        "tags": [
+          "Inventory"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful with arena sections included",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "inventory details": {
+                    "value": {
+                      "data": {
+                        "id": "80e9d461-b7cf-4b4c-ad48-9c1247f19e48",
+                        "type": "event_inventories",
+                        "attributes": {
+                          "internal_id": 1,
+                          "name": "Summer party",
+                          "ingress": "_Quia_ illo quibusdam. Commodi non aut. Dolores architecto aut.",
+                          "description": "Description",
+                          "location": {
+                            "name": "Concert Hall",
+                            "street_address": "Munkedamsveien 14",
+                            "latitude": "25.705079",
+                            "longitude": "-80.261733"
+                          },
+                          "territory": "no",
+                          "timezone": "America/New_York",
+                          "starts_at": "2026-02-15T17:00:00-05:00",
+                          "ends_at": "2026-02-22T16:59:59-05:00",
+                          "authentication_required": false,
+                          "affected_by_access_code": true,
+                          "remaining_amount": 400,
+                          "sale_status": "on_sale"
+                        },
+                        "links": {
+                          "self": "/inventory/v2/284784b1-4456-4233-bca1-7d97e9fbb540/80e9d461-b7cf-4b4c-ad48-9c1247f19e48",
+                          "image_url": "http://localhost:3000/images/defaults/default_event_image.png"
+                        }
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/events_inventory"
+                },
+                "example": {
+                  "data": {
+                    "id": "d9467c16-7cfa-44d8-a11c-b6d211d9562c",
+                    "type": "event_inventories",
+                    "attributes": {
+                      "internal_id": 470,
+                      "name": "Summer party",
+                      "ingress": "Et illum ipsam. Deserunt temporibus rem. Quia **vitae** est.",
+                      "description": "Description",
+                      "location": {
+                        "name": "Concert Hall",
+                        "street_address": "Munkedamsveien 14",
+                        "latitude": "25.705079",
+                        "longitude": "-80.261733"
+                      },
+                      "territory": "no",
+                      "timezone": "America/New_York",
+                      "starts_at": "2026-10-04T17:00:00-04:00",
+                      "ends_at": "2026-10-11T16:59:59-04:00",
+                      "authentication_required": false,
+                      "affected_by_access_code": true,
+                      "remaining_amount": 0,
+                      "sale_status": "sold_out"
+                    },
+                    "relationships": {
+                      "arena": {
+                        "data": {
+                          "id": "71dfed0a-cf3e-4ea6-a0bc-a98c2547b8ad",
+                          "type": "arena"
+                        },
+                        "links": {
+                          "related": "/arenas/v1/ecd79535-1100-4689-9d73-ec9831cb82ba/71dfed0a-cf3e-4ea6-a0bc-a98c2547b8ad"
+                        }
+                      }
+                    },
+                    "links": {
+                      "self": "/inventory/v2/ecd79535-1100-4689-9d73-ec9831cb82ba/d9467c16-7cfa-44d8-a11c-b6d211d9562c",
+                      "image_url": "http://localhost:3000/images/defaults/default_event_image.png",
+                      "arena_url": "/arenas/v1/ecd79535-1100-4689-9d73-ec9831cb82ba/71dfed0a-cf3e-4ea6-a0bc-a98c2547b8ad"
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "b12f4c95-f9d0-449f-9633-efe6d6b9cb58",
+                      "type": "section",
+                      "attributes": {
+                        "internal_id": "10",
+                        "name": "Front Row",
+                        "seated": false,
+                        "entrance": null,
+                        "amount": 0,
+                        "locked": 0,
+                        "available": 0
+                      },
+                      "relationships": {
+                        "arena": {
+                          "data": {
+                            "id": "71dfed0a-cf3e-4ea6-a0bc-a98c2547b8ad",
+                            "type": "arena"
+                          },
+                          "links": {
+                            "related": "/arenas/v1/ecd79535-1100-4689-9d73-ec9831cb82ba/71dfed0a-cf3e-4ea6-a0bc-a98c2547b8ad"
+                          }
+                        }
+                      },
+                      "links": {
+                        "image_url": null,
+                        "video_url": null
+                      }
+                    },
+                    {
+                      "id": "71dfed0a-cf3e-4ea6-a0bc-a98c2547b8ad",
+                      "type": "arena",
+                      "attributes": {
+                        "name": "Section",
+                        "svg": ""
+                      },
+                      "relationships": {
+                        "event": {
+                          "data": {
+                            "id": "d9467c16-7cfa-44d8-a11c-b6d211d9562c",
+                            "type": "event"
+                          },
+                          "links": {
+                            "related": "/inventory/v2/ecd79535-1100-4689-9d73-ec9831cb82ba/d9467c16-7cfa-44d8-a11c-b6d211d9562c"
+                          }
+                        },
+                        "sections": {
+                          "data": [
+                            {
+                              "id": "b12f4c95-f9d0-449f-9633-efe6d6b9cb58",
+                              "type": "section"
+                            }
+                          ],
+                          "links": {
+                            "related": "/arenas/v2/ecd79535-1100-4689-9d73-ec9831cb82ba/71dfed0a-cf3e-4ea6-a0bc-a98c2547b8ad/sections"
+                          }
+                        }
+                      },
+                      "links": {
+                        "self": "/arenas/v1/ecd79535-1100-4689-9d73-ec9831cb82ba/71dfed0a-cf3e-4ea6-a0bc-a98c2547b8ad",
+                        "image_url": "/images/defaults/default_seating_arrangement_image.jpg"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "INVENTORY_1006",
+                      "title": "Inventory Not Found",
+                      "detail": "The specific inventory could not be found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "events_inventory": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "internal_id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "ingress": {
+                    "type": "string"
+                  },
+                  "location": {
+                    "type": "object"
+                  },
+                  "territory": {
+                    "type": "string"
+                  },
+                  "starts_at": {
+                    "type": "string"
+                  },
+                  "ends_at": {
+                    "type": "string"
+                  },
+                  "remaining_amount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "How many can still be bought through publicly available products. It is the smallest of three limits: the products' own sales limits, the capacity, and, for seated events, the free seats those products can sell. Products behind an access code or not sold on the web are not counted. Calculated on every request. For a DailyTimeSlotEvent this is the exact number over the slots that have not started; for a TimeSlotEvent (the template that holds the days) it is the capacity left over the slots of its remaining days, as on the list."
+                  },
+                  "sale_status": {
+                    "type": "string",
+                    "enum": [
+                      "upcoming",
+                      "on_sale",
+                      "sold_out",
+                      "off_sale"
+                    ],
+                    "description": "Sale state, calculated on every request: upcoming (no public sales window open yet), on_sale, sold_out (window open and remaining_amount is 0), off_sale (event ended or every public sales window closed)."
+                  }
+                },
+                "required": [
+                  "name",
+                  "description",
+                  "ingress",
+                  "location",
+                  "territory",
+                  "starts_at",
+                  "remaining_amount",
+                  "sale_status"
+                ]
+              },
+              "links": {
+                "type": "object",
+                "properties": {
+                  "self": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "image_url": {
+                    "type": "string"
+                  },
+                  "arena_url": {
+                    "type": "string",
+                    "format": "uri",
+                    "nullable": true
+                  }
+                }
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "arena": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "nullable": true
+                      },
+                      "links": {
+                        "type": "object",
+                        "properties": {
+                          "related": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "links"
+            ]
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "arena",
+                    "section"
+                  ]
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "svg": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "relationships": {
+                  "type": "object",
+                  "properties": {
+                    "sections": {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "section"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "type"
+                            ]
+                          }
+                        },
+                        "links": {
+                          "type": "object",
+                          "properties": {
+                            "related": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "event": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "links": {
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "events_inventories": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "location_name": {
+                      "type": "string"
+                    },
+                    "ingress": {
+                      "type": "string"
+                    },
+                    "start_time": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "promoted": {
+                      "type": "bool"
+                    },
+                    "internal_id": {
+                      "type": "integer"
+                    },
+                    "remaining_amount": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "How many can still be bought through publicly available products. It is the smallest of three limits: the products' own sales limits, the capacity, and, for seated events, the free seats those products can sell. Products behind an access code or not sold on the web are not counted. Calculated on every request. For time slot kinds (TimeSlotEvent, DailyTimeSlotEvent) the list shows the capacity left over the slots, started slots and hidden products included, the same figure the groups endpoint shows per slot; the single inventory endpoint gives the exact number."
+                    },
+                    "sale_status": {
+                      "type": "string",
+                      "enum": [
+                        "upcoming",
+                        "on_sale",
+                        "sold_out",
+                        "off_sale"
+                      ],
+                      "description": "Sale state, calculated on every request: upcoming (no public sales window open yet), on_sale, sold_out (window open and remaining_amount is 0), off_sale (event ended or every public sales window closed)."
+                    },
+                    "affected_by_access_code": {
+                      "type": "boolean",
+                      "nullable": true,
+                      "description": "True when any product of this inventory needs an access code; together with sold_out it means public stock is gone while presale stock exists. Null for time slot kinds (TimeSlotEvent, DailyTimeSlotEvent), where it is not computed."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "location_name",
+                    "ingress",
+                    "promoted",
+                    "remaining_amount",
+                    "sale_status",
+                    "affected_by_access_code"
+                  ]
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "self": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "background_image_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "video_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "thumbnail_image_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "purchase_url": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "public_url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes",
+              "links"
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "integer"
+              },
+              "per_page": {
+                "type": "integer"
+              },
+              "total_pages": {
+                "type": "integer"
+              },
+              "total_count": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              },
+              "prev": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      }
+    }
+  }
+}

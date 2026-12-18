@@ -1,0 +1,1862 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Gift Cards",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/gift_cards/v1/{account_id}/lookups": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Look up a gift card by ref_number",
+        "tags": [
+          "Gift Cards"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "include[]",
+            "in": "query",
+            "required": false,
+            "description": "Related resources to include: product, event. Unknown values are ignored.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "q000000000000002",
+                    "type": "gift_cards",
+                    "attributes": {
+                      "kind": "gift_card",
+                      "currency": "NOK",
+                      "valid_from": "2026-09-28T12:25:34.305Z",
+                      "valid_to": "2026-12-28T12:25:34.305Z",
+                      "account_id": "cf528494-e6d9-46a9-bfeb-ac7f9844a558",
+                      "covers_item_type_ids": [],
+                      "masked_ref_number": "****-wkxy",
+                      "balance": 200,
+                      "available_balance": 200
+                    },
+                    "relationships": {
+                      "product": {
+                        "data": {
+                          "id": "2bad18c8-7c04-437e-900d-fe792222ffe6",
+                          "type": "products"
+                        }
+                      },
+                      "event": {}
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "2bad18c8-7c04-437e-900d-fe792222ffe6",
+                      "type": "products",
+                      "attributes": {
+                        "title": "Ticket type 2",
+                        "kind": "gift_card",
+                        "currency": "NOK",
+                        "description": "Ticket description"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/gift_card"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "GIFT_CARD_1006",
+                      "title": "Missing required parameter",
+                      "detail": "The ref_number parameter must be a string."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "GIFT_CARD_1005",
+                      "title": "Cross-account access denied",
+                      "detail": "The gift card does not belong to this account."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "GIFT_CARD_1002",
+                      "title": "Gift Card Not Valid",
+                      "detail": "This gift card is expired. Did you use the right reference code?"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "gift_card_lookups"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "ref_number": {
+                            "type": "string",
+                            "description": "The reference number of the gift card"
+                          }
+                        },
+                        "required": [
+                          "ref_number"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "attributes"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "Look up a gift card by ref_number",
+                  "value": {
+                    "data": {
+                      "type": "gift_card_lookups",
+                      "attributes": {
+                        "ref_number": "hwkxy"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gift_cards/v1/{account_id}/{id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Gift card UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Fetch a gift card by id",
+        "tags": [
+          "Gift Cards"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "include[]",
+            "in": "query",
+            "required": false,
+            "description": "Related resources to include: product, event.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "q000000000000011",
+                    "type": "gift_cards",
+                    "attributes": {
+                      "kind": "gift_card",
+                      "currency": "NOK",
+                      "valid_from": "2026-09-28T12:25:35.141Z",
+                      "valid_to": "2026-12-28T12:25:35.141Z",
+                      "account_id": "a5af28d9-d223-4eef-8a7a-30575cd626d9",
+                      "covers_item_type_ids": [],
+                      "masked_ref_number": "****-wkxy",
+                      "balance": 200,
+                      "available_balance": 200
+                    },
+                    "relationships": {
+                      "product": {},
+                      "event": {}
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/gift_card"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "GIFT_CARD_1005",
+                      "title": "Cross-account access denied",
+                      "detail": "The gift card does not belong to this account."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "GIFT_CARD_1001",
+                      "title": "Gift Card Not Found",
+                      "detail": "Gift card does not exist or is not valid."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gift_cards/v1/{account_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "summary": "List balance items (gift cards / vouchers / click cards)",
+        "tags": [
+          "Gift cards"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bearer [token]"
+          },
+          {
+            "name": "profile_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Scope to one profile (buyer view). Omit for the admin account-wide view."
+          },
+          {
+            "name": "emails[]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Buyer emails (unlinked-order matching)"
+          },
+          {
+            "name": "phones[]",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Buyer phones (unlinked-order matching)"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scoped by email (service caller)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "q000000000000034",
+                      "type": "gift_cards",
+                      "attributes": {
+                        "kind": "gift_card",
+                        "currency": "NOK",
+                        "valid_from": "2026-09-28T12:25:37.136Z",
+                        "valid_to": "2026-09-29T12:25:37.154Z",
+                        "account_id": "3a3b0611-8f25-4b85-8006-a5e147dd5198",
+                        "covers_item_type_ids": [],
+                        "masked_ref_number": "****-wxyz",
+                        "balance": 200,
+                        "available_balance": 200
+                      },
+                      "relationships": {
+                        "product": {},
+                        "event": {}
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 1
+                  },
+                  "links": {
+                    "self": "/gift_cards/v1/3a3b0611-8f25-4b85-8006-a5e147dd5198?emails%5B%5D=buyer%40example.com",
+                    "next": "/gift_cards/v1/3a3b0611-8f25-4b85-8006-a5e147dd5198?emails[]=buyer%40example.com&page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string",
+                            "example": "gift_cards"
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string"
+                              },
+                              "currency": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "valid_from": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "valid_to": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "account_id": {
+                                "type": "string",
+                                "nullable": true
+                              },
+                              "covers_item_type_ids": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "masked_ref_number": {
+                                "type": "string",
+                                "nullable": true,
+                                "example": "****-wxyz"
+                              },
+                              "balance": {
+                                "type": "number"
+                              },
+                              "available_balance": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "meta": {
+                      "type": "object"
+                    },
+                    "links": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Non-User principal with account access cannot request the account-wide view",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gift_cards/v1/{account_id}/locks": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Create a lock on a gift card",
+        "tags": [
+          "Locks"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "format": "uuid",
+            "description": "Unique idempotency key for deduplication",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include[]",
+            "in": "query",
+            "required": false,
+            "description": "Related resources to include (e.g. gift_card)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "2e968ef3-b84f-4fd9-9d87-1c60c1b148f4",
+                    "type": "gift_card_locks",
+                    "attributes": {
+                      "status": "active",
+                      "kind": "gift_card",
+                      "currency": "NOK",
+                      "created_at": "2026-09-28T12:25:37.964Z",
+                      "updated_at": "2026-09-28T12:25:37.964Z",
+                      "amount": 200,
+                      "consumed_amount": 0
+                    },
+                    "relationships": {
+                      "gift_card": {
+                        "data": {
+                          "id": "q000000000000041",
+                          "type": "gift_cards"
+                        }
+                      }
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "q000000000000041",
+                      "type": "gift_cards",
+                      "attributes": {
+                        "kind": "gift_card",
+                        "currency": "NOK",
+                        "valid_from": "2026-09-28T12:25:37.834Z",
+                        "valid_to": "2026-12-28T12:25:37.834Z",
+                        "account_id": "73b36666-ffd8-4953-997f-027d67a02251",
+                        "covers_item_type_ids": [],
+                        "masked_ref_number": "****-wkxy",
+                        "balance": 200,
+                        "available_balance": 150
+                      },
+                      "relationships": {
+                        "product": {},
+                        "event": {}
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/gift_card_lock"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "GIFT_CARD_1007",
+                      "title": "Idempotency-Key missing",
+                      "detail": "The Idempotency-Key header is required."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "GIFT_CARD_1001",
+                      "title": "Gift Card Not Found",
+                      "detail": "Gift card does not exist or is not valid."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "409",
+                      "code": "GIFT_CARD_1008",
+                      "title": "Idempotency key reuse with different body",
+                      "detail": "An earlier request used this Idempotency-Key with a different request body."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "GIFT_CARD_1004",
+                      "title": "Amount must be positive",
+                      "detail": "The amount must be greater than zero."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ref_number": {
+                    "type": "string",
+                    "description": "The reference number of the gift card"
+                  },
+                  "amount": {
+                    "type": "number",
+                    "format": "float",
+                    "nullable": true,
+                    "description": "Amount to lock. Omit to lock the full available balance."
+                  }
+                },
+                "required": [
+                  "ref_number"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "Create a lock on a gift card",
+                  "value": {
+                    "ref_number": "hwkxy",
+                    "amount": 100
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Batch update lock amounts",
+        "tags": [
+          "Locks"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "include[]",
+            "in": "query",
+            "required": false,
+            "description": "Related resources to include (e.g. gift_card)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "9f8f61fc-19c7-4b50-b915-c62ba3177954",
+                      "type": "gift_card_locks",
+                      "attributes": {
+                        "status": "consumed",
+                        "kind": "gift_card",
+                        "currency": "NOK",
+                        "created_at": "2026-09-28T12:25:39.115Z",
+                        "updated_at": "2026-09-28T12:25:39.147Z",
+                        "amount": 60,
+                        "consumed_amount": 60
+                      },
+                      "relationships": {
+                        "gift_card": {}
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/gift_card_lock/properties/data"
+                      }
+                    },
+                    "included": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "GIFT_CARD_1012",
+                      "title": "Lock not active",
+                      "detail": "Lock f3c20ad2-9c69-4e01-a095-727390e5abc4 is released, not active.",
+                      "source": {
+                        "pointer": "/0/lock_id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "lock_id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "description": "UUID of the lock to update"
+                    },
+                    "amount": {
+                      "type": "number",
+                      "format": "float",
+                      "description": "New amount for the lock"
+                    }
+                  },
+                  "required": [
+                    "lock_id",
+                    "amount"
+                  ]
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Batch update lock amounts",
+                  "value": [
+                    {
+                      "lock_id": "9e0f892e-a744-40d2-8baf-52c2ca025723",
+                      "amount": 75
+                    },
+                    {
+                      "lock_id": "bf64c622-befd-4311-a44c-d1720f3e8429",
+                      "amount": 25
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gift_cards/v1/{account_id}/locks/release": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Release locks on gift cards",
+        "tags": [
+          "Locks"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "GIFT_CARD_1010",
+                      "title": "Lock has consumed amount",
+                      "detail": "Lock 3dcab45f-959a-41d8-8276-abd227ac4b34 has consumed_amount > 0; release rejected. Use PATCH to settle the lock to its consumed_amount instead of release."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lock_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "description": "UUIDs of locks to release"
+                  }
+                },
+                "required": [
+                  "lock_ids"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "Release locks on gift cards",
+                  "value": {
+                    "lock_ids": [
+                      "48e63a46-6bac-4f31-a2c1-ae38995415ba",
+                      "785f22e5-eac6-4416-baae-7d037ee9e954",
+                      "ca24c85c-7056-4ad6-93e7-b83ba0fd6792"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gift_cards/v1/{account_id}/{id}/locks": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Gift card UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Create a lock on a gift card by its uuid",
+        "tags": [
+          "Locks"
+        ],
+        "description": "Same semantics as POST /locks, but the card is identified by its uuid in the URL instead of a ref_number in the body. amount is optional (omit to lock the full available balance). Requires an Idempotency-Key.",
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "format": "uuid",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "include[]",
+            "in": "query",
+            "required": false,
+            "description": "Related resources to include (e.g. gift_card)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "ea88da92-5d2b-40a4-b439-ff0db63d5f97",
+                    "type": "gift_card_locks",
+                    "attributes": {
+                      "status": "active",
+                      "kind": "gift_card",
+                      "currency": "NOK",
+                      "created_at": "2026-09-28T12:25:40.575Z",
+                      "updated_at": "2026-09-28T12:25:40.575Z",
+                      "amount": 50,
+                      "consumed_amount": 0
+                    },
+                    "relationships": {
+                      "gift_card": {
+                        "data": {
+                          "id": "q000000000000070",
+                          "type": "gift_cards"
+                        }
+                      }
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "q000000000000070",
+                      "type": "gift_cards",
+                      "attributes": {
+                        "kind": "gift_card",
+                        "currency": "NOK",
+                        "valid_from": "2026-09-28T12:25:40.503Z",
+                        "valid_to": "2026-12-28T12:25:40.503Z",
+                        "account_id": "8740e6ca-7c3f-47c1-bc3e-9f208315e5c2",
+                        "covers_item_type_ids": [],
+                        "masked_ref_number": "****-wkxy",
+                        "balance": 200,
+                        "available_balance": 150
+                      },
+                      "relationships": {
+                        "product": {},
+                        "event": {}
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/gift_card_lock"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "400",
+                      "code": "GIFT_CARD_1007",
+                      "title": "Idempotency-Key missing",
+                      "detail": "The Idempotency-Key header is required."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "GIFT_CARD_1005",
+                      "title": "Cross-account access denied",
+                      "detail": "The gift card does not belong to this account."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "GIFT_CARD_1001",
+                      "title": "Gift Card Not Found",
+                      "detail": "Gift card does not exist or is not valid."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "gift_card_locks"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "amount": {
+                            "type": "number",
+                            "format": "float",
+                            "nullable": true,
+                            "description": "Amount to lock. Omit to lock the full available balance."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Create a lock on a gift card by its uuid",
+                  "value": {
+                    "data": {
+                      "type": "gift_card_locks",
+                      "attributes": {
+                        "amount": 100
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gift_cards/v1/{account_id}/locks/{lock_id}": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "required": true,
+          "description": "Account UUID",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "lock_id",
+          "in": "path",
+          "required": true,
+          "description": "Lock UUID",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "patch": {
+        "summary": "Adjust a single lock amount",
+        "tags": [
+          "Locks"
+        ],
+        "description": "Atomically updates one lock amount (SELECT ... FOR UPDATE on the card). amount must be > 0, >= consumed_amount, and <= available_balance + this lock; the lock must be active.",
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "include[]",
+            "in": "query",
+            "required": false,
+            "description": "Related resources to include (e.g. gift_card)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "59794305-9b52-4338-993f-3c06a904670c",
+                    "type": "gift_card_locks",
+                    "attributes": {
+                      "status": "active",
+                      "kind": "gift_card",
+                      "currency": "NOK",
+                      "created_at": "2026-09-28T12:25:41.239Z",
+                      "updated_at": "2026-09-28T12:25:41.283Z",
+                      "amount": 120,
+                      "consumed_amount": 0
+                    },
+                    "relationships": {
+                      "gift_card": {
+                        "data": {
+                          "id": "q000000000000076",
+                          "type": "gift_cards"
+                        }
+                      }
+                    }
+                  },
+                  "included": [
+                    {
+                      "id": "q000000000000076",
+                      "type": "gift_cards",
+                      "attributes": {
+                        "kind": "gift_card",
+                        "currency": "NOK",
+                        "valid_from": "2026-09-28T12:25:41.223Z",
+                        "valid_to": "2026-12-28T12:25:41.223Z",
+                        "account_id": "4aeecbb5-3115-424e-977a-9ec8793cb9f3",
+                        "covers_item_type_ids": [],
+                        "masked_ref_number": "****-wkxy",
+                        "balance": 200,
+                        "available_balance": 80
+                      },
+                      "relationships": {
+                        "product": {},
+                        "event": {}
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/gift_card_lock"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "GIFT_CARD_1005",
+                      "title": "Cross-account access denied",
+                      "detail": "One or more locks do not belong to this account."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "GIFT_CARD_1011",
+                      "title": "Lock not found",
+                      "detail": "Lock not-a-valid-uuid not found.",
+                      "source": {
+                        "pointer": "/data/id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "409",
+                      "code": "GIFT_CARD_1018",
+                      "title": "Resource id mismatch",
+                      "detail": "The data.id in the request body does not match the id in the URL.",
+                      "source": {
+                        "pointer": "/data/id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "GIFT_CARD_1012",
+                      "title": "Lock not active",
+                      "detail": "Lock 64eea645-5751-49cd-ba25-5963505d0a7c is released, not active.",
+                      "source": {
+                        "pointer": "/data/id"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "gift_card_locks"
+                      },
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "amount": {
+                            "type": "number",
+                            "format": "float"
+                          }
+                        },
+                        "required": [
+                          "amount"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Adjust a single lock amount",
+                  "value": {
+                    "data": {
+                      "type": "gift_card_locks",
+                      "id": "e966a80e-1a22-40f1-9852-b79f847e20ba",
+                      "attributes": {
+                        "amount": 150
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "gift_card_lock": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "gift_card_locks"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "number",
+                    "format": "float"
+                  },
+                  "consumed_amount": {
+                    "type": "number",
+                    "format": "float"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "consumed",
+                      "released"
+                    ]
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "gift_card",
+                      "click_card",
+                      "voucher"
+                    ]
+                  },
+                  "currency": {
+                    "type": "string",
+                    "example": "NOK"
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "gift_card": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "nullable": true
+          }
+        }
+      },
+      "gift_card": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "gift_cards"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "gift_card",
+                      "click_card",
+                      "voucher"
+                    ]
+                  },
+                  "currency": {
+                    "type": "string",
+                    "example": "NOK"
+                  },
+                  "balance": {
+                    "type": "number",
+                    "format": "float"
+                  },
+                  "available_balance": {
+                    "type": "number",
+                    "format": "float"
+                  },
+                  "valid_from": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  },
+                  "valid_to": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  },
+                  "account_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  },
+                  "covers_item_type_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "masked_ref_number": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "****-wxyz"
+                  }
+                }
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "product": {
+                    "type": "object"
+                  },
+                  "event": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "nullable": true
+          }
+        }
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "422"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., GIFT_CARD_1001).",
+            "example": "GIFT_CARD_1001"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Gift Card Not Found"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "Gift card does not exist or is not valid."
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,4983 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Core",
+    "version": "v1",
+    "description": ""
+  },
+  "paths": {
+    "/jsonapi/v1/authentication": {
+      "post": {
+        "summary": "Authenticate user - [moved to Authentications component]",
+        "description": "Authenticates a user with credentials and returns an access token.\n\n**Important Notes:**\n- Password must be base64 encoded\n- Supports both username and email authentication\n- Token never expires\n",
+        "deprecated": true,
+        "tags": [
+          "Authentications"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "4974e3a9-cb14-4f34-b89c-e8019f6b77cf",
+                    "type": "authentication",
+                    "attributes": {
+                      "access_token": "nm1CfQ6bvkvCNi5Bwy79qUGKF2HAK8WP87tm"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/authentication"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "username": {
+                            "type": "string",
+                            "description": "Allow username or email"
+                          },
+                          "password": {
+                            "type": "string",
+                            "description": "Password must be base64 encoded",
+                            "example": "cGFzc3dvcmQ="
+                          }
+                        },
+                        "required": [
+                          "username",
+                          "password"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Authenticate user - [moved to Authentications component]",
+                  "value": {
+                    "data": {
+                      "type": "authentication",
+                      "attributes": {
+                        "username": "username",
+                        "password": "***"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/authentications/v1/code": {
+      "post": {
+        "summary": "[] Logging into the validating application using an OTP code",
+        "tags": [
+          "Authentication"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Device is register",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "3d2dadb7-588e-4e73-9c10-cd8435a49515",
+                    "type": "device",
+                    "attributes": {
+                      "account_id": "1844fb17-44f7-4305-96f6-0794558d917c",
+                      "token": "9MmCssBXMUqEJgjoZu76sVDTyst9UCXoa2Kk",
+                      "expires_at": "2026-09-25T20:19:03"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/device_auth"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "AUTH_CODE_1001",
+                      "title": "Not Fount.",
+                      "detail": "Authentication code does not exist or invalid."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The specified device is already assigned and cannot be used again",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "DEVICE_1001",
+                      "title": "Device already in use",
+                      "detail": "The specified device is already assigned and cannot be used again."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "auth"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string",
+                            "example": "393977"
+                          },
+                          "device_uid": {
+                            "type": "string",
+                            "example": "tech-1"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "device_uid"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "[] Logging into the validating application using an OTP code",
+                  "value": {
+                    "data": {
+                      "type": "auth",
+                      "attributes": {
+                        "code": 628953,
+                        "device_uid": "tech-1"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/jsonapi/v1/authorizations": {
+      "get": {
+        "summary": "Authorizations - [moved to Authorizations component]",
+        "tags": [
+          "Authentication"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "fa673401-0770-4aa5-b932-bf8d0e6695d7",
+                      "type": "account",
+                      "attributes": {
+                        "identifier": "rbk",
+                        "name": "Organizer 3",
+                        "roles": [
+                          {
+                            "name": "manager",
+                            "description": "full access"
+                          }
+                        ],
+                        "color": {
+                          "dark_mode": {
+                            "background": "#FFFFFF",
+                            "text": "#000000"
+                          },
+                          "light_mode": {
+                            "background": "#010101",
+                            "text": "#FFFFFF"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/authorizations"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_uuid}/branding": {
+      "get": {
+        "summary": "Get current branding for an accont",
+        "tags": [
+          "Brandings"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "aafabcb1-56b5-4d72-b9bf-3967b2c2d2ad",
+                    "type": "branding",
+                    "attributes": {
+                      "name": "Main",
+                      "properties": {
+                        "test_property": "test"
+                      },
+                      "created_at": "2026-09-25T16:18:57.997Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/branding"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_uuid}/events": {
+      "get": {
+        "summary": "Events list",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "92fd3c65-8a7a-4c25-8da7-41ac396f748f",
+                      "type": "event",
+                      "attributes": {
+                        "title": "Event 1",
+                        "description": "Description",
+                        "start_at": "2026-09-26T16:18:58.383Z",
+                        "end_at": "2026-09-26T21:18:58.383Z",
+                        "opening_hours": []
+                      }
+                    },
+                    {
+                      "id": "43b49bd5-f765-460b-88e0-b01809bab5df",
+                      "type": "event",
+                      "attributes": {
+                        "title": "Event 2",
+                        "description": "Description",
+                        "start_at": "2026-09-26T16:18:58.421Z",
+                        "end_at": "2026-09-26T21:18:58.421Z",
+                        "opening_hours": []
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/jsonapi/v1/93ce2a2e-6c54-4150-aee5-55e79762728f/events",
+                    "next": "/jsonapi/v1/93ce2a2e-6c54-4150-aee5-55e79762728f/events?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/events"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_uuid}/events/{event_uuid}/ticket_types": {
+      "get": {
+        "summary": "TicketTypes list for an event",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Event UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "1",
+                      "type": "ticket_type",
+                      "attributes": {
+                        "title": "Golden fan",
+                        "type": "TicketType",
+                        "publish_at": "2026-09-25T10:18:00.000-04:00",
+                        "unpublish_at": "2026-09-25T14:18:00.000-04:00",
+                        "total_price": 20000,
+                        "vat": 0,
+                        "gross_sales": 0,
+                        "sold_amount": 0,
+                        "reserved": 0,
+                        "remaining_amount": 200,
+                        "external_managers": [
+                          {
+                            "name": "Joe",
+                            "email": "joe@who.is"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "2",
+                      "type": "ticket_type",
+                      "attributes": {
+                        "title": "Silver fan",
+                        "type": "TicketType",
+                        "publish_at": "2026-09-25T10:18:00.000-04:00",
+                        "unpublish_at": "2026-09-25T14:18:00.000-04:00",
+                        "total_price": 10000,
+                        "vat": 0,
+                        "gross_sales": 0,
+                        "sold_amount": 0,
+                        "reserved": 0,
+                        "remaining_amount": 200,
+                        "external_managers": []
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 2
+                  },
+                  "links": {
+                    "self": "/jsonapi/v1/50118e7c-bdaf-4ccb-a795-142d47d1de90/events/06cca839-ae85-4ea5-af8b-507a642f9cc4/ticket_types",
+                    "next": "/jsonapi/v1/50118e7c-bdaf-4ccb-a795-142d47d1de90/events/06cca839-ae85-4ea5-af8b-507a642f9cc4/ticket_types?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ticket_types"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_uuid}/events/{event_uuid}/tickets/usage": {
+      "get": {
+        "summary": "Get tickets usages",
+        "tags": [
+          "Events"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Event UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "description": "Date after which the tickets were used (format: YYYY-MM-DDTHH:MM:SSZ, YYYY-MM-DDTHH:MM:SS±HH:MM, url encoded)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [],
+                  "links": {
+                    "self": "http://localhost:3000/jsonapi/v1/0b76d695-ff94-4a62-b656-f4f036330f61/events/non-existing/tickets/usage?page=1&per_page=10"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/tickets_usage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/{account_id}/jobs_activities/{jobs_activity_id}": {
+      "get": {
+        "summary": "Get jobs activity status",
+        "tags": [
+          "Jobs activity"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jobs_activity_id",
+            "in": "path",
+            "required": true,
+            "description": "Jobs activity UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "e8d4165b-8b18-494c-897a-34b7b5039651",
+                    "type": "jobs_activity",
+                    "attributes": {
+                      "job_name": "Core::DummyWorker",
+                      "input_params": {
+                        "entity_id": 123456
+                      },
+                      "status": "created",
+                      "job_errors": null,
+                      "results": null,
+                      "progress": 0,
+                      "progress_status": null,
+                      "created_at": "2026-09-25T16:19:00+00:00",
+                      "updated_at": "2026-09-25T16:19:00+00:00"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/jobs_activity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/core/v1/{account_id}/jobs-activities/{jobs_activity_id}": {
+      "get": {
+        "summary": "Get jobs activity status",
+        "tags": [
+          "Jobs activity"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "jobs_activity_id",
+            "in": "path",
+            "required": true,
+            "description": "Jobs activity UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "d7504ed3-5b37-48a2-8d96-d03d23454318",
+                    "type": "jobs_activity",
+                    "attributes": {
+                      "job_name": "Core::DummyWorker",
+                      "input_params": {
+                        "entity_id": 123456
+                      },
+                      "status": "created",
+                      "job_errors": null,
+                      "results": null,
+                      "progress": 0,
+                      "progress_status": null,
+                      "created_at": "2026-09-25T16:19:00+00:00",
+                      "updated_at": "2026-09-25T16:19:00+00:00"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/jobs_activity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_uuid}/tickets/{ticket_uuid}": {
+      "get": {
+        "summary": "Get ticket details",
+        "tags": [
+          "Tickets"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticket_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Ticket UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "q000000000000015",
+                    "type": "ticket",
+                    "attributes": {
+                      "ref_number": "q0015",
+                      "item_type_id": 16,
+                      "item_type_title": "Silver fan",
+                      "buyer_id": null,
+                      "used": false,
+                      "entrance_name": null,
+                      "section_name": null,
+                      "row": null,
+                      "seat": null,
+                      "account_id": 44,
+                      "account_name": "Organizer 44",
+                      "event_id": 20,
+                      "event_name": "Event 20",
+                      "event_start_time": "2026-09-26T16:19:00+00:00",
+                      "order_id": 8,
+                      "buyer_name": null,
+                      "buyer_email": null,
+                      "holder_id": 50,
+                      "holder_name": "Ossie Hane",
+                      "holder_email": "ernest@pacocha-conn.example",
+                      "holder_phone": null,
+                      "created_at": "2026-09-25T16:19:00+00:00"
+                    }
+                  },
+                  "meta": {
+                    "actions": [
+                      {
+                        "action": "resend",
+                        "title": "Resend",
+                        "type": "normal",
+                        "request": {
+                          "url": "/tickets/api/v1/fc042c42-48f7-4f75-982b-a756a939c173/q000000000000015/distribute",
+                          "method": "PUT"
+                        },
+                        "default": true
+                      },
+                      {
+                        "action": "request_refund",
+                        "title": "Request Refund",
+                        "type": "normal",
+                        "request": {
+                          "url": "/jsonapi/v1/fc042c42-48f7-4f75-982b-a756a939c173/tickets/q000000000000015/request_refund",
+                          "method": "POST"
+                        },
+                        "default": false
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/ticket"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "Not found",
+                      "source": {
+                        "pointer": "ticket"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_uuid}/tickets/{ticket_uuid}/update-holder": {
+      "put": {
+        "summary": "Update ticket holder information",
+        "tags": [
+          "Tickets"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticket_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Ticket UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "q000000000000033",
+                    "type": "ticket",
+                    "attributes": {
+                      "ref_number": "q0033",
+                      "item_type_id": 63,
+                      "item_type_title": "Silver fan",
+                      "buyer_id": null,
+                      "used": false,
+                      "entrance_name": null,
+                      "section_name": null,
+                      "row": null,
+                      "seat": null,
+                      "account_id": 72,
+                      "account_name": "Organizer 36",
+                      "event_id": 70,
+                      "event_name": "Event 34",
+                      "event_start_time": "2026-11-28T14:47:43+00:00",
+                      "order_id": 62,
+                      "buyer_name": null,
+                      "buyer_email": null,
+                      "holder_id": 258,
+                      "holder_name": "Tara Holder",
+                      "holder_email": "test@mail.com",
+                      "holder_phone": "380634302166",
+                      "created_at": "2026-11-27T14:47:43+00:00"
+                    }
+                  },
+                  "meta": {
+                    "actions": [
+                      {
+                        "action": "resend",
+                        "title": "Resend",
+                        "type": "normal",
+                        "request": {
+                          "url": "/tickets/api/v1/3767a3d4-f7a8-4c1d-a865-d4a7beb222e2/q000000000000033/distribute",
+                          "method": "PUT"
+                        },
+                        "default": true
+                      },
+                      {
+                        "action": "request_refund",
+                        "title": "Request Refund",
+                        "type": "normal",
+                        "request": {
+                          "url": "/jsonapi/v1/3767a3d4-f7a8-4c1d-a865-d4a7beb222e2/tickets/q000000000000033/request_refund",
+                          "method": "POST"
+                        },
+                        "default": false
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ticket Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "TICKET_1002",
+                      "title": "Ticket Not Found.",
+                      "detail": "Ticket does not exist."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "TICKET_1011",
+                      "title": "Profile not found.",
+                      "detail": "Profile does not belong to the current organizer.",
+                      "source": {
+                        "pointer": "/data/attributes/profile_id"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "503",
+                      "code": "TICKET_1012",
+                      "title": "Profile service unavailable.",
+                      "detail": "The profile could not be verified right now. Try again later.",
+                      "source": {
+                        "pointer": "/data/attributes/profile_id"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "email": {
+                            "type": "string"
+                          },
+                          "first_name": {
+                            "type": "string"
+                          },
+                          "last_name": {
+                            "type": "string"
+                          },
+                          "phone": {
+                            "type": "string"
+                          },
+                          "profile_id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "description": "A core-profiles profile of this organizer. Send it alone: the holder's details are taken from the profile, and the ticket and its shadow/child tickets are linked to it. Requires core profiles to be enabled for the organizer."
+                          }
+                        },
+                        "description": "Either first_name, last_name and email or phone, or profile_id alone."
+                      }
+                    },
+                    "required": [
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "holder_details": {
+                  "summary": "Set the holder from details",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "first_name": "Kari",
+                        "last_name": "Nordmann",
+                        "email": "kari@example.com",
+                        "phone": "+4791234567"
+                      }
+                    }
+                  }
+                },
+                "holder_profile": {
+                  "summary": "Set the holder from one of the organizer's core-profiles profiles",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "profile_id": "8ca4c423-2c06-4e02-b56d-0fbd6ab85900"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/jsonapi/v1/{account_uuid}/tickets/{ticket_uuid}/request_refund": {
+      "post": {
+        "summary": "Request refund for a ticket",
+        "tags": [
+          "Tickets"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticket_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Ticket UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "type": "action"
+                  },
+                  "meta": {
+                    "code": 200
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ticket Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "Ticket not found."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "value": "request_refund",
+                        "description": "request_refund"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "release_seat": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "release_seat"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Request refund for a ticket",
+                  "value": {
+                    "data": {
+                      "attributes": {
+                        "release_seat": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/jsonapi/v1/{account_uuid}/upgrades/tickets/{ticket_uuid}": {
+      "get": {
+        "summary": "Get ticket details",
+        "tags": [
+          "Tickets"
+        ],
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticket_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Ticket UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "q000000000000041",
+                    "type": "short_ticket",
+                    "attributes": {
+                      "created_at": "2026-09-25T16:19:02+00:00",
+                      "ref_number": "q0041",
+                      "item_type_id": 29,
+                      "item_type_title": "Silver fan",
+                      "used": false,
+                      "entrance_name": null,
+                      "section_name": null,
+                      "row": null,
+                      "seat": null,
+                      "account_id": 57,
+                      "account_name": "Organizer 57",
+                      "event_id": 33,
+                      "event_uuid": "4bdef3f9-2d01-4de7-9c11-f43278ac818c",
+                      "event_name": "Event 33",
+                      "event_start_time": "2026-09-26T16:19:02+00:00",
+                      "order_id": 21
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/short_ticket"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/upgrades/tickets/{ticket_id}/upgrade_variants": {
+      "get": {
+        "summary": "Get upgrade details - [move to Tickets component]",
+        "tags": [
+          "Tickets"
+        ],
+        "deprecated": true,
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "description": "Ticket UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channel",
+            "in": "query",
+            "required": false,
+            "enum": [
+              "checkin",
+              "online",
+              "offers"
+            ],
+            "description": "Upgrade channel (default: checkin)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "1",
+                      "type": "upgrade_variants",
+                      "attributes": {
+                        "price": "10.0",
+                        "fee": "1.0",
+                        "vat": "3.0",
+                        "retail_price": "10.0",
+                        "item_type_id": 32,
+                        "target_item_type_id": 33,
+                        "upgrade_title": "Ticket type 1",
+                        "currency": "NOK",
+                        "is_available": true,
+                        "channel": "checkin"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/upgrade_variants"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_uuid}/users": {
+      "get": {
+        "summary": "Users list",
+        "tags": [
+          "Users"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_uuid",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "cid260925528647555",
+                      "type": "user",
+                      "attributes": {
+                        "first_name": "Alex",
+                        "last_name": "Test",
+                        "company_name": "iChar System",
+                        "email": "test@test.com",
+                        "phone": "380999999999",
+                        "street": "BA street",
+                        "city": "Oslo",
+                        "country": "Norway"
+                      }
+                    },
+                    {
+                      "id": "cid260925044267049",
+                      "type": "user",
+                      "attributes": {
+                        "first_name": "Alex",
+                        "last_name": "Test",
+                        "company_name": "iChar System",
+                        "email": "test@test.com",
+                        "phone": "380999999999",
+                        "street": "BA street",
+                        "city": "Oslo",
+                        "country": "Norway"
+                      }
+                    },
+                    {
+                      "id": "cid260925223177888",
+                      "type": "user",
+                      "attributes": {
+                        "first_name": "Alex",
+                        "last_name": "Test",
+                        "company_name": "iChar System",
+                        "email": "test@test.com",
+                        "phone": "380999999999",
+                        "street": "BA street",
+                        "city": "Oslo",
+                        "country": "Norway"
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 3
+                  },
+                  "links": {
+                    "self": "/jsonapi/v1/56485a52-0bdd-4669-8f2a-5e455b984594/users",
+                    "next": "/jsonapi/v1/56485a52-0bdd-4669-8f2a-5e455b984594/users?page=2&per_page=20"
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/users"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/admin/reservations": {
+      "get": {
+        "summary": "Reservations list",
+        "tags": [
+          "Reservations"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "organizer_id",
+            "in": "query",
+            "required": false,
+            "description": "Organizer id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "entity_id",
+            "in": "query",
+            "required": false,
+            "description": "Entity id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "item_type_id",
+            "in": "query",
+            "required": false,
+            "description": "Ticket type id id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reserved_by",
+            "in": "query",
+            "required": false,
+            "description": "Reserverd by used id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Page number, default 1",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "per_page",
+            "in": "query",
+            "required": false,
+            "description": "Reservations per page, default 20",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "0000000000000027",
+                      "type": "reservation",
+                      "attributes": {
+                        "manager_id": 2,
+                        "event_id": 40,
+                        "manager_email": null,
+                        "customer_email": null,
+                        "customer_full_name": null
+                      }
+                    }
+                  ],
+                  "meta": {
+                    "total": 1
+                  },
+                  "links": {
+                    "self": "/jsonapi/v1/admin/reservations?organizer_id=&entity_id=&item_type_id=36&reserved_by=",
+                    "next": "/jsonapi/v1/admin/reservations?entity_id=&item_type_id=36&organizer_id=&page=2&per_page=20&reserved_by="
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/admin/reservations"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden non admin users",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/season_pass/{season_pass_id}": {
+      "post": {
+        "summary": "Free event ticket from season pass",
+        "tags": [
+          "Season Pass"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "season_pass_id",
+            "in": "path",
+            "required": true,
+            "description": "Season Pass UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successfully free ticket from season pass",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "type": "action"
+                  },
+                  "meta": {
+                    "code": 200
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/season_pass_free_ticket"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "unsupported method",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "422",
+                      "code": "NOT_DEFINED",
+                      "title": "Not Defined",
+                      "detail": "The method is not found. Please, pass valid method."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "method": {
+                            "type": "string"
+                          },
+                          "tickets_uuids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "method",
+                          "tickets_uuids"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Free event ticket from season pass",
+                  "value": {
+                    "data": {
+                      "type": "ticket",
+                      "attributes": {
+                        "method": "free_ticket",
+                        "tickets_uuids": [
+                          "q000000000000054"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/subscriptions/notify": {
+      "post": {
+        "summary": "Notify subscriptions users - [moved to Subscriptions component]",
+        "tags": [
+          "Subscriptions"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "0a8d9179-b006-481b-95ac-903a2931bf46",
+                    "type": "subscription_notification",
+                    "attributes": {
+                      "success": true,
+                      "count": 2
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_notify"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "properties": {
+                          "ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "required": [
+                          "ids"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "attributes"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Notify subscriptions users - [moved to Subscriptions component]",
+                  "value": {
+                    "data": {
+                      "type": "subscription_notification",
+                      "attributes": {
+                        "ids": [
+                          1,
+                          2
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/subscriptions/stats": {
+      "get": {
+        "summary": "Show statistics",
+        "tags": [
+          "Subscriptions"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "c18f23a1-1eb9-4a28-a255-12f584b353c7",
+                    "type": "subscription_stats",
+                    "attributes": {
+                      "subscriber": {
+                        "current": 5,
+                        "prior": 0
+                      },
+                      "overdue": {
+                        "current": 1,
+                        "prior": 0
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscriptions_stats"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/subscriptions/{subscription_id}/action": {
+      "post": {
+        "summary": "Make an action to a subscription - [moved to Subscription component]",
+        "tags": [
+          "Subscriptions"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription id",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "21",
+                    "type": "subscription_action",
+                    "attributes": {
+                      "success": true,
+                      "error": null
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_action"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "action_type": {
+                        "type": "string",
+                        "description": "Action name [note, split]"
+                      },
+                      "note": {
+                        "type": "string",
+                        "description": "Note to add to subscription journal log. Required for action_type: note"
+                      },
+                      "item_id": {
+                        "type": "string",
+                        "description": "Note to add to subscription journal log. Required for action_type: split"
+                      }
+                    },
+                    "required": [
+                      "action_type"
+                    ]
+                  }
+                },
+                "required": [
+                  "data"
+                ]
+              },
+              "examples": {
+                "example": {
+                  "summary": "Make an action to a subscription - [moved to Subscription component]",
+                  "value": {
+                    "data": {
+                      "action_type": "note",
+                      "note": "test note"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/subscriptions/{subscription_id}/items": {
+      "get": {
+        "summary": "List items of subscription",
+        "tags": [
+          "Subscriptions"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subscription_id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription id",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "307",
+                      "type": "subscription_item",
+                      "attributes": {
+                        "ref_number": "q0277",
+                        "title": "Ticket type 477"
+                      }
+                    },
+                    {
+                      "id": "308",
+                      "type": "subscription_item",
+                      "attributes": {
+                        "ref_number": "q0278",
+                        "title": "Ticket type 477"
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscription_items"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/{account_id}/subscriptions/tiles": {
+      "get": {
+        "summary": "Show grouped tiles",
+        "tags": [
+          "Subscriptions"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "description": "Account UUID",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stubbed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "nullable": true,
+              "enum": [
+                true
+              ]
+            },
+            "description": "Stub data"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": [
+                    {
+                      "id": "8da10054-912a-4885-8852-0a13fe35cd59",
+                      "type": "subscription_tiles",
+                      "attributes": {
+                        "subscription_ids": [
+                          2,
+                          3,
+                          4
+                        ],
+                        "intensityLevel": 1,
+                        "stateOverview": {
+                          "state": "3 Subscription to retry",
+                          "title": "Temporary Insufficient funds or Payment was declined",
+                          "subtitle": "Opt for the Retry option to attempt processing once more."
+                        },
+                        "actions": [
+                          {
+                            "action": "notify",
+                            "title": "Notify",
+                            "type": "normal",
+                            "request": {
+                              "url": "http://www.example.com/jsonapi/v1/42c13600-3873-409d-8b5e-04b02c849a29/subscriptions/notify?account_uuid=42c13600-3873-409d-8b5e-04b02c849a29",
+                              "method": "POST"
+                            },
+                            "default": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "ff81bd6f-1a6b-4f55-ac48-71b0b36d2bd5",
+                      "type": "subscription_tiles",
+                      "attributes": {
+                        "subscription_ids": [
+                          5,
+                          6,
+                          7
+                        ],
+                        "intensityLevel": 2,
+                        "stateOverview": {
+                          "state": "4 Subscription to Renew Payment Method",
+                          "title": "Request to Update Payment Credentials",
+                          "subtitle": "We recommend to ask users to renew their credit card details"
+                        },
+                        "actions": [
+                          {
+                            "action": "notify",
+                            "title": "Notify",
+                            "type": "normal",
+                            "request": {
+                              "url": "http://www.example.com/jsonapi/v1/42c13600-3873-409d-8b5e-04b02c849a29/subscriptions/notify?account_uuid=42c13600-3873-409d-8b5e-04b02c849a29",
+                              "method": "POST"
+                            },
+                            "default": true
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "id": "b729af9f-4a39-4fdf-a0fe-245d7d2a7182",
+                      "type": "subscription_tiles",
+                      "attributes": {
+                        "subscription_ids": [
+                          1
+                        ],
+                        "intensityLevel": 0,
+                        "stateOverview": {
+                          "state": "1 Subscription overdue",
+                          "title": "Overdue Subscriptions Due to Transaction Failure",
+                          "subtitle": "Overdue subscriptions require immediate attention for resolution."
+                        },
+                        "actions": [
+                          {
+                            "action": "notify",
+                            "title": "Notify",
+                            "type": "normal",
+                            "request": {
+                              "url": "http://www.example.com/jsonapi/v1/42c13600-3873-409d-8b5e-04b02c849a29/subscriptions/notify?account_uuid=42c13600-3873-409d-8b5e-04b02c849a29",
+                              "method": "POST"
+                            },
+                            "default": true
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/subscriptions_tiles"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jsonapi/v1/profile": {
+      "get": {
+        "summary": "profile details - [moved to Users component]",
+        "tags": [
+          "Authentication"
+        ],
+        "deprecated": true,
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "69873134-697e-4d2a-ac99-01fef9aab358",
+                    "type": "profile",
+                    "attributes": {
+                      "username": "myusername",
+                      "first_name": "John",
+                      "last_name": "Doe",
+                      "email": "myrtice@mante.example",
+                      "phone": "1234567890"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/profile"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Authentication",
+      "description": "Get bearer token"
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://api.staging.ticketco.events",
+      "description": "[Gateway] Staging server"
+    },
+    {
+      "url": "https://api.ticketco.events",
+      "description": "[Gateway] Prod server"
+    },
+    {
+      "url": "https://api.demo.ticketco.events",
+      "description": "[Gateway] Demo server"
+    },
+    {
+      "url": "https://api.dev.ticketco.events",
+      "description": "[Gateway] Dev server"
+    },
+    {
+      "url": "https://dev-a.ticketco.events",
+      "description": "Dev-A server"
+    },
+    {
+      "url": "https://dev-b.ticketco.events",
+      "description": "Dev-B server"
+    },
+    {
+      "url": "https://dev-c.ticketco.events",
+      "description": "Dev-C server"
+    },
+    {
+      "url": "https://dev-e.ticketco.events",
+      "description": "Dev-E server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apiKeyAuth": {
+        "type": "apiKey",
+        "name": "X-API-KEY",
+        "in": "header"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "device_auth": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "example": "d65990d3-a76f-4cbf-9e41-2304e13dbf38"
+              },
+              "type": {
+                "type": "string",
+                "example": "validator"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "account_id": {
+                    "type": "string",
+                    "nullable": true,
+                    "example": "d65990d3-a74545f-4cbf-9e41-2304e13dbf38"
+                  },
+                  "token": {
+                    "type": "string",
+                    "example": "HfbRoX3NLjD7NFirdhhSRQ5RoKdjj4syXg6z"
+                  },
+                  "expires_at": {
+                    "type": "string",
+                    "example": "2026-07-29T12:24:52"
+                  }
+                },
+                "required": [
+                  "token",
+                  "expires_at"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "season_pass_free_ticket": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "meta": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "json_api_error_object": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "HTTP status specific code",
+            "example": "497"
+          },
+          "code": {
+            "type": "string",
+            "description": "A domain-specific error code (e.g., INVENTORY_101). Consumers should rely on this.",
+            "example": "INVENTORY_101"
+          },
+          "title": {
+            "type": "string",
+            "description": "A short, human-readable summary of the problem.",
+            "example": "Validation Failed"
+          },
+          "detail": {
+            "type": "string",
+            "description": "A human-readable explanation specific to this occurrence of the problem.",
+            "example": "The provided name has already been taken."
+          },
+          "source": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "pointer": {
+                "type": "string",
+                "format": "json-pointer",
+                "description": "A JSON Pointer [RFC6901] to the value in the request document that caused the error (e.g., \"/data/attributes/name\").",
+                "example": "/data/attributes/name"
+              },
+              "parameter": {
+                "type": "string",
+                "description": "A string indicating which URI query parameter caused the error.",
+                "example": "filter[name]"
+              },
+              "header": {
+                "type": "string",
+                "description": "A string indicating the name of a single request header which caused the error.",
+                "example": "X-Correlation-ID"
+              }
+            },
+            "description": "An object containing references to the source of the error."
+          },
+          "meta": {
+            "type": "object",
+            "nullable": true,
+            "description": "A meta object containing non-standard meta-information about the error.",
+            "example": {
+              "timestamp": "2025-05-20T12:30:00Z"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "code",
+          "title",
+          "detail"
+        ]
+      },
+      "json_api_error_response": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/json_api_error_object"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "authentication": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "access_token": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        }
+      },
+      "authorizations": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "identifier": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "color": {
+                      "type": "object",
+                      "properties": {
+                        "dark_mode": {
+                          "type": "object",
+                          "properties": {
+                            "background": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            }
+                          },
+                          "nullable": true
+                        },
+                        "light_mode": {
+                          "type": "object",
+                          "properties": {
+                            "background": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            }
+                          },
+                          "nullable": true
+                        }
+                      },
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "identifier",
+                    "name",
+                    "roles",
+                    "color"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          }
+        }
+      },
+      "profile": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "first_name": {
+                    "type": "string"
+                  },
+                  "last_name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "username",
+                  "first_name",
+                  "last_name",
+                  "email"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        }
+      },
+      "subscriptions_stats": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "subscriber": {
+                    "type": "object",
+                    "properties": {
+                      "current": {
+                        "type": "integer"
+                      },
+                      "prior": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "overdue": {
+                    "type": "object",
+                    "properties": {
+                      "current": {
+                        "type": "integer"
+                      },
+                      "prior": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        }
+      },
+      "subscriptions_tiles": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "subscription_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "intensityLevel": {
+                      "type": "integer"
+                    },
+                    "stateOverview": {
+                      "type": "object",
+                      "properties": {
+                        "state": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "subtitle": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "actions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "type": {
+                            "type": "string"
+                          },
+                          "request": {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": "string"
+                              },
+                              "method": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "default": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "subscription_ids",
+                    "intensityLevel",
+                    "stateOverview",
+                    "actions"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          }
+        }
+      },
+      "subscription_notify": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "success": {
+                    "type": "boolean"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "success",
+                  "count"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "subscription_items": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "ref_number": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ref_number",
+                    "title"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "subscription_action": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "success": {
+                    "type": "boolean"
+                  },
+                  "error": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "success"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "jobs_activity": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "job_name": {
+                    "type": "string"
+                  },
+                  "input_params": {
+                    "type": "object"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "created",
+                      "active",
+                      "success",
+                      "failed"
+                    ]
+                  },
+                  "job_errors": {
+                    "oneOf": [
+                      {
+                        "type": "array",
+                        "items": {}
+                      },
+                      {
+                        "type": "object"
+                      }
+                    ],
+                    "nullable": true,
+                    "description": "Set when status is failed. A reservation job gives a list of messages or of objects with a detail; an event copy gives an object with a message, or a list of them."
+                  },
+                  "results": {
+                    "type": "object",
+                    "nullable": true,
+                    "description": "Set when status is success."
+                  },
+                  "progress": {
+                    "type": "integer"
+                  },
+                  "progress_status": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "updated_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "job_name",
+                  "input_params",
+                  "status",
+                  "created_at",
+                  "updated_at"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        }
+      },
+      "events": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "start_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "opening_hours": {
+                      "type": "array",
+                      "description": "Saved opening hours in event local time, in saved order; [] when empty. An end earlier than the start closes next day; equal times do not imply rollover. ",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "label",
+                          "from"
+                        ],
+                        "properties": {
+                          "label": {
+                            "type": "string",
+                            "maxLength": 30
+                          },
+                          "from": {
+                            "type": "string",
+                            "example": "23:00"
+                          },
+                          "to": {
+                            "type": "string",
+                            "nullable": true,
+                            "example": "02:00"
+                          }
+                        }
+                      },
+                      "example": [
+                        {
+                          "label": "Doors",
+                          "from": "18:00",
+                          "to": null
+                        },
+                        {
+                          "label": "Bar",
+                          "from": "23:00",
+                          "to": "02:00"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "description",
+                    "start_at"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "ticket_types": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "total_price": {
+                      "type": "number",
+                      "format": "double"
+                    },
+                    "vat": {
+                      "type": "number",
+                      "format": "double"
+                    },
+                    "gross_sales": {
+                      "type": "number",
+                      "format": "double"
+                    },
+                    "sold_amount": {
+                      "type": "integer"
+                    },
+                    "reserved": {
+                      "type": "integer"
+                    },
+                    "remaining_amount": {
+                      "type": "integer"
+                    },
+                    "publish_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "unpublish_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "external_managers": {
+                      "type": "array",
+                      "items": {
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string",
+                            "format": "email"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "type"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "ticket": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "ref_number": {
+                    "type": "string"
+                  },
+                  "item_type_id": {
+                    "type": "integer"
+                  },
+                  "item_type_title": {
+                    "type": "string"
+                  },
+                  "buyer_id": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "used": {
+                    "type": "boolean"
+                  },
+                  "entrance_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "section_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "row": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "seat": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "account_id": {
+                    "type": "integer"
+                  },
+                  "account_name": {
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "type": "integer"
+                  },
+                  "event_name": {
+                    "type": "string"
+                  },
+                  "event_start_time": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "order_id": {
+                    "type": "integer"
+                  },
+                  "buyer_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "buyer_email": {
+                    "type": "string",
+                    "format": "email",
+                    "nullable": true
+                  },
+                  "holder_id": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "holder_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "holder_email": {
+                    "type": "string",
+                    "format": "email",
+                    "nullable": true
+                  },
+                  "holder_phone_number": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "created_at",
+                  "ref_number",
+                  "item_type_id",
+                  "item_type_title",
+                  "used",
+                  "entrance_name",
+                  "section_name",
+                  "row",
+                  "seat",
+                  "account_id",
+                  "account_name",
+                  "event_id",
+                  "event_name",
+                  "event_start_time",
+                  "order_id"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    },
+                    "request": {
+                      "type": "object",
+                      "properties": {
+                        "url": {
+                          "type": "string"
+                        },
+                        "method": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "url",
+                        "method"
+                      ]
+                    },
+                    "default": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "title",
+                    "request",
+                    "default",
+                    "type"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "short_ticket": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "ref_number": {
+                    "type": "string"
+                  },
+                  "item_type_id": {
+                    "type": "integer"
+                  },
+                  "item_type_title": {
+                    "type": "string"
+                  },
+                  "buyer_id": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "used": {
+                    "type": "boolean"
+                  },
+                  "entrance_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "section_name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "row": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "seat": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "account_id": {
+                    "type": "integer"
+                  },
+                  "account_name": {
+                    "type": "string"
+                  },
+                  "event_id": {
+                    "type": "integer"
+                  },
+                  "event_uuid": {
+                    "type": "string"
+                  },
+                  "event_name": {
+                    "type": "string"
+                  },
+                  "event_start_time": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "order_id": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "created_at",
+                  "ref_number",
+                  "item_type_id",
+                  "item_type_title",
+                  "used",
+                  "entrance_name",
+                  "section_name",
+                  "row",
+                  "seat",
+                  "account_id",
+                  "account_name",
+                  "event_id",
+                  "event_name",
+                  "event_start_time",
+                  "order_id"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        }
+      },
+      "upgrade_variants": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "price": {
+                      "type": "string"
+                    },
+                    "fee": {
+                      "type": "string"
+                    },
+                    "vat": {
+                      "type": "string"
+                    },
+                    "retail_price": {
+                      "type": "string"
+                    },
+                    "item_type_id": {
+                      "type": "integer"
+                    },
+                    "target_item_type_id": {
+                      "type": "integer"
+                    },
+                    "upgrade_title": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "channel": {
+                      "type": "string",
+                      "enum": [
+                        "checkin",
+                        "online",
+                        "offers"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "price",
+                    "fee",
+                    "vat",
+                    "retail_price",
+                    "item_type_id",
+                    "target_item_type_id",
+                    "channel"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          }
+        }
+      },
+      "users": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "first_name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "last_name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "company_name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "email": {
+                      "type": "string",
+                      "format": "email",
+                      "nullable": true
+                    },
+                    "phone": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "street": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "city": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "country": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "couponization": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "couponization"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "account_name": {
+                    "type": "string"
+                  },
+                  "event_title": {
+                    "type": "string"
+                  },
+                  "subdomain": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account_name",
+                  "event_title",
+                  "subdomain"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "season_tickets": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "first_name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "last_name": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "ticket_type": {
+                      "type": "string"
+                    },
+                    "section": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "seat": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "row": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ticket_type",
+                    "section",
+                    "seat",
+                    "row"
+                  ]
+                },
+                "links": {
+                  "type": "object",
+                  "properties": {
+                    "preview_pdf_url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "download_pdf_url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "preview_pdf_url",
+                    "download_pdf_url"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string",
+                "format": "uri"
+              },
+              "next": {
+                "type": "string",
+                "format": "uri"
+              },
+              "prev": {
+                "type": "string",
+                "format": "uri"
+              },
+              "preview_pdf_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "download_pdf_url": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "meta",
+          "links"
+        ]
+      },
+      "branding": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "properties": {
+                    "type": "object"
+                  },
+                  "created_at": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "admin": {
+        "reservations": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "attributes": {
+                    "type": "object",
+                    "properties": {
+                      "manager_id": {
+                        "type": "integer"
+                      },
+                      "event_id": {
+                        "type": "integer"
+                      },
+                      "manager_email": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "customer_email": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "customer_full_name": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "manager_id",
+                      "event_id"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "attributes"
+                ]
+              }
+            },
+            "meta": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "total"
+              ]
+            },
+            "links": {
+              "type": "object",
+              "properties": {
+                "self": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "next": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "prev": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "self"
+              ]
+            }
+          },
+          "required": [
+            "data",
+            "meta",
+            "links"
+          ]
+        }
+      },
+      "tickets": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "event_uuid": {
+                      "type": "string"
+                    },
+                    "event_title": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "start_at": {
+                      "type": "string"
+                    },
+                    "location_name": {
+                      "type": "string"
+                    },
+                    "street_address": {
+                      "type": "string"
+                    },
+                    "event_type": {
+                      "type": "string"
+                    },
+                    "item_type_title": {
+                      "type": "string"
+                    },
+                    "item_type_type": {
+                      "type": "string"
+                    },
+                    "section": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "row": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "seat": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              }
+            }
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "next": {
+                "type": "string"
+              },
+              "prev": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "tickets_usage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ticket_usage"
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "properties": {
+            "self": {
+              "type": "string"
+            },
+            "next": {
+              "type": "string"
+            },
+            "prev": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ticket_usage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "item_id": {
+                    "type": "integer"
+                  },
+                  "uuid": {
+                    "type": "string"
+                  },
+                  "ref_number": {
+                    "type": "string"
+                  },
+                  "user_name": {
+                    "type": "string"
+                  },
+                  "user_email": {
+                    "type": "string"
+                  },
+                  "department_id": {
+                    "type": "integer"
+                  },
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "used_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "async_response": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "jobs_activity_uuid": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "jobs_activity_uuid"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "attributes"
+            ]
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "data",
+          "links"
+        ]
+      }
+    }
+  }
+}
