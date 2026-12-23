@@ -187,7 +187,7 @@
     "output": "reservations_v1.json",
     "title": "Reservations",
     "openapi": "3.0.1",
-    "paths": 9
+    "paths": 10
   },
   {
     "name": "Search",

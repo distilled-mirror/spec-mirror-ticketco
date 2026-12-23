@@ -57,10 +57,10 @@
                       "inventory_item_id_mapping": null,
                       "items": [
                         {
-                          "inventory_id": "274a7fbd-8e07-4343-9b3f-ad17a9ccfa09",
+                          "inventory_id": "14a4c318-5f67-4d52-ba4e-2533bb000b18",
                           "arena_id": null,
                           "product_id": 6,
-                          "product_alt_id": "031942f0-3288-4fda-831a-0a124b5c792f",
+                          "product_alt_id": "caff594b-d8dc-43fa-9d24-e60d383a86bc",
                           "product_type": "ticket",
                           "ticket_personalization": "off",
                           "details": {
@@ -73,10 +73,11 @@
                             "seats_details": [],
                             "event_details": {
                               "event_name": "Event 2",
-                              "event_start_time": "08:37",
-                              "event_end_time": "12:00",
-                              "event_date": "2026-12-08",
-                              "event_timezone": "America/New_York"
+                              "event_start_time": "15:31",
+                              "event_end_time": "05:56",
+                              "event_date": "2026-12-22",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": false
                             }
                           },
                           "quantity": 1,
@@ -108,7 +109,7 @@
                       "payment": null
                     },
                     "links": {
-                      "self": "/reservations/v1/9566906b-24eb-405f-80df-bc3b3e01300e/0000000000000002"
+                      "self": "/reservations/v1/cf9da5ea-cf07-4385-b97b-900f4da240eb/0000000000000002"
                     }
                   }
                 },
@@ -218,7 +219,7 @@
                   "value": {
                     "data": {
                       "attributes": {
-                        "expires_at": "2026-12-09T16:28:51Z"
+                        "expires_at": "2026-12-23T13:22:30Z"
                       }
                     }
                   }
@@ -284,7 +285,7 @@
                       "jobs_activity_uuid": "34f80d73-caa9-47d4-bb98-5d8081dd75e4"
                     },
                     "links": {
-                      "self": "/api/v1/6723c14e-82fc-49d5-8789-015b5807a57c/jobs_activities/34f80d73-caa9-47d4-bb98-5d8081dd75e4"
+                      "self": "/api/v1/80643177-47f5-41cd-9f59-44dd64b1fe12/jobs_activities/34f80d73-caa9-47d4-bb98-5d8081dd75e4"
                     }
                   }
                 }
@@ -558,7 +559,7 @@
               "application/json": {
                 "example": {
                   "data": {
-                    "id": "0712dVcpAzCqAvs1lC-LM6N5Ew",
+                    "id": "21126Ed2arYv7N2hEkqSUVKbgw",
                     "type": "reservation",
                     "attributes": {
                       "status": "completed",
@@ -570,24 +571,24 @@
                       "inventory_item_id_mapping": null,
                       "items": [
                         {
-                          "inventory_id": "10ea8c4c-1f01-422d-a0d5-528dd38c23ea",
-                          "arena_id": "9f7c3e60-bbdc-4c54-ba31-771a1007713e",
+                          "inventory_id": "f2e512cf-9629-4a0e-aa27-af3e8e96e79a",
+                          "arena_id": "e893ba44-a8e1-4b77-b6e3-0916385dca37",
                           "product_id": 42,
-                          "product_alt_id": "72abee98-621f-4b65-a24e-58eacd72a36f",
+                          "product_alt_id": "412e2bff-28de-44a6-a2b5-65af115ae371",
                           "product_type": "ticket",
                           "ticket_personalization": "off",
                           "details": {
                             "name": "Presale ticket",
                             "description": "Ticket description",
                             "inventory_item_ids": [
-                              "0712376655577544"
+                              "2112245541001543"
                             ],
                             "holders": [],
                             "seats_details": [
                               {
-                                "inventory_item_id": "0712376655577544",
+                                "inventory_item_id": "2112245541001543",
                                 "section_id": 4,
-                                "section_uuid": "7f45a978-c860-4968-95fb-f9d04bc007fd",
+                                "section_uuid": "6e69a165-a885-4ce7-9fdc-fbf2e61317f2",
                                 "section_name": "North A",
                                 "row": "1",
                                 "seat": "1",
@@ -597,17 +598,18 @@
                             ],
                             "event_details": {
                               "event_name": "Cup final",
-                              "event_start_time": "2027-02-07T11:28:53.990-05:00",
-                              "event_end_time": "2027-02-07T14:28:53.990-05:00",
-                              "event_date": "2027-02-07",
-                              "event_timezone": "America/New_York"
+                              "event_start_time": "2027-02-21T08:22:33.020-05:00",
+                              "event_end_time": "2027-02-21T11:22:33.020-05:00",
+                              "event_date": "2027-02-21",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": false
                             }
                           },
                           "quantity": 1,
                           "total": 450,
                           "discount": 100,
                           "offer_discount": {
-                            "offer_id": "6e1d6b26-b529-43d7-b747-c4b0f14fdc30",
+                            "offer_id": "4d8bc141-1e5c-48bd-9127-c8ac1ce51612",
                             "title": "Cup final presale",
                             "unit_amount": 100,
                             "unit_offer_price": 350
@@ -628,7 +630,7 @@
                         }
                       ],
                       "buyer": {
-                        "profile_id": "1127a6cc-06c2-4b13-af08-36512fc0032e",
+                        "profile_id": "2ac45dc6-ffed-41a7-bc4f-c59e9d6b3e00",
                         "first_name": null,
                         "last_name": null,
                         "email": null,
@@ -637,7 +639,7 @@
                       "payment": null
                     },
                     "links": {
-                      "self": "/reservations/v1/2dedc7fe-ffa4-43b5-9bb5-a7858f847ebb/0712dVcpAzCqAvs1lC-LM6N5Ew"
+                      "self": "/reservations/v1/e832fb48-2381-425a-877f-768f6bcb6215/21126Ed2arYv7N2hEkqSUVKbgw"
                     }
                   }
                 },
@@ -693,7 +695,8 @@
                                   "event_start_time": "2026-10-05T18:00:00.000+02:00",
                                   "event_end_time": "2026-10-05T22:00:00.000+02:00",
                                   "event_date": "2026-10-05",
-                                  "event_timezone": "Europe/Oslo"
+                                  "event_timezone": "Europe/Oslo",
+                                  "marketing_consent": false
                                 }
                               },
                               "quantity": 2,
@@ -727,7 +730,8 @@
                                   "event_start_time": "2026-09-16T00:00:00.000+02:00",
                                   "event_end_time": "2126-09-16T00:00:00.000+02:00",
                                   "event_date": "2026-09-16",
-                                  "event_timezone": "Europe/Oslo"
+                                  "event_timezone": "Europe/Oslo",
+                                  "marketing_consent": false
                                 }
                               },
                               "quantity": 1,
@@ -823,7 +827,8 @@
                                   "event_start_time": "2026-10-05T18:00:00.000+02:00",
                                   "event_end_time": "2026-10-05T22:00:00.000+02:00",
                                   "event_date": "2026-10-05",
-                                  "event_timezone": "Europe/Oslo"
+                                  "event_timezone": "Europe/Oslo",
+                                  "marketing_consent": false
                                 }
                               },
                               "quantity": 2,
@@ -995,7 +1000,7 @@
               "application/json": {
                 "example": {
                   "data": {
-                    "id": "0712lcArrTXminGS5IBY8_e6jQ",
+                    "id": "21122gvvXiHJgW3gEdGRWVcM-g",
                     "type": "reservation",
                     "attributes": {
                       "status": "completed",
@@ -1007,24 +1012,24 @@
                       "inventory_item_id_mapping": null,
                       "items": [
                         {
-                          "inventory_id": "dd0bcc98-cb7a-4223-8deb-53099a49ddd2",
-                          "arena_id": "69e2a761-edeb-44c1-9d8e-8bc4348bafb9",
+                          "inventory_id": "f242e670-b907-46ab-80fd-705696cc47ae",
+                          "arena_id": "d9807c32-5d59-4393-afec-c125f857f2d7",
                           "product_id": 59,
-                          "product_alt_id": "134c7b97-4f9c-49b7-9d02-5d35ab34bc4e",
+                          "product_alt_id": "2243cf31-5c34-4c3b-8a4f-2be9f6f2c99e",
                           "product_type": "ticket",
                           "ticket_personalization": "off",
                           "details": {
                             "name": "Presale ticket",
                             "description": "Ticket description",
                             "inventory_item_ids": [
-                              "0712011654250209"
+                              "2112396537031314"
                             ],
                             "holders": [],
                             "seats_details": [
                               {
-                                "inventory_item_id": "0712011654250209",
+                                "inventory_item_id": "2112396537031314",
                                 "section_id": 8,
-                                "section_uuid": "ebee324f-842c-405f-b056-7cf1807c2e9d",
+                                "section_uuid": "09579ecf-021e-471b-a275-bb0e7a816807",
                                 "section_name": "North A",
                                 "row": "1",
                                 "seat": "1",
@@ -1034,17 +1039,18 @@
                             ],
                             "event_details": {
                               "event_name": "Cup final",
-                              "event_start_time": "2027-02-07T11:28:55.356-05:00",
-                              "event_end_time": "2027-02-07T14:28:55.356-05:00",
-                              "event_date": "2027-02-07",
-                              "event_timezone": "America/New_York"
+                              "event_start_time": "2027-02-21T08:22:34.583-05:00",
+                              "event_end_time": "2027-02-21T11:22:34.583-05:00",
+                              "event_date": "2027-02-21",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": false
                             }
                           },
                           "quantity": 1,
                           "total": 450,
                           "discount": 100,
                           "offer_discount": {
-                            "offer_id": "9fa127f9-5098-4d08-b877-c60726d0fbed",
+                            "offer_id": "481b7b09-0dc8-4f1f-aff8-64c1ff607fbf",
                             "title": "Cup final presale",
                             "unit_amount": 100,
                             "unit_offer_price": 350
@@ -1058,33 +1064,34 @@
                           "unit_fee_vat_percent": 0
                         },
                         {
-                          "inventory_id": "dd0bcc98-cb7a-4223-8deb-53099a49ddd2",
-                          "arena_id": "69e2a761-edeb-44c1-9d8e-8bc4348bafb9",
+                          "inventory_id": "f242e670-b907-46ab-80fd-705696cc47ae",
+                          "arena_id": "d9807c32-5d59-4393-afec-c125f857f2d7",
                           "product_id": 58,
-                          "product_alt_id": "09baa6c2-4022-44cd-8620-e5432cc4a096",
+                          "product_alt_id": "8fbad90c-9f6e-4e44-946e-3134c7113f1a",
                           "product_type": "ticket",
                           "ticket_personalization": "off",
                           "details": {
                             "name": "Parking",
                             "description": "Ticket description",
                             "inventory_item_ids": [
-                              "0712427282045053"
+                              "2112986146409997"
                             ],
                             "holders": [],
                             "seats_details": [],
                             "event_details": {
                               "event_name": "Cup final",
-                              "event_start_time": "2027-02-07T11:28:55.356-05:00",
-                              "event_end_time": "2027-02-07T14:28:55.356-05:00",
-                              "event_date": "2027-02-07",
-                              "event_timezone": "America/New_York"
+                              "event_start_time": "2027-02-21T08:22:34.583-05:00",
+                              "event_end_time": "2027-02-21T11:22:34.583-05:00",
+                              "event_date": "2027-02-21",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": false
                             }
                           },
                           "quantity": 1,
                           "total": 100,
                           "discount": 50,
                           "offer_discount": {
-                            "offer_id": "9fa127f9-5098-4d08-b877-c60726d0fbed",
+                            "offer_id": "481b7b09-0dc8-4f1f-aff8-64c1ff607fbf",
                             "title": "Cup final presale",
                             "unit_amount": 50,
                             "unit_offer_price": 50
@@ -1105,7 +1112,7 @@
                         }
                       ],
                       "buyer": {
-                        "profile_id": "599b4515-9dea-44ef-a68c-987552aaa525",
+                        "profile_id": "09a18843-8e0f-447b-bfb8-2b6d258c319d",
                         "first_name": null,
                         "last_name": null,
                         "email": null,
@@ -1114,7 +1121,7 @@
                       "payment": null
                     },
                     "links": {
-                      "self": "/reservations/v1/8bc3980c-f357-43d0-af0e-0d3a199e15a7/0712lcArrTXminGS5IBY8_e6jQ"
+                      "self": "/reservations/v1/1b218671-a772-41b3-aa66-6e25638bb133/21122gvvXiHJgW3gEdGRWVcM-g"
                     }
                   }
                 },
@@ -1174,7 +1181,8 @@
                                   "event_start_time": "2026-10-05T18:00:00.000+02:00",
                                   "event_end_time": "2026-10-05T22:00:00.000+02:00",
                                   "event_date": "2026-10-05",
-                                  "event_timezone": "Europe/Oslo"
+                                  "event_timezone": "Europe/Oslo",
+                                  "marketing_consent": false
                                 }
                               },
                               "quantity": 1,
@@ -1209,7 +1217,8 @@
                                   "event_start_time": "2026-09-16T00:00:00.000+02:00",
                                   "event_end_time": "2126-09-16T00:00:00.000+02:00",
                                   "event_date": "2026-09-16",
-                                  "event_timezone": "Europe/Oslo"
+                                  "event_timezone": "Europe/Oslo",
+                                  "marketing_consent": false
                                 }
                               },
                               "quantity": 2,
@@ -1458,7 +1467,7 @@
                             "name": "add",
                             "data": [
                               {
-                                "product_id": "09baa6c2-4022-44cd-8620-e5432cc4a096",
+                                "product_id": "8fbad90c-9f6e-4e44-946e-3134c7113f1a",
                                 "amount": 1
                               }
                             ]
@@ -1520,7 +1529,7 @@
                       "status": "booked"
                     },
                     "links": {
-                      "booking": "/bookings/v1/c9e633ab-b6ff-495b-a102-6baac8182311/0000000000000002"
+                      "booking": "/bookings/v1/6db29138-aa54-4d9c-8097-0e2edddb1b4b/0000000000000002"
                     }
                   }
                 },
@@ -2156,8 +2165,8 @@
                       "id": "0000000000000067",
                       "type": "reservations",
                       "attributes": {
-                        "created_at": "2026-12-07 16:29",
-                        "reservation_name": "Jenniffer Douglas",
+                        "created_at": "2026-12-21 13:22",
+                        "reservation_name": "Miss Gia Stanton",
                         "color": null,
                         "ref_number": "0-92",
                         "timer_type": null,
@@ -2168,9 +2177,9 @@
                         "phone": null,
                         "organizer_id": 52,
                         "event_id": 80,
-                        "event_uuid": "3a0f63cb-af1d-48f5-be0c-ec3d27b6a975",
+                        "event_uuid": "ac19a882-17b0-4746-822d-d09c1b42313c",
                         "event_title": "Grooming",
-                        "event_start_at": "2026-12-08 16:29",
+                        "event_start_at": "2026-12-22 13:22",
                         "manager_id": 200
                       }
                     },
@@ -2178,8 +2187,8 @@
                       "id": "0000000000000068",
                       "type": "reservations",
                       "attributes": {
-                        "created_at": "2026-12-07 16:29",
-                        "reservation_name": "Sharda Bosco",
+                        "created_at": "2026-12-21 13:22",
+                        "reservation_name": "Jerrie Rippin",
                         "color": null,
                         "ref_number": "0-93",
                         "timer_type": null,
@@ -2190,9 +2199,9 @@
                         "phone": null,
                         "organizer_id": 52,
                         "event_id": 80,
-                        "event_uuid": "3a0f63cb-af1d-48f5-be0c-ec3d27b6a975",
+                        "event_uuid": "ac19a882-17b0-4746-822d-d09c1b42313c",
                         "event_title": "Grooming",
-                        "event_start_at": "2026-12-08 16:29",
+                        "event_start_at": "2026-12-22 13:22",
                         "manager_id": 201
                       }
                     },
@@ -2200,8 +2209,8 @@
                       "id": "0000000000000069",
                       "type": "reservations",
                       "attributes": {
-                        "created_at": "2026-12-07 16:29",
-                        "reservation_name": "Mark Cassin Sr.",
+                        "created_at": "2026-12-21 13:22",
+                        "reservation_name": "Lane Hickle",
                         "color": null,
                         "ref_number": "0-94",
                         "timer_type": null,
@@ -2212,9 +2221,9 @@
                         "phone": null,
                         "organizer_id": 52,
                         "event_id": 80,
-                        "event_uuid": "3a0f63cb-af1d-48f5-be0c-ec3d27b6a975",
+                        "event_uuid": "ac19a882-17b0-4746-822d-d09c1b42313c",
                         "event_title": "Grooming",
-                        "event_start_at": "2026-12-08 16:29",
+                        "event_start_at": "2026-12-22 13:22",
                         "manager_id": 202
                       }
                     }
@@ -2223,8 +2232,8 @@
                     "total": 3
                   },
                   "links": {
-                    "self": "/reservations/v1/ff7df24c-4f89-4596-91bf-00bd6d17ee5b",
-                    "next": "/reservations/v1/ff7df24c-4f89-4596-91bf-00bd6d17ee5b?page=2&per_page=10"
+                    "self": "/reservations/v1/eea1038c-e538-4f57-85aa-32311f479287",
+                    "next": "/reservations/v1/eea1038c-e538-4f57-85aa-32311f479287?page=2&per_page=10"
                   }
                 },
                 "schema": {
@@ -2336,7 +2345,8 @@
                                   "event_start_time": "2026-10-05T18:00:00.000+02:00",
                                   "event_end_time": "2026-10-05T22:00:00.000+02:00",
                                   "event_date": "2026-10-05",
-                                  "event_timezone": "Europe/Oslo"
+                                  "event_timezone": "Europe/Oslo",
+                                  "marketing_consent": false
                                 }
                               },
                               "quantity": 2,
@@ -2368,7 +2378,8 @@
                                   "event_start_time": "2026-09-16T00:00:00.000+02:00",
                                   "event_end_time": "2126-09-16T00:00:00.000+02:00",
                                   "event_date": "2026-09-16",
-                                  "event_timezone": "Europe/Oslo"
+                                  "event_timezone": "Europe/Oslo",
+                                  "marketing_consent": false
                                 }
                               },
                               "quantity": 1,
@@ -2435,7 +2446,8 @@
                                   "event_start_time": "2026-10-05T18:00:00.000+02:00",
                                   "event_end_time": "2026-10-05T22:00:00.000+02:00",
                                   "event_date": "2026-10-05",
-                                  "event_timezone": "Europe/Oslo"
+                                  "event_timezone": "Europe/Oslo",
+                                  "marketing_consent": false
                                 }
                               },
                               "quantity": 1,
@@ -2463,7 +2475,7 @@
                 },
                 "example": {
                   "data": {
-                    "id": "0712t5eAIuO9kzMyGcwLhBPoYQ",
+                    "id": "2112fgM7D7S-LXZmGTyCvH2o6A",
                     "type": "reservation",
                     "attributes": {
                       "status": "completed",
@@ -2475,24 +2487,24 @@
                       "inventory_item_id_mapping": null,
                       "items": [
                         {
-                          "inventory_id": "5cfaf679-b4d2-42de-9fb2-0569c0b7756c",
-                          "arena_id": "3ee083a3-b654-4f9e-9eeb-8f523951ea9d",
-                          "product_id": 250,
-                          "product_alt_id": "650eea4b-11b4-4aef-b729-1a66620c6b1b",
+                          "inventory_id": "453b8c55-4137-491b-9444-c17f2455ff3c",
+                          "arena_id": "01dc8b62-1b67-47ba-8303-31dd54787d84",
+                          "product_id": 260,
+                          "product_alt_id": "9f5b1e1b-443e-4575-ac63-c9e22248caac",
                           "product_type": "product",
                           "ticket_personalization": "off",
                           "details": {
                             "name": "Concert Ticket",
                             "description": "Some desc",
                             "inventory_item_ids": [
-                              "0712918557581653"
+                              "2112674182871064"
                             ],
                             "holders": [],
                             "seats_details": [
                               {
-                                "inventory_item_id": "0712918557581653",
+                                "inventory_item_id": "2112674182871064",
                                 "section_id": 137,
-                                "section_uuid": "e35ecb80-60f3-4ecd-a87a-3a8bc92f41fd",
+                                "section_uuid": "370e93e5-130b-4159-9655-043413c7a2ba",
                                 "section_name": "Section-13",
                                 "row": null,
                                 "seat": null,
@@ -2504,8 +2516,9 @@
                               "event_name": "Event 12",
                               "event_start_time": "10:30",
                               "event_end_time": "12:30",
-                              "event_date": "2026-12-08",
-                              "event_timezone": "America/New_York"
+                              "event_date": "2026-12-22",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": false
                             }
                           },
                           "quantity": 1,
@@ -2521,24 +2534,24 @@
                           "unit_fee_vat_percent": 20
                         },
                         {
-                          "inventory_id": "5cfaf679-b4d2-42de-9fb2-0569c0b7756c",
-                          "arena_id": "3ee083a3-b654-4f9e-9eeb-8f523951ea9d",
-                          "product_id": 251,
-                          "product_alt_id": "72e1255e-9205-40ba-bc70-a507c95f8c4b",
+                          "inventory_id": "453b8c55-4137-491b-9444-c17f2455ff3c",
+                          "arena_id": "01dc8b62-1b67-47ba-8303-31dd54787d84",
+                          "product_id": 261,
+                          "product_alt_id": "50a56369-7586-4de5-86cb-d8a5ea17f8f5",
                           "product_type": "product",
                           "ticket_personalization": "off",
                           "details": {
                             "name": "Backstage Pass",
                             "description": "Ticket description",
                             "inventory_item_ids": [
-                              "0712501949108403"
+                              "2112077611002035"
                             ],
                             "holders": [],
                             "seats_details": [
                               {
-                                "inventory_item_id": "0712501949108403",
+                                "inventory_item_id": "2112077611002035",
                                 "section_id": 135,
-                                "section_uuid": "ef41e70a-4a9f-472d-886e-d9c32b03efca",
+                                "section_uuid": "984c66d3-073f-4ff4-a60f-447e1a137c5b",
                                 "section_name": "Section-11",
                                 "row": "5",
                                 "seat": "5",
@@ -2550,8 +2563,9 @@
                               "event_name": "Event 12",
                               "event_start_time": "10:30",
                               "event_end_time": "12:30",
-                              "event_date": "2026-12-08",
-                              "event_timezone": "America/New_York"
+                              "event_date": "2026-12-22",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": false
                             }
                           },
                           "quantity": 1,
@@ -2583,7 +2597,7 @@
                       "payment": null
                     },
                     "links": {
-                      "self": "/reservations/v1/bbe07a61-6e1a-471d-8d6d-cde562188802/0712t5eAIuO9kzMyGcwLhBPoYQ"
+                      "self": "/reservations/v1/c74b4d8d-c861-4ef9-ac54-0fe66fda8a4c/2112fgM7D7S-LXZmGTyCvH2o6A"
                     }
                   }
                 }
@@ -2852,12 +2866,12 @@
                         "promo_code": "promo2024",
                         "products": [
                           {
-                            "id": 239,
+                            "id": 249,
                             "quantity": 2,
                             "currency_code": "NOK"
                           },
                           {
-                            "id": 240,
+                            "id": 250,
                             "quantity": 1,
                             "currency_code": "NOK"
                           }
@@ -3114,14 +3128,14 @@
                       "total": 500,
                       "discount": null,
                       "currency": "NOK",
-                      "expires_at": "2026-12-07T16:44:03+00:00",
+                      "expires_at": "2026-12-21T13:37:44+00:00",
                       "inventory_item_id_mapping": null,
                       "items": [
                         {
-                          "inventory_id": "975f3390-4669-424c-b380-af4cfacbc222",
+                          "inventory_id": "68608cfb-fe3e-46ad-bfe7-e4242e97e903",
                           "arena_id": null,
                           "product_id": 164,
-                          "product_alt_id": "62ce6df3-7e26-430f-8283-ec09855ab73a",
+                          "product_alt_id": "f4b92720-4e50-4dcc-99d3-6c1d4308835c",
                           "product_type": "ticket",
                           "ticket_personalization": "off",
                           "details": {
@@ -3134,10 +3148,11 @@
                             "seats_details": [],
                             "event_details": {
                               "event_name": "Event 45",
-                              "event_start_time": "2026-12-08T11:29:03.934-05:00",
-                              "event_end_time": "2026-12-08T16:29:03.934-05:00",
-                              "event_date": "2026-12-08",
-                              "event_timezone": "America/New_York"
+                              "event_start_time": "2026-12-22T08:22:44.361-05:00",
+                              "event_end_time": "2026-12-22T13:22:44.361-05:00",
+                              "event_date": "2026-12-22",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": false
                             }
                           },
                           "quantity": 1,
@@ -3172,7 +3187,7 @@
                       }
                     },
                     "links": {
-                      "self": "/reservations/v1/12b432d6-ed8b-47bd-bcae-3a0d5fa1ebca/0000000000000075"
+                      "self": "/reservations/v1/24c92bb2-b63b-454c-b8db-6e242d768a37/0000000000000075"
                     }
                   }
                 },
@@ -3329,6 +3344,418 @@
         }
       }
     },
+    "/reservations/v1/{account_id}/{reservation_id}/marketing_consent": {
+      "parameters": [
+        {
+          "name": "account_id",
+          "in": "path",
+          "description": "Account ID",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "reservation_id",
+          "in": "path",
+          "description": "Reservation ID",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "put": {
+        "summary": "Set the buyer's answer to the organizer's marketing consent",
+        "tags": [
+          "Reservation"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Stores the buyer's answer on the order when an event of the reservation asks for marketing consent (event_details.marketing_consent), replacing an earlier answer; otherwise nothing is stored. Once the order is paid the answer is set on the buyer's profile. Send it before the payment: a reservation frozen under a payment refuses it.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Answer stored",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "2112c9UDwrSVHyZOrI0Lz6Detw",
+                    "type": "reservation",
+                    "attributes": {
+                      "status": "completed",
+                      "promo_code": "",
+                      "total": 50,
+                      "discount": null,
+                      "currency": "NOK",
+                      "expires_at": null,
+                      "inventory_item_id_mapping": null,
+                      "items": [
+                        {
+                          "inventory_id": "6a4de1bf-0c78-42bc-9d44-c8fe6f04fe2f",
+                          "arena_id": null,
+                          "product_id": 168,
+                          "product_alt_id": "edea9974-249b-4014-8ee6-d0069c823f80",
+                          "product_type": "product",
+                          "ticket_personalization": "off",
+                          "details": {
+                            "name": "Adult",
+                            "description": "Ticket description",
+                            "inventory_item_ids": [
+                              "2112127266181998"
+                            ],
+                            "holders": [],
+                            "seats_details": [],
+                            "event_details": {
+                              "event_name": "Event 49",
+                              "event_start_time": "10:30",
+                              "event_end_time": "12:30",
+                              "event_date": "2026-12-22",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": true
+                            }
+                          },
+                          "quantity": 1,
+                          "total": 50,
+                          "discount": 0,
+                          "offer_discount": null,
+                          "unit_retail_price": 50,
+                          "unit_price_with_vat": 20000,
+                          "unit_price": 20000,
+                          "unit_fee_with_vat": 0,
+                          "unit_fee": 0,
+                          "unit_price_vat_percent": 20,
+                          "unit_fee_vat_percent": 20
+                        }
+                      ],
+                      "bookable": false,
+                      "unmet": [
+                        {
+                          "requirement": "buyer"
+                        }
+                      ],
+                      "buyer": {
+                        "profile_id": null,
+                        "first_name": null,
+                        "last_name": null,
+                        "email": null,
+                        "phone": null
+                      },
+                      "payment": null
+                    },
+                    "links": {
+                      "self": "/reservations/v1/2159151e-c538-4d50-b92b-cf56491389ba/2112c9UDwrSVHyZOrI0Lz6Detw"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/reservation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No live reservation with this id for the account (RESERVATION_1001)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "RESERVATION_1001",
+                      "title": "Reservation Not Found",
+                      "detail": "Reservation does not exist or was removed."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Refused, nothing saved: accepted is not a boolean (RESERVATION_1041), or the reservation is frozen under a payment (RESERVATION_1035)",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Not a boolean (RESERVATION_1041)": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "422",
+                          "code": "RESERVATION_1041",
+                          "title": "Marketing consent not valid",
+                          "detail": "accepted is not true or false. Nothing was saved.",
+                          "source": {
+                            "pointer": "/data/attributes/accepted"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "required": [
+                      "attributes"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "reservation_marketing_consent"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "required": [
+                          "accepted"
+                        ],
+                        "properties": {
+                          "accepted": {
+                            "type": "boolean",
+                            "example": true,
+                            "description": "Whether the buyer ticked the box."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Set the buyer's answer to the organizer's marketing consent",
+                  "value": {
+                    "data": {
+                      "type": "reservation_marketing_consent",
+                      "attributes": {
+                        "accepted": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Set the buyer's answer to the organizer's marketing consent",
+        "tags": [
+          "Reservation"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Stores the buyer's answer on the order when an event of the reservation asks for marketing consent (event_details.marketing_consent), replacing an earlier answer; otherwise nothing is stored. Once the order is paid the answer is set on the buyer's profile. Send it before the payment: a reservation frozen under a payment refuses it.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Answer stored",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "2212Yzt46h_0Sp9lYoQa-Yg_2w",
+                    "type": "reservation",
+                    "attributes": {
+                      "status": "completed",
+                      "promo_code": "",
+                      "total": 50,
+                      "discount": null,
+                      "currency": "NOK",
+                      "expires_at": null,
+                      "inventory_item_id_mapping": null,
+                      "items": [
+                        {
+                          "inventory_id": "0d433b6d-5bcc-41b2-b233-2161999f1853",
+                          "arena_id": null,
+                          "product_id": 3,
+                          "product_alt_id": "b96d0e74-983d-46bd-866e-52576d6d5549",
+                          "product_type": "product",
+                          "ticket_personalization": "off",
+                          "details": {
+                            "name": "Adult",
+                            "description": "Ticket description",
+                            "inventory_item_ids": [
+                              "2212283433823847"
+                            ],
+                            "holders": [],
+                            "seats_details": [],
+                            "event_details": {
+                              "event_name": "Event 4",
+                              "event_start_time": "10:30",
+                              "event_end_time": "12:30",
+                              "event_date": "2026-12-23",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": true
+                            }
+                          },
+                          "quantity": 1,
+                          "total": 50,
+                          "discount": 0,
+                          "offer_discount": null,
+                          "unit_retail_price": 50,
+                          "unit_price_with_vat": 20000,
+                          "unit_price": 20000,
+                          "unit_fee_with_vat": 0,
+                          "unit_fee": 0,
+                          "unit_price_vat_percent": 20,
+                          "unit_fee_vat_percent": 20
+                        }
+                      ],
+                      "bookable": false,
+                      "unmet": [
+                        {
+                          "requirement": "buyer"
+                        }
+                      ],
+                      "buyer": {
+                        "profile_id": null,
+                        "first_name": null,
+                        "last_name": null,
+                        "email": null,
+                        "phone": null
+                      },
+                      "payment": null
+                    },
+                    "links": {
+                      "self": "/reservations/v1/4478c9fd-2d53-4e16-bf8a-7d319f2d38b8/2212Yzt46h_0Sp9lYoQa-Yg_2w"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/reservation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No live reservation with this id for the account (RESERVATION_1001)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "RESERVATION_1001",
+                      "title": "Reservation Not Found",
+                      "detail": "Reservation does not exist or was removed."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Refused, nothing saved: accepted is not a boolean (RESERVATION_1041), or the reservation is frozen under a payment (RESERVATION_1035)",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Not a boolean (RESERVATION_1041)": {
+                    "value": {
+                      "errors": [
+                        {
+                          "status": "422",
+                          "code": "RESERVATION_1041",
+                          "title": "Marketing consent not valid",
+                          "detail": "accepted is not true or false. Nothing was saved.",
+                          "source": {
+                            "pointer": "/data/attributes/accepted"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "required": [
+                      "attributes"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "example": "reservation_marketing_consent"
+                      },
+                      "attributes": {
+                        "type": "object",
+                        "required": [
+                          "accepted"
+                        ],
+                        "properties": {
+                          "accepted": {
+                            "type": "boolean",
+                            "example": true,
+                            "description": "Whether the buyer ticked the box."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "examples": {
+                "example": {
+                  "summary": "Set the buyer's answer to the organizer's marketing consent",
+                  "value": {
+                    "data": {
+                      "type": "reservation_marketing_consent",
+                      "attributes": {
+                        "accepted": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/reservations/v1/{account_id}/{reservation_id}/personalisation": {
       "patch": {
         "summary": "Send the buyer and the holders",
@@ -3369,7 +3796,7 @@
               "application/json": {
                 "example": {
                   "data": {
-                    "id": "0000000000000079",
+                    "id": "0000000000000080",
                     "type": "reservation",
                     "attributes": {
                       "status": "completed",
@@ -3377,36 +3804,37 @@
                       "total": 20000,
                       "discount": null,
                       "currency": "NOK",
-                      "expires_at": "2026-12-07T16:44:04+00:00",
+                      "expires_at": "2026-12-21T13:37:47+00:00",
                       "inventory_item_id_mapping": null,
                       "items": [
                         {
-                          "inventory_id": "318d91c3-6a8f-4b48-9292-0e417278de0f",
+                          "inventory_id": "e559eba1-c6cc-4802-9357-b1b026d502fd",
                           "arena_id": null,
-                          "product_id": 168,
-                          "product_alt_id": "e91f05e8-3674-43a2-a1e3-1db32f7324eb",
+                          "product_id": 178,
+                          "product_alt_id": "15e3c572-24bb-4a15-9e16-fbd48c369031",
                           "product_type": "ticket",
                           "ticket_personalization": "strict",
                           "details": {
                             "name": "Silver fan",
                             "description": "Ticket description",
                             "inventory_item_ids": [
-                              "q000000000000123",
-                              "q000000000000124"
+                              "q000000000000124",
+                              "q000000000000125"
                             ],
                             "holders": [
                               {
-                                "inventory_item_id": "q000000000000123",
-                                "profile_id": "9fd4d6e9-4d84-4a51-8c61-7c6b3ba70b2b"
+                                "inventory_item_id": "q000000000000124",
+                                "profile_id": "f7dc33d3-01a0-44b9-b1f9-fd08fee9cfc5"
                               }
                             ],
                             "seats_details": [],
                             "event_details": {
-                              "event_name": "Event 49",
-                              "event_start_time": "2026-12-08T11:29:04.452-05:00",
-                              "event_end_time": "2026-12-08T16:29:04.452-05:00",
-                              "event_date": "2026-12-08",
-                              "event_timezone": "America/New_York"
+                              "event_name": "Event 61",
+                              "event_start_time": "2026-12-22T08:22:47.183-05:00",
+                              "event_end_time": "2026-12-22T13:22:47.183-05:00",
+                              "event_date": "2026-12-22",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": false
                             }
                           },
                           "quantity": 2,
@@ -3427,12 +3855,12 @@
                         {
                           "requirement": "ticket_personalization.holder_required",
                           "inventory_item_ids": [
-                            "q000000000000124"
+                            "q000000000000125"
                           ]
                         }
                       ],
                       "buyer": {
-                        "profile_id": "5c274980-7847-4dcf-80dd-b4fa138bd413",
+                        "profile_id": "b95225f1-1879-44fc-965b-fb7084a30686",
                         "first_name": "Kari",
                         "last_name": "Nordmann",
                         "email": "kari@example.com",
@@ -3441,7 +3869,7 @@
                       "payment": null
                     },
                     "links": {
-                      "self": "/reservations/v1/cbc20186-ce58-4792-b94d-a0d3d2ec71f7/0000000000000079"
+                      "self": "/reservations/v1/67cb8776-1c0f-4778-8620-16e5e1e122d2/0000000000000080"
                     }
                   }
                 },
@@ -3718,7 +4146,7 @@
                       "type": "reservation_personalisations",
                       "attributes": {
                         "buyer": {
-                          "profile_id": "5c274980-7847-4dcf-80dd-b4fa138bd413",
+                          "profile_id": "b95225f1-1879-44fc-965b-fb7084a30686",
                           "first_name": "Kari",
                           "last_name": "Nordmann",
                           "email": "kari@example.com",
@@ -3726,8 +4154,8 @@
                         },
                         "holders": [
                           {
-                            "inventory_item_id": "q000000000000123",
-                            "profile_id": "9fd4d6e9-4d84-4a51-8c61-7c6b3ba70b2b"
+                            "inventory_item_id": "q000000000000124",
+                            "profile_id": "f7dc33d3-01a0-44b9-b1f9-fd08fee9cfc5"
                           }
                         ]
                       }
@@ -3779,7 +4207,7 @@
               "application/json": {
                 "example": {
                   "data": {
-                    "id": "0712OinRlkJmXv5xg_-Rh-0e8w",
+                    "id": "2112PAyoA8xdqAb2zyMoCaFp_w",
                     "type": "reservation",
                     "attributes": {
                       "status": "completed",
@@ -3787,28 +4215,28 @@
                       "total": 500,
                       "discount": null,
                       "currency": "NOK",
-                      "expires_at": "2026-12-07T16:44:08+00:00",
+                      "expires_at": "2026-12-21T13:37:52+00:00",
                       "inventory_item_id_mapping": null,
                       "items": [
                         {
-                          "inventory_id": "d518c063-02f3-4381-afb4-944242f8cfc3",
-                          "arena_id": "7fcdcbc7-d0b3-4af8-9021-7b9f6f17b468",
-                          "product_id": 206,
-                          "product_alt_id": "2fb665df-1bde-469c-b0f4-be79455e83f8",
+                          "inventory_id": "83a291bb-66e8-49d0-9cf7-3dff45121bfc",
+                          "arena_id": "73a572e8-b46b-4a9b-9a6e-0fbd78fc12da",
+                          "product_id": 216,
+                          "product_alt_id": "e7c32890-8aa1-4706-8186-dec185b123e1",
                           "product_type": "ticket",
                           "ticket_personalization": "off",
                           "details": {
                             "name": "Adult",
                             "description": "Ticket description",
                             "inventory_item_ids": [
-                              "0712577603880892"
+                              "2112815624313994"
                             ],
                             "holders": [],
                             "seats_details": [
                               {
-                                "inventory_item_id": "0712577603880892",
+                                "inventory_item_id": "2112815624313994",
                                 "section_id": 74,
-                                "section_uuid": "7a1570f6-12fd-4278-9a52-716beae3e965",
+                                "section_uuid": "4e1c7d5a-4259-4e11-b080-233b1a924a19",
                                 "section_name": "South B",
                                 "row": "1",
                                 "seat": "1",
@@ -3818,10 +4246,11 @@
                             ],
                             "event_details": {
                               "event_name": "Cup final",
-                              "event_start_time": "2027-02-07T11:29:08.291-05:00",
-                              "event_end_time": "2027-02-07T14:29:08.291-05:00",
-                              "event_date": "2027-02-07",
-                              "event_timezone": "America/New_York"
+                              "event_start_time": "2027-02-21T08:22:51.721-05:00",
+                              "event_end_time": "2027-02-21T11:22:51.721-05:00",
+                              "event_date": "2027-02-21",
+                              "event_timezone": "America/New_York",
+                              "marketing_consent": false
                             }
                           },
                           "quantity": 1,
@@ -3853,7 +4282,7 @@
                       "payment": null
                     },
                     "links": {
-                      "self": "/reservations/v1/2bae10d9-c7f2-403f-8f76-f03316a0af0a/0712OinRlkJmXv5xg_-Rh-0e8w"
+                      "self": "/reservations/v1/621c8e85-4fa6-4a4a-8a4d-4fcbcf77523a/2112PAyoA8xdqAb2zyMoCaFp_w"
                     }
                   }
                 },
@@ -3907,7 +4336,8 @@
                                   "event_start_time": "2026-10-05T18:00:00.000+02:00",
                                   "event_end_time": "2026-10-05T22:00:00.000+02:00",
                                   "event_date": "2026-10-05",
-                                  "event_timezone": "Europe/Oslo"
+                                  "event_timezone": "Europe/Oslo",
+                                  "marketing_consent": false
                                 }
                               },
                               "quantity": 1,
@@ -3965,7 +4395,8 @@
                                   "event_start_time": "2026-10-05T18:00:00.000+02:00",
                                   "event_end_time": "2026-10-05T22:00:00.000+02:00",
                                   "event_date": "2026-10-05",
-                                  "event_timezone": "Europe/Oslo"
+                                  "event_timezone": "Europe/Oslo",
+                                  "marketing_consent": false
                                 }
                               },
                               "quantity": 2,
@@ -4251,14 +4682,14 @@
                       {
                         "type": "seat_request",
                         "attributes": {
-                          "category_id": "1eeb06b1-f158-43a8-9d0b-4f0cad1f36e7",
+                          "category_id": "20a2f58e-a434-4a0a-b361-ecd9a62194e3",
                           "amount": 1
                         }
                       },
                       {
                         "type": "seat_request",
                         "attributes": {
-                          "category_id": "a4940142-9250-48e2-8306-52b2732b61c4",
+                          "category_id": "a5c26f1f-9790-40d8-99d1-1e5144fb9a2a",
                           "amount": 1
                         }
                       }
@@ -4956,6 +5387,10 @@
                                 },
                                 "event_timezone": {
                                   "type": "string"
+                                },
+                                "marketing_consent": {
+                                  "type": "boolean",
+                                  "description": "The event asks the buyer for marketing consent at checkout"
                                 }
                               },
                               "required": [
