@@ -37,7 +37,7 @@
     "output": "bookings_v1.json",
     "title": "Bookings",
     "openapi": "3.0.1",
-    "paths": 2
+    "paths": 4
   },
   {
     "name": "Brandings",

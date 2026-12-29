@@ -6,6 +6,393 @@
     "description": ""
   },
   "paths": {
+    "/bookings/v1/{account_id}/{reservation_uuid}/profile-invitation/eligibility": {
+      "get": {
+        "summary": "Check whether to offer profile registration for a paid guest booking",
+        "description": "Web Shop must verify checkout ownership before calling. Check eligibility before asking the buyer. This read-only call returns the booking UUID and data.attributes.eligible. It never creates a profile or link. If eligible, ask the buyer. Stop on dismissal and call POST prepare only after acceptance.",
+        "tags": [
+          "Bookings"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "reservation_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Booking eligibility for the registration prompt",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "private, no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "cf685133-f674-404a-a323-6389a9c4635b",
+                    "type": "profile_invitation",
+                    "attributes": {
+                      "eligible": true
+                    }
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "type",
+                        "attributes"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "profile_invitation"
+                          ]
+                        },
+                        "attributes": {
+                          "type": "object",
+                          "required": [
+                            "eligible"
+                          ],
+                          "additionalProperties": false,
+                          "properties": {
+                            "eligible": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Service credentials missing or invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller does not have booking access for this account",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Account not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Profile lookup failed",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "500",
+                      "code": "SERVER_ERROR_500",
+                      "title": "Internal Server Error",
+                      "detail": "An unexpected error occurred on the server. Please try again later."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bookings/v1/{account_id}/{reservation_uuid}/profile-invitation/prepare": {
+      "post": {
+        "summary": "Prepare a profile registration link for a paid guest order",
+        "tags": [
+          "Bookings"
+        ],
+        "security": [
+          {
+            "bearerAuth": [],
+            "apiKeyAuth": []
+          }
+        ],
+        "description": "Web Shop must verify checkout ownership before calling with the account and booking UUID. Call only after the buyer accepts. No request body is required. Preparation rechecks eligibility. If data.attributes.eligible is false, stop. Otherwise use data.attributes.registration_url. Preparation does not send an invitation email. This endpoint does not recover an existing pending invitation: a repeated call or a lost response can leave the buyer without a link. Do not retry an uncertain create.",
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "reservation_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Prepared registration link or no available prompt",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "private, no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "id": "d387093e-de97-4a7b-b1c9-d1e826044991",
+                    "type": "profile_invitation",
+                    "attributes": {
+                      "eligible": true,
+                      "registration_url": "https://shop.example.test/invitation-complete?profile_uuid=12cef731-4710-454d-b765-730044792b5f"
+                    }
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "type",
+                        "attributes"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "profile_invitation"
+                          ]
+                        },
+                        "attributes": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "eligible",
+                                "registration_url"
+                              ],
+                              "properties": {
+                                "eligible": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    true
+                                  ]
+                                },
+                                "registration_url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "eligible"
+                              ],
+                              "additionalProperties": false,
+                              "properties": {
+                                "eligible": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false
+                                  ]
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Service credentials missing or invalid",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "401",
+                      "code": "AUTHENTICATION_1001",
+                      "title": "Unauthorized",
+                      "detail": "Valid authentication credentials are required to access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller does not have booking access for this account",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "403",
+                      "code": "AUTHENTICATION_1002",
+                      "title": "Forbidden",
+                      "detail": "You do not have the necessary permissions to perform this action or access this resource."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Account not found",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "404",
+                      "code": "ACCOUNT_1001",
+                      "title": "Account Not Found",
+                      "detail": "Account does not exist."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Profile lookup or invitation preparation failed, or no registration URL was returned",
+            "content": {
+              "application/json": {
+                "example": {
+                  "errors": [
+                    {
+                      "status": "500",
+                      "code": "SERVER_ERROR_500",
+                      "title": "Internal Server Error",
+                      "detail": "An unexpected error occurred on the server. Please try again later."
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/json_api_error_response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bookings/v1/{account_id}/{reservation_uuid}": {
       "get": {
         "summary": "Get booking",
