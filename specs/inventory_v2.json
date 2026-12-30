@@ -434,6 +434,7 @@
                           "starts_at": "2026-02-15T17:00:00-05:00",
                           "ends_at": "2026-02-22T16:59:59-05:00",
                           "authentication_required": false,
+                          "ticket_personalization": "off",
                           "affected_by_access_code": true,
                           "remaining_amount": 400,
                           "sale_status": "on_sale"
@@ -469,6 +470,7 @@
                       "starts_at": "2026-10-04T17:00:00-04:00",
                       "ends_at": "2026-10-11T16:59:59-04:00",
                       "authentication_required": false,
+                      "ticket_personalization": "off",
                       "affected_by_access_code": true,
                       "remaining_amount": 0,
                       "sale_status": "sold_out"
@@ -785,6 +787,24 @@
                   "ends_at": {
                     "type": "string"
                   },
+                  "timezone": {
+                    "type": "string"
+                  },
+                  "authentication_required": {
+                    "type": "boolean"
+                  },
+                  "ticket_personalization": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "optional",
+                      "strict"
+                    ],
+                    "description": "Whether tickets take a holder: off, optional (one without a holder carries the buyer) or strict (every ticket its own holder)."
+                  },
+                  "affected_by_access_code": {
+                    "type": "boolean"
+                  },
                   "remaining_amount": {
                     "type": "integer",
                     "minimum": 0,
@@ -808,6 +828,10 @@
                   "location",
                   "territory",
                   "starts_at",
+                  "timezone",
+                  "authentication_required",
+                  "ticket_personalization",
+                  "affected_by_access_code",
                   "remaining_amount",
                   "sale_status"
                 ]

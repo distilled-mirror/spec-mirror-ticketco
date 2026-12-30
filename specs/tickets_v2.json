@@ -42,7 +42,7 @@
             "name": "include",
             "in": "query",
             "required": false,
-            "description": "Comma-separated list of relations to include. Supported: `product`, `inventory`, `inventory.event_inventories`, `event_tickets`, `event_tickets.product`, `event_tickets.inventory`, `subscription`, `item_grosses`. `item_grosses` lists the ticket's sales record and, for a closed bundle ticket, every part's. (`holder`/`buyer`/`place` are always included and never need to be requested.)",
+            "description": "Comma-separated list of relations to include. Supported: `product`, `inventory`, `inventory.event_inventories`, `event_tickets`, `event_tickets.product`, `event_tickets.inventory`, `subscription`, `item_grosses`, `booking`. `item_grosses` lists the ticket's sales record and, for a closed bundle ticket, every part's. `booking` is the ticket's paid order (`id`, `created_at`, `marketing_consent`); a reservation's ticket has none. (`holder`/`buyer`/`place` are always included and never need to be requested.)",
             "example": "product,inventory",
             "schema": {
               "type": "string"
@@ -117,6 +117,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "fields[booking]",
+            "in": "query",
+            "required": false,
+            "description": "Sparse fieldset for the booking relationship.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -157,20 +166,39 @@
                         "phone": null,
                         "profile_id": null
                       },
-                      "created_at": "2026-12-09T09:35:01+00:00",
+                      "created_at": "2026-12-22T09:50:36+00:00",
                       "deactivated": false,
                       "holder": {
                         "id": null,
-                        "email": "douglas.parisian@hagenes-lubowitz.test",
-                        "first_name": "Nelly",
-                        "last_name": "Gusikowski",
+                        "email": "francisco@borer.test",
+                        "first_name": "Dennis",
+                        "last_name": "Barton",
                         "phone": null,
                         "profile_id": null
                       },
-                      "ordered_at": "2026-12-09T04:35:01-05:00",
+                      "ordered_at": "2026-12-22T04:50:36-05:00",
                       "original_reference": null,
                       "place": null,
-                      "pricing": null,
+                      "pricing": {
+                        "booking_fee": {
+                          "gross": 0,
+                          "net": 0,
+                          "vat_amount": 0,
+                          "vat_rate": 0
+                        },
+                        "currency": "NOK",
+                        "discount_amount": 0,
+                        "presentation": "part_of_price",
+                        "product_price": {
+                          "gross": 1000000,
+                          "net": 1000000,
+                          "vat_amount": 0,
+                          "vat_rate": 0
+                        },
+                        "refunded_amount": 0,
+                        "retail_price": 1000000,
+                        "total_price": 1000000
+                      },
                       "reference": "q0002",
                       "reservation_id": null,
                       "season_pass_ticket_id": null,
@@ -188,42 +216,42 @@
                     "relationships": {
                       "inventory": {
                         "data": {
-                          "id": "55b71ca8-0912-4d2d-a694-23ba3e226cd0",
+                          "id": "45d20671-c716-4edb-ac39-a2d30c2519ef",
                           "type": "event_inventories"
                         },
                         "links": {
-                          "related": "/inventory/v2/8f83e839-6e16-44c8-acb8-2992e63c6822/55b71ca8-0912-4d2d-a694-23ba3e226cd0"
+                          "related": "/inventory/v2/d7357a32-60df-43da-b8b9-9c19c4d6bc67/45d20671-c716-4edb-ac39-a2d30c2519ef"
                         }
                       },
                       "product": {
                         "data": {
-                          "id": "0daf2513-140f-41f0-a247-9f638197f616",
+                          "id": "70f4fccf-f987-4657-be21-63859fe34654",
                           "type": "products"
                         },
                         "links": {
-                          "related": "/inventory/v1/8f83e839-6e16-44c8-acb8-2992e63c6822/55b71ca8-0912-4d2d-a694-23ba3e226cd0/products/0daf2513-140f-41f0-a247-9f638197f616"
+                          "related": "/inventory/v1/d7357a32-60df-43da-b8b9-9c19c4d6bc67/45d20671-c716-4edb-ac39-a2d30c2519ef/products/70f4fccf-f987-4657-be21-63859fe34654"
                         }
                       }
                     },
                     "links": {
-                      "self": "/tickets/v2/8f83e839-6e16-44c8-acb8-2992e63c6822/q000000000000002?include=product%2Cinventory%2Cinventory.event_inventories%2Cevent_tickets%2Cevent_tickets.product%2Cevent_tickets.inventory",
-                      "manage_url": "/admin/events/entities/45/items?order_id=35"
+                      "self": "/tickets/v2/d7357a32-60df-43da-b8b9-9c19c4d6bc67/q000000000000002?include=product%2Cinventory%2Cinventory.event_inventories%2Cevent_tickets%2Cevent_tickets.product%2Cevent_tickets.inventory",
+                      "manage_url": "/admin/events/entities/46/items?order_id=36"
                     }
                   },
                   "included": [
                     {
-                      "id": "0daf2513-140f-41f0-a247-9f638197f616",
+                      "id": "70f4fccf-f987-4657-be21-63859fe34654",
                       "type": "products",
                       "attributes": {
                         "availability": {
                           "max_per_order": 10,
                           "min_per_order": 1,
-                          "publish_at": "2026-12-09T02:35:00-05:00",
+                          "publish_at": "2026-12-22T02:50:00-05:00",
                           "remaining": 199,
-                          "unpublish_at": "2026-12-09T06:35:00-05:00"
+                          "unpublish_at": "2026-12-22T06:50:00-05:00"
                         },
                         "capacity": {
-                          "id": "d6251ac0-45cd-430a-85c2-44c1923d6c23",
+                          "id": "b128f173-7c60-4db6-85fa-f85f1972d65b",
                           "name": "Main capasity"
                         },
                         "category": null,
@@ -231,21 +259,21 @@
                         "kind": "ticket",
                         "time_validation": {
                           "enabled": false,
-                          "valid_from": "2026-12-10T00:00:00-05:00",
-                          "valid_till": "2026-12-10T09:35:01-05:00"
+                          "valid_from": "2026-12-23T00:00:00-05:00",
+                          "valid_till": "2026-12-23T09:50:35-05:00"
                         },
                         "title": "Silver fan"
                       },
                       "relationships": {}
                     },
                     {
-                      "id": "55b71ca8-0912-4d2d-a694-23ba3e226cd0",
+                      "id": "45d20671-c716-4edb-ac39-a2d30c2519ef",
                       "type": "event_inventories",
                       "attributes": {
                         "affected_by_access_code": false,
                         "authentication_required": false,
                         "description": "Description",
-                        "ends_at": "2026-12-10T09:35:01-05:00",
+                        "ends_at": "2026-12-23T09:50:35-05:00",
                         "ingress": null,
                         "kind": "event",
                         "location": {
@@ -255,14 +283,14 @@
                           "street_address": "Munkedamsveien 14"
                         },
                         "name": "Event 3",
-                        "starts_at": "2026-12-10T04:35:01-05:00",
+                        "starts_at": "2026-12-23T04:50:35-05:00",
                         "territory": "no",
                         "timezone": "America/New_York",
                         "title": "Event 3"
                       },
                       "relationships": {},
                       "links": {
-                        "self": "/inventory/v2/8f83e839-6e16-44c8-acb8-2992e63c6822/55b71ca8-0912-4d2d-a694-23ba3e226cd0",
+                        "self": "/inventory/v2/d7357a32-60df-43da-b8b9-9c19c4d6bc67/45d20671-c716-4edb-ac39-a2d30c2519ef",
                         "image_url": "http://localhost:3000/images/defaults/default_event_image.png"
                       }
                     }
@@ -441,20 +469,39 @@
                         "phone": null,
                         "profile_id": null
                       },
-                      "created_at": "2026-12-09T09:35:02+00:00",
+                      "created_at": "2026-12-22T09:50:36+00:00",
                       "deactivated": false,
                       "holder": {
                         "id": null,
-                        "email": "brady.lubowitz@towne.example",
-                        "first_name": "Karima",
-                        "last_name": "VonRueden",
+                        "email": "janey_marquardt@schmidt.test",
+                        "first_name": "Loren",
+                        "last_name": "Yost",
                         "phone": null,
                         "profile_id": null
                       },
-                      "ordered_at": "2026-12-09T04:35:02-05:00",
+                      "ordered_at": "2026-12-22T04:50:36-05:00",
                       "original_reference": null,
                       "place": null,
-                      "pricing": null,
+                      "pricing": {
+                        "booking_fee": {
+                          "gross": 0,
+                          "net": 0,
+                          "vat_amount": 0,
+                          "vat_rate": 0
+                        },
+                        "currency": "NOK",
+                        "discount_amount": 0,
+                        "presentation": "part_of_price",
+                        "product_price": {
+                          "gross": 2000000,
+                          "net": 2000000,
+                          "vat_amount": 0,
+                          "vat_rate": 0
+                        },
+                        "refunded_amount": 0,
+                        "retail_price": 2000000,
+                        "total_price": 2000000
+                      },
                       "reference": "q0010",
                       "reservation_id": null,
                       "season_pass_ticket_id": null,
@@ -480,8 +527,8 @@
                       }
                     },
                     "links": {
-                      "self": "/tickets/v2/d1ea314f-561a-46ff-8a37-c81b747d80d1/q000000000000010?include=event_tickets",
-                      "manage_url": "/admin/season_passes/entities/53/items?order_id=43"
+                      "self": "/tickets/v2/4479344a-d151-49ff-9403-4d3dc6d29d52/q000000000000010?include=event_tickets",
+                      "manage_url": "/admin/season_passes/entities/54/items?order_id=44"
                     }
                   },
                   "included": [
@@ -516,7 +563,7 @@
                           "phone": null,
                           "profile_id": null
                         },
-                        "created_at": "2026-12-09T09:35:02+00:00",
+                        "created_at": "2026-12-22T09:50:36+00:00",
                         "deactivated": false,
                         "holder": {
                           "email": null,
@@ -527,7 +574,7 @@
                           "profile_id": null
                         },
                         "kind": "ticket",
-                        "ordered_at": "2026-12-09T04:35:02-05:00",
+                        "ordered_at": "2026-12-22T04:50:36-05:00",
                         "original_reference": null,
                         "place": null,
                         "pricing": null,
@@ -553,8 +600,8 @@
                         }
                       },
                       "links": {
-                        "self": "/tickets/v2/d1ea314f-561a-46ff-8a37-c81b747d80d1/q000000000000011",
-                        "manage_url": "/admin/events/entities/54/items?order_id=43"
+                        "self": "/tickets/v2/4479344a-d151-49ff-9403-4d3dc6d29d52/q000000000000011",
+                        "manage_url": "/admin/events/entities/55/items?order_id=44"
                       }
                     }
                   ]
@@ -919,6 +966,32 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/ticket_v2_ticket_linkage"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ticket_v2_booking_relationship": {
+        "type": "object",
+        "description": "Present when `?include=booking` was requested and the ticket's order is paid. A reservation's ticket has none (see `reservation_id`).",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "example": "bookings"
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "type",
+              "id"
+            ]
           }
         },
         "required": [
@@ -1302,7 +1375,7 @@
       "ticket_v2_pricing": {
         "type": "object",
         "nullable": true,
-        "description": "A full breakdown of what this ticket costs. Null if pricing has not been calculated for this ticket yet. All monetary values are integers in minor currency units (e.g. 2750 means 27.50 in the ticket's currency).",
+        "description": "A full breakdown of what this ticket costs. Null for a ticket that isn't paid yet, or when the price can't be counted. All monetary values are integers in minor currency units (e.g. 2750 means 27.50 in the ticket's currency).",
         "properties": {
           "currency": {
             "type": "string",
@@ -1721,6 +1794,48 @@
           "attributes"
         ]
       },
+      "ticket_v2_included_booking": {
+        "type": "object",
+        "description": "The booking (paid order) this ticket belongs to. Included when you request `?include=booking`; only present when the ticket's order is paid.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Same value as the ticket's `booking_id`."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "bookings"
+            ]
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "created_at": {
+                "type": "string",
+                "format": "date-time",
+                "description": "When the order was created, in UTC."
+              },
+              "marketing_consent": {
+                "type": "boolean",
+                "nullable": true,
+                "example": true,
+                "description": "What the buyer chose at checkout. Null when the event didn't ask."
+              }
+            },
+            "required": [
+              "created_at",
+              "marketing_consent"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "attributes"
+        ]
+      },
       "ticket_v2_included_subscription": {
         "type": "object",
         "description": "The subscription this ticket belongs to. Included when you request `?include=subscription`; only present for a ticket whose `kind` is `subscription_ticket`.",
@@ -2027,6 +2142,10 @@
                   "item_grosses": {
                     "$ref": "#/components/schemas/ticket_v2_item_grosses_relationship",
                     "description": "?include=item_grosses - left out until the ticket has a sales record."
+                  },
+                  "booking": {
+                    "$ref": "#/components/schemas/ticket_v2_booking_relationship",
+                    "description": "?include=booking - only for a paid order."
                   }
                 }
               }
@@ -2039,7 +2158,7 @@
           },
           "included": {
             "type": "array",
-            "description": "Present when `?include=` requests at least one related resource (product, inventory, event_tickets, subscription, item_grosses, or their nested forms). Each entry is one of the shapes below, distinguished by `type`.",
+            "description": "Present when `?include=` requests at least one related resource (product, inventory, event_tickets, subscription, item_grosses, booking, or their nested forms). Each entry is one of the shapes below, distinguished by `type`.",
             "items": {
               "oneOf": [
                 {
@@ -2056,6 +2175,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/ticket_v2_included_item_gross"
+                },
+                {
+                  "$ref": "#/components/schemas/ticket_v2_included_booking"
                 }
               ]
             }
